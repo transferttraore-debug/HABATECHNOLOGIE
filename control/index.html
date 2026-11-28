@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>HABATECH CONTROL — Centre de supervision</title>
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:rgba(118,174,220,.16);--text:#eef6ff;--muted:#91a9c2;--cyan:#00d7f5;--blue:#287bff;--green:#35d68a;--amber:#ffbf47;--red:#ff667a;--shadow:0 18px 50px rgba(0,0,0,.24)}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,rgba(0,215,245,.13),transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+    aside{padding:24px 16px;border-right:1px solid var(--line);background:rgba(7,17,31,.9);position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 28px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#00d7f5,#0873db);color:#04101c;font-weight:950;font-size:23px;box-shadow:0 0 24px #00d7f533}
+    .brand strong{font-size:18px;letter-spacing:1.4px}.brand strong span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
+    .navlabel{padding:12px 12px 7px;color:#69849f;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+    .nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#a9bfd4;padding:12px;border-radius:11px;text-align:left;margin:3px 0}
+    .nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(0,215,245,.15),rgba(0,215,245,.035));color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
+    .nav .ico{width:22px;text-align:center;font-size:17px}.sidefoot{position:absolute;bottom:18px;left:20px;right:20px;color:#718aa3;font-size:11px}
+    main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(23px,3vw,32px);margin:4px 0 0;letter-spacing:-.8px}.topright{display:flex;align-items:center;gap:10px}.livepill,.userpill{border:1px solid var(--line);background:#0d1b2d;border-radius:999px;padding:9px 13px;color:#bcd0e3;font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px #35d68a}
+    .grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:linear-gradient(145deg,rgba(16,36,58,.94),rgba(10,25,42,.96));border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}
+    .stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.staticon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#00d7f51a;color:var(--cyan);font-size:19px}.statnum{font-size:29px;font-weight:800;letter-spacing:-1px;margin-top:14px}.statnote{font-size:11px;color:#7892ac;margin-top:3px}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:28px 0 13px}.sectionhead h2{font-size:17px;margin:0}.sectionhead p{color:var(--muted);font-size:12px;margin:3px 0 0}.btn{border:1px solid rgba(0,215,245,.35);background:rgba(0,215,245,.1);color:#dffaff;padding:10px 14px;border-radius:10px;font-weight:700;font-size:12px}.btn.primary{background:linear-gradient(135deg,#00d7f5,#1684ee);color:#031321;border:0}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .twocol{grid-template-columns:1.25fr .75fr}.list{display:grid;gap:10px}.rowitem{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:rgba(4,14,26,.48);border:1px solid rgba(118,174,220,.1);min-width:0}.itemicon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:11px;background:#142e49;color:var(--cyan);font-size:18px}.itembody{min-width:0;flex:1}.itembody strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.itembody small{color:var(--muted);font-size:11px}.state{font-size:10px;font-weight:800;padding:5px 8px;border-radius:99px;background:#ffbf4717;color:var(--amber);white-space:nowrap}.state.online{background:#35d68a18;color:var(--green)}.state.offline{background:#ff667a18;color:var(--red)}
+    .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed rgba(118,174,220,.22);border-radius:13px;font-size:12px}.empty b{display:block;color:#d8e8f7;font-size:14px;margin-bottom:5px}
+    .view{display:none}.view.active{display:block}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:580px}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:#7892ac;font-size:10px;text-transform:uppercase;letter-spacing:1px}.table td{color:#d7e6f5}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#9bb2c9;font-size:11px;margin:0 0 6px}.field input,.field select{width:100%;background:#071525;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+    .notice{padding:13px 15px;border-radius:12px;background:#ffbf4710;border:1px solid #ffbf4730;color:#f5d69b;font-size:12px;margin-bottom:16px}.muted{color:var(--muted)}.hidden{display:none!important}
+    .loginwrap{max-width:430px;margin:9vh auto;padding:18px}.loginbox{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#10243a,#091726);box-shadow:var(--shadow)}.loginbox h1{font-size:25px;margin:15px 0 5px}.loginbox p{font-size:12px;color:var(--muted);margin:0 0 22px}.loginbox .field{margin:13px 0}.loginbox .btn{width:100%;margin-top:8px;padding:13px}.loginerr{color:#ff9aaa;font-size:12px;margin-top:10px;min-height:18px}
+    .mobilehead{display:none}.tagline{font-size:11px;color:#7e9ab5;margin-top:3px}
+    @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}}
+    @media(max-width:720px){.shell{display:block}aside{position:fixed;z-index:20;top:0;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.mobilehead{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:#10243a;color:#fff;border-radius:10px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.userpill{display:none}main{padding:17px 14px 35px}.stats{gap:10px}.card{padding:14px}.statnum{font-size:24px}.sectionhead{align-items:flex-start}.formgrid{grid-template-columns:1fr}.sidefoot{position:static;margin:30px 8px 0}}
+  
+
+/* HABATECH V3.0 — boutons bombés, relief 3D premium */
+:root {
+  --hbt-3d-shadow: 0 5px 0 rgba(0, 76, 105, .72), 0 9px 18px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255,255,255,.34);
+  --hbt-3d-shadow-hover: 0 7px 0 rgba(0, 76, 105, .72), 0 13px 24px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255,255,255,.42);
+}
+button:not(.hero-dot):not(.hero-carousel-arrow),
+.btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta,
+.nav a, a.button, [role="button"] {
+  border-radius: 13px !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  box-shadow: var(--hbt-3d-shadow) !important;
+  transform: translateY(0);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+}
+button:not(.hero-dot):not(.hero-carousel-arrow):hover,
+.btn-cyan:hover, .btn-ghost:hover, .btn-submit:hover, .promo-gif-cta:hover,
+.nav a:hover, a.button:hover, [role="button"]:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--hbt-3d-shadow-hover) !important;
+  filter: brightness(1.08) saturate(1.08);
+}
+button:not(.hero-dot):not(.hero-carousel-arrow):active,
+.btn-cyan:active, .btn-ghost:active, .btn-submit:active, .promo-gif-cta:active,
+.nav a:active, a.button:active, [role="button"]:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 76, 105, .7), 0 4px 9px rgba(0,0,0,.24), inset 0 2px 5px rgba(0,0,0,.16) !important;
+  filter: brightness(.98);
+}
+button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
+.btn-submit:focus-visible, .promo-gif-cta:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid rgba(0,229,255,.75);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta, .nav a, [role="button"] {
+    transition: none !important;
+  }
+}
+
+</style>
+</head>
+<body>
+<div id="loginScreen" class="loginwrap">
+  <div class="loginbox">
+    <div class="brand" style="padding:0"><div class="logo">H</div><div><strong>HABA<span>TECH</span></strong><small>CONTROL CENTER</small></div></div>
+    <h1>Accès administrateur</h1>
+    <p>Connectez-vous pour superviser vos installations et applications.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required placeholder="admin@habatech..."></div>
+      <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"></div>
+      <button class="btn primary" type="submit" id="loginBtn">Se connecter</button>
+      <div class="loginerr" id="loginError"></div>
+    </form>
+    <div class="notice" style="margin:18px 0 0">Firebase doit être configuré et le compte administrateur autorisé avant toute connexion. Aucun compte par défaut n'est créé.</div>
+  </div>
+</div>
+
+<div id="passwordChangeScreen" class="loginwrap hidden">
+  <div class="loginbox">
+    <div class="brand" style="padding:0"><div class="logo">H</div><div><strong>HABA<span>TECH</span></strong><small>CONTROL CENTER</small></div></div>
+    <h1>Créer votre mot de passe personnel</h1>
+    <p>Pour sécuriser votre compte, remplacez le mot de passe temporaire avant de continuer.</p>
+    <form id="passwordChangeForm">
+      <div class="field"><label for="newPassword">Nouveau mot de passe (8 caractères minimum)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="confirmPassword">Confirmer le mot de passe</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn primary" type="submit" id="passwordChangeBtn">Mettre à jour et continuer</button>
+      <div class="loginerr" id="passwordChangeError" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<div id="appShell" class="shell hidden">
+  <aside id="sidebar">
+    <div class="brand"><div class="logo">H</div><div><strong>HABA<span>TECH</span></strong><small>CONTROL CENTER</small></div></div>
+    <div class="navlabel">Supervision</div>
+    <nav class="nav">
+      <button class="active" data-view="dashboard"><span class="ico">▦</span>Vue générale</button>
+      <button data-view="cameras"><span class="ico">◉</span>Caméras multi-marques</button>
+      <button data-view="starlink"><span class="ico">◌</span>Antennes Starlink</button>
+      <button data-view="applications" class="admin-only"><span class="ico">▣</span>Applications & activités</button>
+      <button data-view="users" class="admin-only"><span class="ico">♙</span>Utilisateurs & clients</button>
+      <button data-view="tickets"><span class="ico">▤</span>Tickets d'assistance</button>
+      <button data-view="events" class="admin-only"><span class="ico">◷</span>Journal des événements</button>
+    </nav>
+    <div class="navlabel admin-only">Administration</div>
+    <nav class="nav admin-only"><button data-view="settings"><span class="ico">⚙</span>Configuration</button></nav>
+    <div class="sidefoot">HABATECH © 2026<br>Console privée — accès administrateur</div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobilehead" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+        <div><div class="eyebrow">Centre de supervision</div><h1 id="pageTitle">Vue générale</h1><div class="tagline" id="pageSubtitle">Vue d'ensemble de vos actifs techniques</div></div>
+      </div>
+      <div class="topright"><div class="livepill"><span class="dot"></span><span id="connectionLabel">Session sécurisée</span></div><div class="userpill" id="userLabel">Administrateur</div><button class="btn" id="logoutBtn">Déconnexion</button></div>
+    </header>
+
+    <div class="notice" id="setupNotice">Mode de préparation : configurez Firebase et vos passerelles Dahua / Starlink. Les statuts ne seront considérés comme réels qu'après réception de mesures signées par les connecteurs.</div>
+
+    <section class="view active" id="view-dashboard">
+      <div class="grid stats">
+        <div class="card"><div class="stathead">Caméras enregistrées <span class="staticon">◉</span></div><div class="statnum" id="cameraCount">0</div><div class="statnote">Caméras / NVR ajoutés</div></div>
+        <div class="card"><div class="stathead">Sites Starlink <span class="staticon">◌</span></div><div class="statnum" id="starlinkCount">0</div><div class="statnote">Antennes enregistrées</div></div>
+        <div class="card"><div class="stathead">Applications <span class="staticon">▣</span></div><div class="statnum" id="appCount">0</div><div class="statnote">Services suivis</div></div>
+        <div class="card"><div class="stathead">Alertes ouvertes <span class="staticon">⚑</span></div><div class="statnum" id="alertCount">0</div><div class="statnote">Événements non résolus</div></div>
+      </div>
+      <div class="grid twocol">
+        <div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>Équipements récemment ajoutés</h2><p>État communiqué par les connecteurs</p></div></div><div class="list" id="recentAssets"><div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes dans leurs rubriques.</div></div></div>
+        <div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>État des applications</h2><p>Dernier contrôle connu</p></div></div><div class="list" id="appSummary"><div class="empty"><b>Aucune application</b>Ajoutez les URL de vos applications pour commencer le suivi.</div></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-cameras">
+      <div class="sectionhead"><div><h2>Parc de vidéosurveillance multi-marques</h2><p>Référencement des caméras, NVR et emplacements.</p></div><button class="btn primary" data-add="camera">+ Ajouter une caméra</button></div>
+      <div class="notice">Le navigateur ne lit pas directement un flux RTSP privé. La vidéo en direct nécessitera un NVR ou une passerelle sécurisée qui convertit le flux vers WebRTC/HLS avec authentification.</div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Nom</th><th>Site</th><th>Type</th><th>État</th><th>Dernière mesure</th></tr></thead><tbody id="cameraRows"><tr><td colspan="5" class="muted">Aucune caméra enregistrée.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-starlink">
+      <div class="sectionhead"><div><h2>Parc Starlink multi-sites</h2><p>Suivi des antennes et de leurs clients.</p></div><button class="btn primary" data-add="starlink">+ Ajouter une antenne</button></div>
+      <div class="notice">Les métriques réelles (débit, latence, obstruction et disponibilité) nécessitent un connecteur autorisé installé sur le réseau du site ou une API compatible. Ne saisissez pas vos mots de passe Starlink ici.</div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Site / Client</th><th>Identifiant</th><th>Localisation</th><th>État</th><th>Dernière mesure</th></tr></thead><tbody id="starlinkRows"><tr><td colspan="5" class="muted">Aucune antenne enregistrée.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-applications">
+      <div class="sectionhead"><div><h2>Applications et services Web</h2><p>Registre central de vos projets, URL et hébergements.</p></div><button class="btn primary" data-add="application">+ Ajouter une application</button></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Application</th><th>URL</th><th>Hébergement</th><th>État</th><th>Dernière vérification</th></tr></thead><tbody id="applicationRows"><tr><td colspan="5" class="muted">Aucune application enregistrée.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-users">
+      <div class="sectionhead"><div><h2>Utilisateurs, clients et techniciens</h2><p>Répertoire des comptes autorisés et de leurs rôles.</p></div><button class="btn primary" data-add="user">+ Ajouter un profil</button></div>
+      <div class="notice">Créez ici les comptes clients et techniciens. Le serveur Firebase génère leur UID et applique leur rôle sécurisé. La création nécessite le déploiement préalable de la fonction sécurisée.</div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Téléphone</th><th>UID Firebase</th><th>Accès</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="muted">Aucun profil.</td></tr></tbody></table></div>
+    </section>
+    <section class="view" id="view-tickets">
+      <div class="sectionhead"><div><h2>Mes tickets d'assistance</h2><p>Signaler une panne ou suivre une intervention.</p></div><button class="btn primary" data-add="ticket">+ Nouveau ticket</button></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Référence</th><th>Sujet</th><th>Équipement</th><th>Priorité</th><th>État</th><th>Création</th></tr></thead><tbody id="ticketRows"><tr><td colspan="6" class="muted">Aucun ticket.</td></tr></tbody></table></div>
+    </section>
+    <section class="view" id="view-events">
+      <div class="sectionhead"><div><h2>Journal des événements</h2><p>Alertes et changements remontés par les systèmes connectés.</p></div></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Date</th><th>Source</th><th>Événement</th><th>Niveau</th></tr></thead><tbody id="eventRows"><tr><td colspan="4" class="muted">Aucun événement.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <div class="sectionhead"><div><h2>Configuration</h2><p>Paramètres de connexion et de sécurité.</p></div></div>
+      <div class="grid twocol">
+        <div class="card"><h2 style="font-size:16px;margin-top:0">État Firebase</h2><p class="muted" id="firebaseStatus" style="font-size:12px">Configuration à renseigner.</p><div class="notice">Les clés de configuration Firebase destinées au client identifient le projet mais ne remplacent jamais les règles Firestore. Les autorisations sont imposées côté serveur par les règles et les rôles.</div></div>
+        <div class="card"><h2 style="font-size:16px;margin-top:0">Sécurité recommandée</h2><ul class="muted" style="font-size:12px;padding-left:18px;line-height:2"><li>Compte administrateur créé dans Firebase Authentication.</li><li>Rôle administrateur attribué par custom claim.</li><li>Règles Firestore deny-by-default.</li><li>Secrets Dahua et Starlink conservés côté passerelle.</li><li>Journal d'audit append-only.</li><li>HTTPS obligatoire pour les flux et API.</li></ul></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="hidden" style="position:fixed;inset:0;z-index:50;background:#020914cc;backdrop-filter:blur(8px);padding:18px;display:none;align-items:center;justify-content:center">
+  <div class="card" style="width:min(560px,100%);max-height:90vh;overflow:auto">
+    <div class="sectionhead" style="margin-top:0"><h2 id="modalTitle">Ajouter</h2><button class="btn" id="closeModal">Fermer</button></div>
+    <form id="assetForm"><div id="formFields" class="formgrid"></div><div class="formactions"><button type="button" class="btn" id="cancelModal">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div></form>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
+
+  // Remplacer ces valeurs par la configuration du projet Firebase HABATECH.
+  const firebaseConfig = {
+    apiKey: "REMPLACER_PAR_API_KEY",
+    authDomain: "REMPLACER_PAR_AUTH_DOMAIN",
+    projectId: "REMPLACER_PAR_PROJECT_ID",
+    storageBucket: "REMPLACER_PAR_STORAGE_BUCKET",
+    messagingSenderId: "REMPLACER_PAR_MESSAGING_SENDER_ID",
+    appId: "REMPLACER_PAR_APP_ID"
+  };
+  const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("REMPLACER"));
+  let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client";
+
+  const $ = id => document.getElementById(id);
+  const safe = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const dateLabel = v => v?.toDate ? v.toDate().toLocaleString("fr-FR") : "En attente";
+  function statusBadge(s) {
+    const value = String(s || "pending").toLowerCase();
+    const cls = value === "online" ? "online" : value === "offline" ? "offline" : "";
+    const label = value === "online" ? "EN LIGNE" : value === "offline" ? "HORS LIGNE" : "À CONNECTER";
+    return `<span class="state ${cls}">${label}</span>`;
+  }
+  function showLogin(message="") {
+    $("loginScreen").classList.remove("hidden"); $("appShell").classList.add("hidden"); $("loginError").textContent=message;
+  }
+  function showApp(user, role) {
+    currentUser=user; currentRole=role; $("loginScreen").classList.add("hidden"); $("appShell").classList.remove("hidden");
+    $("userLabel").textContent=(user.email || "Compte") + " · " + (role==="admin"?"Administrateur":role==="technician"?"Technicien":"Client");
+    document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",role!=="admin"));
+    document.querySelectorAll('[data-add="camera"],[data-add="starlink"],[data-add="application"]').forEach(el=>el.classList.toggle("hidden",role!=="admin"));
+    document.querySelectorAll('[data-add="ticket"]').forEach(el=>el.classList.toggle("hidden",role==="technician"));
+    if(role!=="admin"){
+      document.querySelectorAll('[data-view="cameras"],[data-view="starlink"],[data-view="tickets"]').forEach(el=>el.classList.remove("hidden"));
+      $("setupNotice").textContent="Espace client : vous ne voyez que les équipements et tickets rattachés à votre compte.";
+      document.querySelector('[data-view="dashboard"]').click();
+    }
+  }
+  async function getAccountRole(user) {
+    const token=await user.getIdTokenResult(true);
+    if(token.claims.admin === true) return "admin";
+    if(token.claims.role === "client") return "client";
+    if(token.claims.role === "technician") return "technician";
+    await signOut(auth);
+    showLogin("Compte non autorisé. Contactez HABATECH pour activer votre accès.");
+    return null;
+  }
+  async function loadCollection(name) {
+    const constraints = currentRole === "admin" ? [orderBy("createdAt","desc"),limit(100)] : currentRole === "technician" ? [where("assignedTo","==",currentUser.uid),limit(100)] : [where("ownerUid","==",currentUser.uid),limit(100)];
+    const snap=await getDocs(query(collection(db,name), ...constraints));
+    const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(currentRole!=="admin") rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    return rows;
+  }
+  function tableRows(id, rows, kind) {
+    const body=$(id);
+    if(!rows.length){body.innerHTML=`<tr><td colspan="5" class="muted">Aucune donnée enregistrée.</td></tr>`;return;}
+    body.innerHTML=rows.map(x=>{
+      if(kind==="camera") return `<tr><td>${safe(x.name)}</td><td>${safe(x.site)}</td><td>${safe(x.cameraType||x.model||"Caméra")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}</td></tr>`;
+      if(kind==="starlink") return `<tr><td>${safe(x.site)}</td><td>${safe(x.deviceId)}</td><td>${safe(x.location||"Non précisée")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}</td></tr>`;
+      return `<tr><td>${safe(x.name)}</td><td><a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.url)}</a></td><td>${safe(x.hosting||"Non précisé")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastChecked))}</td></tr>`;
+    }).join("");
+  }
+  async function refreshData() {
+    if(!db || !currentUser) return;
+    try {
+      const [cams, sats, apps, events, tickets, users]=await Promise.all([
+        loadCollection("cameras"),loadCollection("starlink_sites"),
+        currentRole === "admin" ? loadCollection("applications") : Promise.resolve([]),
+        currentRole === "admin" ? loadCollection("events") : Promise.resolve([]),
+        loadCollection("tickets"),
+        currentRole === "admin" ? loadCollection("users") : Promise.resolve([])
+      ]);
+      $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
+      $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
+      $("userRows").innerHTML=users.length?users.map(u=>`<tr><td>${safe(u.name||u.clientName||"—")}</td><td>${safe(u.email||"—")}</td><td>${safe(u.role||"client")}</td><td>${safe(u.phone||"—")}</td><td><small>${safe(u.uid||u.id)}</small></td><td>${safe(u.status||"Actif")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun profil enregistré.</td></tr>`;
+      tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application");
+      const recent=[...cams.map(x=>({...x,kind:"Caméra Dahua",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
+      $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div class="itemicon">${x.icon}</div><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
+      $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hosting||"Application Web")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
+      $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`;
+      $("ticketRows").innerHTML=tickets.length?tickets.map(t=>`<tr><td>${safe(t.reference||t.id.slice(0,8))}</td><td>${safe(t.subject)}</td><td>${safe(t.assetType||"Autre")}</td><td>${safe(t.priority||"Normale")}</td><td>${safe(t.status||"Ouvert")}</td><td>${safe(dateLabel(t.createdAt))}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun ticket pour le moment.</td></tr>`;
+    } catch(err) { console.error(err); $("connectionLabel").textContent="Erreur de lecture Firestore"; }
+  }
+  const viewNames={dashboard:["Vue générale","Vue d'ensemble de vos actifs techniques"],cameras:["Caméras multi-marques","Parc de vidéosurveillance"],starlink:["Antennes Starlink","Supervision multi-sites"],applications:["Applications & activités","Suivi de toutes les activités HABATECH"],users:["Utilisateurs & clients","Gestion des accès et profils"],tickets:["Tickets d’assistance","Demandes et interventions"],events:["Journal des événements","Historique des alertes et opérations"],settings:["Configuration","Paramètres de sécurité"]};
+  document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{
+    document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b===btn));
+    document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+btn.dataset.view));
+    $("pageTitle").textContent=viewNames[btn.dataset.view][0]; $("pageSubtitle").textContent=viewNames[btn.dataset.view][1]; $("sidebar").classList.remove("open");
+  }));
+  $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+  $("logoutBtn").addEventListener("click",()=>signOut(auth));
+
+  function openModal(type) {
+    activeType=type; $("modal").style.display="flex"; $("modal").classList.remove("hidden");
+    const defs={
+      camera:{title:"Ajouter une caméra / un système vidéo",fields:[["name","Nom de la caméra ou du système","text"],["site","Site / Client","text"],["ownerUid","UID Firebase du client propriétaire","text"],["assignedTo","UID du technicien affecté (facultatif)","text"],["manufacturer","Marque / fabricant (ou Inconnue)","text"],["model","Modèle / référence exacte","text"],["serial","Numéro de série (facultatif)","text"],["location","Ville / Emplacement","text"],["cameraType","Type d'équipement","select:NVR / XVR;Caméra IP filaire;Caméra Wi-Fi;Caméra autonome sur batterie;Caméra 4G;Caméra solaire;Kit autonome avec enregistreur"],["connectionMethod","Méthode de connexion disponible","select:ONVIF;RTSP;API / CGI Dahua;P2P / Cloud constructeur;Passerelle locale;À déterminer"],["powerSource","Alimentation","select:PoE / Ethernet;12 V / secteur;Wi-Fi + secteur;Batterie;Solaire;4G + batterie;À déterminer"]]},
+      starlink:{title:"Ajouter une antenne Starlink",fields:[["site","Nom du site / Client","text"],["ownerUid","UID Firebase du client propriétaire","text"],["assignedTo","UID du technicien affecté (facultatif)","text"],["deviceId","Identifiant interne (pas le mot de passe)","text"],["location","Ville / Emplacement","text"],["plan","Type de service (facultatif)","text"]]},
+      application:{title:"Ajouter une activité / application HABATECH",fields:[["name","Nom du projet / service","text"],["category","Activité","select:Développement Web;Caméras de surveillance;Starlink;Maintenance informatique;Réseaux & Wi-Fi;Support technique;Autre"],["url","URL publique HTTPS (facultatif)","url"],["hosting","Hébergement / plateforme","text"],["repository","URL GitHub (facultatif)","url"]]},
+      user:{title:"Créer un compte client / technicien",fields:[["name","Nom complet","text"],["email","Adresse email","email"],["phone","Téléphone WhatsApp","tel"],["role","Type de compte","select:client;technician"],["clientName","Entreprise / client (facultatif)","text"],["temporaryPassword","Mot de passe initial (8 caractères minimum)","password"]]},
+      ticket:{title:"Créer un ticket d'assistance",fields:[["subject","Objet de la demande","text"],["assetType","Équipement concerné","select:Caméra;Starlink;Réseau;Application;Autre"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["description","Description du problème","text"]]}
+    };
+    const d=defs[type]; $("modalTitle").textContent=d.title;
+    $("formFields").innerHTML=d.fields.map(([name,label,inputType])=>{if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${name==="url" && activeType!=="application"?"required":""} placeholder="${label}"></div>`;}).join("");
+  }
+  function closeModal(){ $("modal").style.display="none"; $("modal").classList.add("hidden"); $("assetForm").reset(); }
+  document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.add)));
+  $("closeModal").addEventListener("click",closeModal); $("cancelModal").addEventListener("click",closeModal);
+  $("assetForm").addEventListener("submit",async e=>{
+    e.preventDefault(); if(!db||!currentUser||!activeType)return;
+    const data=Object.fromEntries(new FormData(e.target).entries());
+    const collectionName={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets",user:"users"}[activeType];
+    if(activeType==="ticket"){data.status="Ouvert";data.reference="HT-"+Date.now().toString().slice(-8);data.ownerUid=currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=serverTimestamp();}
+    else if(currentRole!=="admin"){alert("Action réservée à l'administration.");return;}
+    try {
+      if(activeType==="user"){
+        if(!functions){throw new Error("Le service sécurisé de création de comptes n'est pas initialisé.");}
+        const createAccount=httpsCallable(functions,"adminCreateHabatechAccount");
+        const result=await createAccount({name:data.name,email:data.email,phone:data.phone||"",role:data.role,clientName:data.clientName||"",temporaryPassword:data.temporaryPassword});
+        alert(`Compte créé avec succès. UID : ${result.data.uid}. Communiquez les identifiants au titulaire de manière sécurisée.`);
+      } else {
+        data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;
+        await addDoc(collection(db,collectionName),data);
+      }
+      closeModal(); await refreshData();
+    } catch(err){ alert("Création/enregistrement impossible : "+(err.message||"vérifiez Firebase et les droits")); console.error(err); }
+  });
+
+  $("passwordChangeForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const password=$("newPassword").value;
+    const confirm=$("confirmPassword").value;
+    if(password.length<8){$("passwordChangeError").textContent="Choisissez au moins 8 caractères.";return;}
+    if(password!==confirm){$("passwordChangeError").textContent="Les deux mots de passe ne correspondent pas.";return;}
+    $("passwordChangeBtn").disabled=true; $("passwordChangeError").textContent="";
+    try {
+      await updatePassword(auth.currentUser,password);
+      const finish=httpsCallable(functions,"completeHabatechPasswordChange");
+      await finish({});
+      $("passwordChangeScreen").classList.add("hidden");
+      showApp(auth.currentUser,currentRole);
+      await refreshData();
+    } catch(err) {
+      $("passwordChangeError").textContent=err.code==="auth/weak-password"?"Mot de passe trop faible.":"Mise à jour impossible. Reconnectez-vous puis réessayez.";
+    } finally { $("passwordChangeBtn").disabled=false; }
+  });
+
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!configured){$("loginError").textContent="Firebase n'est pas encore configuré. Consultez README-CONTROL.md.";return;}
+    $("loginBtn").disabled=true; $("loginError").textContent="";
+    try { await signInWithEmailAndPassword(auth,$("email").value,$("password").value); }
+    catch(err){ $("loginError").textContent="Connexion refusée. Vérifiez vos identifiants et l'activation de Firebase Authentication."; }
+    finally{$("loginBtn").disabled=false;}
+  });
+
+  if(configured){
+    try{
+      const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); functions=getFunctions(app,"europe-west1");
+      $("firebaseStatus").textContent="Configuration chargée. En attente de l'authentification administrateur.";
+      $("setupNotice").textContent="Connecteur Firebase configuré. Les états des équipements restent « À connecter » tant que les passerelles ne transmettent pas de mesures.";
+      onAuthStateChanged(auth,async user=>{
+        if(!user){$("passwordChangeScreen").classList.add("hidden");showLogin();return;}
+        try{
+          const role=await getAccountRole(user);
+          if(!role)return;
+          currentRole=role;
+          if(role!=="admin"){
+            const profile=await getDoc(doc(db,"users",user.uid));
+            if(profile.exists() && profile.data().mustChangePassword===true){
+              $("loginScreen").classList.add("hidden");
+              $("appShell").classList.add("hidden");
+              $("passwordChangeScreen").classList.remove("hidden");
+              return;
+            }
+          }
+          $("passwordChangeScreen").classList.add("hidden");
+          showApp(user,role); await refreshData();
+        } catch(e){console.error(e);showLogin("Vérification des autorisations impossible.");}
+      });
+    }catch(e){$("firebaseStatus").textContent="Erreur de configuration Firebase.";}
+  }else{
+    $("firebaseStatus").textContent="Configuration manquante : renseignez firebaseConfig dans control/index.html.";
+  }
+</script>
+</body>
+</html>

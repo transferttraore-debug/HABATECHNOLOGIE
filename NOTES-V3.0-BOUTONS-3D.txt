@@ -1,0 +1,9 @@
+HABATECH CONTROL V3.0 — STYLE 3D DES BOUTONS
+
+- Boutons bombés avec ombre en relief et léger reflet supérieur.
+- Effet de survol : le bouton se soulève.
+- Effet d'appui : le bouton s'enfonce comme un bouton physique.
+- Focus clavier visible pour l'accessibilité.
+- Style appliqué au site public et au panneau /control.
+- Flèches et points du carrousel préservés pour ne pas perturber la navigation.
+- Fonctionnalités JavaScript et configuration Firebase conservées.

@@ -1,0 +1,9 @@
+HABATECH CONTROL V2.9 — CARROUSEL ANIMÉ
+
+- Défilement automatique toutes les 5,5 secondes.
+- Transition douce entre les diapositives.
+- Pause au survol de la souris et lorsque le carrousel reçoit le focus clavier.
+- Reprise lorsque l'utilisateur quitte le carrousel.
+- Navigation manuelle par flèches, points et balayage tactile conservée.
+- Le défilement automatique est désactivé si le système demande une réduction des animations.
+- Les autres éléments de la page d'accueil restent statiques.
