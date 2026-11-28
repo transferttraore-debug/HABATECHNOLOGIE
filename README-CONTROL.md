@@ -12,7 +12,7 @@
 ## Prérequis Firebase
 1. Créer un projet Firebase et activer Authentication > Email/Password.
 2. Créer la base Firestore.
-3. Renseigner la configuration web dans `control/index.html`.
+3. La configuration Web du projet `habatechnolgie` est déjà renseignée dans `control/index.html`.
 4. Installer Firebase CLI et se connecter: `npm install -g firebase-tools` puis `firebase login`.
 5. Associer le projet: `firebase use --add`.
 6. Déployer les règles et fonctions: `firebase deploy --only firestore:rules,functions`.
@@ -38,22 +38,13 @@ Dans le formulaire caméra ou Starlink, renseigner `UID Firebase du client propr
 - `enforceAppCheck` est initialement désactivé pour faciliter le premier déploiement. Activer et configurer Firebase App Check avant une mise en production publique.
 - Les flux RTSP, les identifiants caméra et les secrets Starlink ne doivent jamais être exposés dans le navigateur.
 - Les mots de passe temporaires ne sont pas envoyés automatiquement par email/SMS dans cette version.
-- Après création, le titulaire est redirigé vers un écran obligatoire de changement du mot de passe temporaire. Le profil Firestore est ensuite marqué comme mis à jour par une fonction serveur.
+- Après création, le titulaire doit changer son mot de passe; le contrôle applicatif de ce changement forcé sera ajouté dans une prochaine itération.
 
 
-## V2.9 — corrections de l'audit
-- Formulaire public : transfert préparé vers WhatsApp HABATECH (+224 627 541 925). Le client doit confirmer l'envoi dans WhatsApp; le site ne prétend plus qu'un message a été envoyé sans transmission.
-- Carrousel d'accueil : défilement automatique supprimé; navigation manuelle conservée.
-- Effets de frappe, particules et animations d'apparition neutralisés dans la page publique.
-- Panneau : changement obligatoire du mot de passe temporaire pour les comptes clients et techniciens.
-- Fonction de création de compte : suppression compensatoire du profil Firestore et du compte Auth en cas d'échec partiel.
-- Règles Firestore : validation renforcée des champs de création de caméra, Starlink et tickets; droits par rôle conservés.
-- Fichiers sensibles de compte de service exclus de Git.
-- Cache Vercel des assets ajusté car les noms de fichiers ne sont pas versionnés par hash.
-
-## À terminer avant mise en production
-- Renseigner les six paramètres Firebase web dans `control/index.html`.
-- Déployer les règles et les Cloud Functions sur le projet réel.
-- Configurer App Check et seulement ensuite activer `enforceAppCheck: true` dans les fonctions.
-- Tester avec de vrais comptes administrateur, client et technicien; les tests statiques ne remplacent pas ces essais.
-- Les états des caméras/Starlink restent « À connecter » jusqu'à l'installation de passerelles réelles; aucun flux vidéo ni télémétrie Starlink n'est simulé.
+## Configuration du projet HABATECH déjà intégrée
+- Firebase project ID: `habatechnolgie`
+- Auth domain: `habatechnolgie.firebaseapp.com`
+- Storage bucket: `habatechnolgie.firebasestorage.app`
+- Le fichier `.firebaserc` cible ce projet pour les commandes Firebase CLI.
+- La clé API Web est une configuration publique d'application; restreindre son usage dans Google Cloud aux domaines HABATECH et aux API Firebase nécessaires. Ne jamais publier une clé privée Admin SDK ou un fichier de compte de service.
+- L'intégration de la configuration ne déploie pas les règles ni les Cloud Functions et ne crée pas le compte administrateur.
