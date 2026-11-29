@@ -203,12 +203,12 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 
   // Remplacer ces valeurs par la configuration du projet Firebase HABATECH.
   const firebaseConfig = {
-    apiKey: "REMPLACER_PAR_API_KEY",
-    authDomain: "REMPLACER_PAR_AUTH_DOMAIN",
-    projectId: "REMPLACER_PAR_PROJECT_ID",
-    storageBucket: "REMPLACER_PAR_STORAGE_BUCKET",
-    messagingSenderId: "REMPLACER_PAR_MESSAGING_SENDER_ID",
-    appId: "REMPLACER_PAR_APP_ID"
+    apiKey: "AIzaSyCwdq5iaSWq48M8S2MtYOj_-ESrFGBCrBs",
+    authDomain: "habatechnolgie.firebaseapp.com",
+    projectId: "habatechnolgie",
+    storageBucket: "habatechnolgie.firebasestorage.app",
+    messagingSenderId: "821654576558",
+    appId: "1:821654576558:web:44732cb5e36ac1d55e3c3f"
   };
   const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("REMPLACER"));
   let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client";
