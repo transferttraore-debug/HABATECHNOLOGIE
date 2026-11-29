@@ -172,6 +172,7 @@
     $("userLabel").textContent=(user.email || "Compte") + " · " + (role==="admin"?"Administrateur":role==="technician"?"Technicien":"Client");
     document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",role!=="admin"));
     document.querySelectorAll('[data-add="camera"],[data-add="starlink"],[data-add="application"]').forEach(el=>el.classList.toggle("hidden",role!=="admin"));
+    document.querySelectorAll('[data-add="ticket"]').forEach(el=>el.classList.toggle("hidden",role==="technician"));
     if(role!=="admin"){
       document.querySelectorAll('[data-view="cameras"],[data-view="starlink"],[data-view="tickets"]').forEach(el=>el.classList.remove("hidden"));
       $("setupNotice").textContent="Espace client : vous ne voyez que les équipements et tickets rattachés à votre compte.";
@@ -217,7 +218,7 @@
       $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
       $("userRows").innerHTML=users.length?users.map(u=>`<tr><td>${safe(u.name||u.clientName||"—")}</td><td>${safe(u.email||"—")}</td><td>${safe(u.role||"client")}</td><td>${safe(u.phone||"—")}</td><td><small>${safe(u.uid||u.id)}</small></td><td>${safe(u.status||"Actif")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun profil enregistré.</td></tr>`;
       tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application");
-      const recent=[...cams.map(x=>({...x,kind:"Caméra Dahua",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
+      const recent=[...cams.map(x=>({...x,kind:"Caméra",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
       $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div class="itemicon">${x.icon}</div><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hosting||"Application Web")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
       $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`;

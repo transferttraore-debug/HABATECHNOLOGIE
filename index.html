@@ -1705,169 +1705,6 @@
       .hero-slide, .hero-dot, .hero-carousel-arrow { transition: none; }
     }
 
-
-
-    /* HABATECH V2.6 — HERO COMPACT ET STATIQUE */
-    #universe { display: none !important; }
-    #home .hero-eyebrow,
-    #home .eyebrow-dot,
-    #home .hero-title,
-    #home .hero-sub,
-    #home .hero-actions,
-    #home .hero-tags,
-    #home .hero-visual,
-    #home .hero-visual * {
-      animation: none !important;
-      transition: none !important;
-    }
-    #home .hero-eyebrow,
-    #home .hero-title,
-    #home .hero-sub,
-    #home .hero-actions,
-    #home .hero-tags,
-    #home .hero-visual {
-      opacity: 1 !important;
-      transform: none !important;
-    }
-    #home .eyebrow-dot { box-shadow: none !important; }
-    #home .hero-title {
-      font-size: clamp(34px, 3.9vw, 60px);
-      line-height: 1.04;
-      letter-spacing: -1px;
-      margin-bottom: 20px;
-    }
-    #home .hero-eyebrow {
-      font-size: 11px;
-      padding: 7px 14px;
-      letter-spacing: 1.4px;
-      margin-bottom: 24px;
-    }
-    #home .hero-sub {
-      font-size: 15px;
-      line-height: 1.65;
-      margin-bottom: 30px;
-    }
-    #home .hero-actions { gap: 12px; }
-    #home .hero-actions .btn-cyan,
-    #home .hero-actions .btn-ghost {
-      font-size: 13px;
-      padding: 12px 24px;
-      border-radius: 9px;
-    }
-    #home .hero-tags { margin-top: 30px; }
-    @media (max-width: 768px) {
-      #home .hero-title { font-size: clamp(31px, 8vw, 46px); }
-      #home .hero-sub { font-size: 14px; margin-bottom: 24px; }
-      #home .hero-eyebrow { font-size: 9px; letter-spacing: 1px; }
-      #home .hero-actions .btn-cyan,
-      #home .hero-actions .btn-ghost { padding: 11px 18px; font-size: 12px; }
-    }
-
-  
-
-    /* HABATECH V2.7 — CARROUSEL PLUS LARGE */
-    #home .hero-grid {
-      grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr) !important;
-      gap: clamp(24px, 3vw, 42px) !important;
-      max-width: 1440px !important;
-    }
-    #home .hero-visual {
-      width: 100% !important;
-      height: clamp(560px, 46vw, 700px) !important;
-      min-width: 0;
-    }
-    #home .hero-visual .hero-carousel {
-      width: 100% !important;
-      height: 100% !important;
-      top: 0 !important;
-      right: 0 !important;
-      border-radius: 24px;
-    }
-    #home .hero-carousel .hero-slide img {
-      width: 100% !important;
-      height: 100% !important;
-      object-fit: cover !important;
-    }
-    @media (max-width: 900px) {
-      #home .hero-grid { grid-template-columns: minmax(0, 1fr) !important; }
-      #home .hero-visual {
-        width: 100% !important;
-        height: clamp(360px, 72vw, 520px) !important;
-      }
-      #home .hero-visual .hero-carousel { width: 100% !important; height: 100% !important; }
-    }
-    @media (max-width: 520px) {
-      #home .hero-visual { height: 360px !important; }
-      #home .hero-visual .hero-carousel { border-radius: 18px; }
-    }
-/* HABATECH V2.9 — accueil compact, carrousel animé */
-    #universe { display:none !important; }
-    [data-reveal], [data-reveal].revealed,
-    [data-reveal-d], .hero-title, .hero-sub, .hero-actions,
-    .hero-eyebrow, .hero-tags, .hero-visual {
-      animation:none !important;
-      opacity:1 !important;
-      transform:none !important;
-    }
-    /* Seul le carrousel conserve une transition douce entre les visuels. */
-    #home .hero-visual .hero-slide {
-      transition: opacity .85s ease-in-out, visibility .85s ease-in-out !important;
-    }
-    #home .hero-visual .hero-dot,
-    #home .hero-visual .hero-carousel-arrow {
-      transition: background .25s ease, width .25s ease, border-color .25s ease !important;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #home .hero-visual .hero-slide,
-      #home .hero-visual .hero-dot,
-      #home .hero-visual .hero-carousel-arrow {
-        transition:none !important;
-      }
-    }
-  
-
-/* HABATECH V3.0 — boutons bombés, relief 3D premium */
-:root {
-  --hbt-3d-shadow: 0 5px 0 rgba(0, 76, 105, .72), 0 9px 18px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255,255,255,.34);
-  --hbt-3d-shadow-hover: 0 7px 0 rgba(0, 76, 105, .72), 0 13px 24px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255,255,255,.42);
-}
-button:not(.hero-dot):not(.hero-carousel-arrow),
-.btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta,
-.nav a, a.button, [role="button"] {
-  border-radius: 13px !important;
-  border: 1px solid rgba(255,255,255,.24) !important;
-  box-shadow: var(--hbt-3d-shadow) !important;
-  transform: translateY(0);
-  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
-  position: relative;
-  isolation: isolate;
-  text-shadow: 0 1px 1px rgba(0,0,0,.18);
-}
-button:not(.hero-dot):not(.hero-carousel-arrow):hover,
-.btn-cyan:hover, .btn-ghost:hover, .btn-submit:hover, .promo-gif-cta:hover,
-.nav a:hover, a.button:hover, [role="button"]:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--hbt-3d-shadow-hover) !important;
-  filter: brightness(1.08) saturate(1.08);
-}
-button:not(.hero-dot):not(.hero-carousel-arrow):active,
-.btn-cyan:active, .btn-ghost:active, .btn-submit:active, .promo-gif-cta:active,
-.nav a:active, a.button:active, [role="button"]:active {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 rgba(0, 76, 105, .7), 0 4px 9px rgba(0,0,0,.24), inset 0 2px 5px rgba(0,0,0,.16) !important;
-  filter: brightness(.98);
-}
-button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
-.btn-submit:focus-visible, .promo-gif-cta:focus-visible, [role="button"]:focus-visible {
-  outline: 3px solid rgba(0,229,255,.75);
-  outline-offset: 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  button, .btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta, .nav a, [role="button"] {
-    transition: none !important;
-  }
-}
-
 </style>
 </head>
 <body>
@@ -2419,26 +2256,26 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
           <div class="form-row-2">
             <div class="form-group">
               <label>Prénom *</label>
-              <input name="firstName" type="text" autocomplete="given-name" placeholder="Votre prénom" required/>
+              <input type="text" placeholder="Votre prénom" required/>
             </div>
             <div class="form-group">
               <label>Nom *</label>
-              <input name="lastName" type="text" autocomplete="family-name" placeholder="Votre nom" required/>
+              <input type="text" placeholder="Votre nom" required/>
             </div>
           </div>
           <div class="form-row-2">
             <div class="form-group">
               <label>Email *</label>
-              <input name="email" type="email" autocomplete="email" placeholder="email@exemple.com" required/>
+              <input type="email" placeholder="email@exemple.com" required/>
             </div>
             <div class="form-group">
               <label>Téléphone</label>
-              <input name="phone" type="tel" autocomplete="tel" placeholder="+224 XXX XXX XXX"/>
+              <input type="tel" placeholder="+224 XXX XXX XXX"/>
             </div>
           </div>
           <div class="form-group">
             <label>Service souhaité</label>
-            <select name="service">
+            <select>
               <option value="">Sélectionnez un service...</option>
               <option>🔵 Fibre Optique</option>
               <option>🛰️ Installation Starlink</option>
@@ -2454,14 +2291,14 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
           </div>
           <div class="form-group">
             <label>Description de votre projet *</label>
-            <textarea name="message" placeholder="Décrivez votre projet, site, périmètre, délai souhaité..." required></textarea>
+            <textarea placeholder="Décrivez votre projet, site, périmètre, délai souhaité..." required></textarea>
           </div>
           <button type="submit" class="btn-submit">
             <span>Envoyer le message</span>
             <span>→</span>
           </button>
           <div class="form-success" id="formSuccess">
-            Votre message est prêt. WhatsApp va s’ouvrir : appuyez sur « Envoyer » pour nous le transmettre.
+            ✓ Votre message a été envoyé ! Nous vous contactons sous 24h.
           </div>
         </form>
       </div>
@@ -2532,8 +2369,6 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 (function() {
   const canvas = document.getElementById('universe');
   if (!canvas) return;
-  // Mouvement d'arrière-plan désactivé dans cette version pour une page d'accueil statique.
-  return;
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2592,7 +2427,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 })();
 
 
-/* ─── HERO CAROUSEL — DÉFILEMENT AUTOMATIQUE ACCESSIBLE ─── */
+/* ─── HERO CAROUSEL ─── */
 (function () {
   const carousel = document.getElementById('heroCarousel');
   if (!carousel) return;
@@ -2600,12 +2435,10 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   const dots = Array.from(carousel.querySelectorAll('.hero-dot'));
   const title = document.getElementById('heroSlideTitle');
   const subtitle = document.getElementById('heroSlideSubtitle');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const intervalMs = 5500;
-  let current = 0, touchStartX = 0, timer = null, paused = false;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, timer = null, touchStartX = 0;
 
   function show(index) {
-    if (!slides.length) return;
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
       const active = i === current;
@@ -2618,41 +2451,29 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       if (active) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
-    if (title) title.textContent = slides[current].dataset.title || 'HABATECH';
-    if (subtitle) subtitle.textContent = slides[current].dataset.subtitle || '';
+    title.textContent = slides[current].dataset.title || 'HABATECH';
+    subtitle.textContent = slides[current].dataset.subtitle || '';
   }
-
-  function stopAutoplay() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() {
+    stop();
+    if (!reduceMotion && !document.hidden) timer = setInterval(() => show(current + 1), 5000);
   }
-  function startAutoplay() {
-    stopAutoplay();
-    if (paused || document.hidden || reducedMotion.matches || slides.length < 2) return;
-    timer = window.setInterval(() => show(current + 1), intervalMs);
-  }
-  function pauseAutoplay() { paused = true; stopAutoplay(); }
-  function resumeAutoplay() { paused = false; startAutoplay(); }
-
-  carousel.querySelector('.prev')?.addEventListener('click', () => { show(current - 1); startAutoplay(); });
-  carousel.querySelector('.next')?.addEventListener('click', () => { show(current + 1); startAutoplay(); });
-  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); startAutoplay(); }));
-  carousel.addEventListener('mouseenter', pauseAutoplay);
-  carousel.addEventListener('mouseleave', resumeAutoplay);
-  carousel.addEventListener('focusin', pauseAutoplay);
-  carousel.addEventListener('focusout', e => {
-    if (!carousel.contains(e.relatedTarget)) resumeAutoplay();
-  });
+  carousel.querySelector('.prev').addEventListener('click', () => { show(current - 1); start(); });
+  carousel.querySelector('.next').addEventListener('click', () => { show(current + 1); start(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+  carousel.addEventListener('mouseenter', stop);
+  carousel.addEventListener('mouseleave', start);
+  carousel.addEventListener('focusin', stop);
+  carousel.addEventListener('focusout', start);
   carousel.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
   carousel.addEventListener('touchend', e => {
     const dx = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 45) { show(current + (dx < 0 ? 1 : -1)); startAutoplay(); }
+    if (Math.abs(dx) > 45) { show(current + (dx < 0 ? 1 : -1)); start(); }
   }, { passive: true });
-  document.addEventListener('visibilitychange', startAutoplay);
-  if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', startAutoplay);
-  else if (reducedMotion.addListener) reducedMotion.addListener(startAutoplay);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
   show(0);
-  startAutoplay();
+  start();
 })();
 
 /* ─── NAV STICKY ─── */
@@ -2731,36 +2552,40 @@ sections.forEach(s => linkObserver.observe(s));
 /* ─── FORM SUBMIT ─── */
 function submitForm(e) {
   e.preventDefault();
-  const form = e.currentTarget;
-  if (!form.reportValidity()) return;
-  const data = new FormData(form);
-  const firstName = String(data.get('firstName') || '').trim();
-  const lastName = String(data.get('lastName') || '').trim();
-  const email = String(data.get('email') || '').trim();
-  const phone = String(data.get('phone') || '').trim();
-  const service = String(data.get('service') || 'Non précisé').trim();
-  const message = String(data.get('message') || '').trim();
-  const body = [
-    'Bonjour HABATECH, je souhaite obtenir des informations.',
-    'Nom : ' + firstName + ' ' + lastName,
-    'Email : ' + email,
-    'Téléphone : ' + (phone || 'Non précisé'),
-    'Service : ' + service,
-    'Projet : ' + message
-  ].join('\\n');
-  const url = 'https://wa.me/224627541925?text=' + encodeURIComponent(body);
-  const win = window.open(url, '_blank');
-  if (win) win.opener = null;
-  const success = document.getElementById('formSuccess');
-  if (success) {
-    success.style.display = 'block';
-    success.textContent = win
-      ? 'WhatsApp est ouvert avec votre message. Appuyez sur « Envoyer » pour le transmettre à HABATECH.'
-      : 'Votre navigateur a bloqué la fenêtre. Autorisez les fenêtres pop-up ou contactez-nous directement sur WhatsApp : +224 627 541 925.';
-  }
+  const btn = e.target.querySelector('.btn-submit');
+  btn.textContent = 'Envoi en cours...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ Envoyé !';
+    document.getElementById('formSuccess').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = 'Envoyer le message →';
+      btn.disabled = false;
+      document.getElementById('formSuccess').style.display = 'none';
+    }, 5000);
+  }, 1200);
 }
 
-/* Effet de frappe désactivé : titre stable et lisible. */
+/* ─── TYPING EFFECT IN HERO ─── */
+(function() {
+  const words = ['l\'Avenir', 'la Guinée', 'le Futur', 'l\'Afrique'];
+  let wi = 0, ci = 0, del = false;
+  const el = document.querySelector('.hero-title .accent');
+  if (!el) return;
+  function type() {
+    const word = words[wi];
+    if (!del) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { del = true; setTimeout(type, 2000); return; }
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { del = false; wi = (wi + 1) % words.length; }
+    }
+    setTimeout(type, del ? 60 : 100);
+  }
+  setTimeout(type, 2000);
+})();
 </script>
 </body>
 </html>
