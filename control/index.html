@@ -36,7 +36,7 @@
   --hbt-3d-shadow: 0 5px 0 rgba(0, 76, 105, .72), 0 9px 18px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255,255,255,.34);
   --hbt-3d-shadow-hover: 0 7px 0 rgba(0, 76, 105, .72), 0 13px 24px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255,255,255,.42);
 }
-button:not(.hero-dot):not(.hero-carousel-arrow),
+button:not(.hero-dot):not(.hero-carousel-arrow):not([data-view]),
 .btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta,
 .nav a, a.button, [role="button"] {
   border-radius: 13px !important;
@@ -48,14 +48,14 @@ button:not(.hero-dot):not(.hero-carousel-arrow),
   isolation: isolate;
   text-shadow: 0 1px 1px rgba(0,0,0,.18);
 }
-button:not(.hero-dot):not(.hero-carousel-arrow):hover,
+button:not(.hero-dot):not(.hero-carousel-arrow):not([data-view]):hover,
 .btn-cyan:hover, .btn-ghost:hover, .btn-submit:hover, .promo-gif-cta:hover,
 .nav a:hover, a.button:hover, [role="button"]:hover {
   transform: translateY(-3px);
   box-shadow: var(--hbt-3d-shadow-hover) !important;
   filter: brightness(1.08) saturate(1.08);
 }
-button:not(.hero-dot):not(.hero-carousel-arrow):active,
+button:not(.hero-dot):not(.hero-carousel-arrow):not([data-view]):active,
 .btn-cyan:active, .btn-ghost:active, .btn-submit:active, .promo-gif-cta:active,
 .nav a:active, a.button:active, [role="button"]:active {
   transform: translateY(3px);
@@ -138,12 +138,12 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       <div class="grid stats">
         <div class="card"><div class="stathead">Caméras enregistrées <span class="staticon">◉</span></div><div class="statnum" id="cameraCount">0</div><div class="statnote">Caméras / NVR ajoutés</div></div>
         <div class="card"><div class="stathead">Sites Starlink <span class="staticon">◌</span></div><div class="statnum" id="starlinkCount">0</div><div class="statnote">Antennes enregistrées</div></div>
-        <div class="card"><div class="stathead">Applications <span class="staticon">▣</span></div><div class="statnum" id="appCount">0</div><div class="statnote">Services suivis</div></div>
-        <div class="card"><div class="stathead">Alertes ouvertes <span class="staticon">⚑</span></div><div class="statnum" id="alertCount">0</div><div class="statnote">Événements non résolus</div></div>
+        <div class="card admin-only"><div class="stathead">Applications <span class="staticon">▣</span></div><div class="statnum" id="appCount">0</div><div class="statnote">Services suivis</div></div>
+        <div class="card admin-only"><div class="stathead">Alertes ouvertes <span class="staticon">⚑</span></div><div class="statnum" id="alertCount">0</div><div class="statnote">Événements non résolus</div></div>
       </div>
       <div class="grid twocol">
         <div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>Équipements récemment ajoutés</h2><p>État communiqué par les connecteurs</p></div></div><div class="list" id="recentAssets"><div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes dans leurs rubriques.</div></div></div>
-        <div class="card"><div class="sectionhead" style="margin-top:0"><div><h2>État des applications</h2><p>Dernier contrôle connu</p></div></div><div class="list" id="appSummary"><div class="empty"><b>Aucune application</b>Ajoutez les URL de vos applications pour commencer le suivi.</div></div></div>
+        <div class="card admin-only"><div class="sectionhead" style="margin-top:0"><div><h2>État des applications</h2><p>Dernier contrôle connu</p></div></div><div class="list" id="appSummary"><div class="empty"><b>Aucune application</b>Ajoutez les URL de vos applications pour commencer le suivi.</div></div></div>
       </div>
     </section>
 
@@ -171,7 +171,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     </section>
     <section class="view" id="view-tickets">
       <div class="sectionhead"><div><h2>Mes tickets d'assistance</h2><p>Signaler une panne ou suivre une intervention.</p></div><button class="btn primary" data-add="ticket">+ Nouveau ticket</button></div>
-      <div class="card tablewrap"><table class="table"><thead><tr><th>Référence</th><th>Sujet</th><th>Équipement</th><th>Priorité</th><th>État</th><th>Création</th></tr></thead><tbody id="ticketRows"><tr><td colspan="6" class="muted">Aucun ticket.</td></tr></tbody></table></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Référence</th><th>Sujet</th><th>Équipement</th><th>Priorité</th><th>État</th><th>Création</th><th>Action</th></tr></thead><tbody id="ticketRows"><tr><td colspan="7" class="muted">Aucun ticket.</td></tr></tbody></table></div>
     </section>
     <section class="view" id="view-events">
       <div class="sectionhead"><div><h2>Journal des événements</h2><p>Alertes et changements remontés par les systèmes connectés.</p></div></div>
@@ -196,10 +196,9 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-  import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
+  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, createUserWithEmailAndPassword, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteField, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   // Remplacer ces valeurs par la configuration du projet Firebase HABATECH.
   const firebaseConfig = {
@@ -211,7 +210,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     appId: "1:821654576558:web:44732cb5e36ac1d55e3c3f"
   };
   const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("REMPLACER"));
-  let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client";
+  let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client", usersCache=[], ticketsCache=[], editingTicketId=null;
 
   const $ = id => document.getElementById(id);
   const safe = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -238,10 +237,14 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     }
   }
   async function getAccountRole(user) {
-    const token=await user.getIdTokenResult(true);
-    if(token.claims.admin === true) return "admin";
-    if(token.claims.role === "client") return "client";
-    if(token.claims.role === "technician") return "technician";
+    try {
+      if((await getDoc(doc(db,"admins",user.uid))).exists()) return "admin";
+      const profile=await getDoc(doc(db,"users",user.uid));
+      if(profile.exists()){
+        const u=profile.data();
+        if(["client","technician"].includes(u.role) && (u.status||"Actif")==="Actif") return u.role;
+      }
+    } catch(e){ console.error(e); }
     await signOut(auth);
     showLogin("Compte non autorisé. Contactez HABATECH pour activer votre accès.");
     return null;
@@ -259,7 +262,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     body.innerHTML=rows.map(x=>{
       if(kind==="camera") return `<tr><td>${safe(x.name)}</td><td>${safe(x.site)}</td><td>${safe(x.cameraType||x.model||"Caméra")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}</td></tr>`;
       if(kind==="starlink") return `<tr><td>${safe(x.site)}</td><td>${safe(x.deviceId)}</td><td>${safe(x.location||"Non précisée")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}</td></tr>`;
-      return `<tr><td>${safe(x.name)}</td><td><a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.url)}</a></td><td>${safe(x.hosting||"Non précisé")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastChecked))}</td></tr>`;
+      return `<tr><td>${safe(x.name)}</td><td>${/^https:\/\//i.test(x.url||"")?`<a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">${safe(x.url)}</a>`:safe(x.url||"—")}</td><td>${safe(x.hosting||"Non précisé")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastChecked))}</td></tr>`;
     }).join("");
   }
   async function refreshData() {
@@ -272,15 +275,16 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         loadCollection("tickets"),
         currentRole === "admin" ? loadCollection("users") : Promise.resolve([])
       ]);
-      $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
+      usersCache=users; ticketsCache=tickets; $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
       $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
       $("userRows").innerHTML=users.length?users.map(u=>`<tr><td>${safe(u.name||u.clientName||"—")}</td><td>${safe(u.email||"—")}</td><td>${safe(u.role||"client")}</td><td>${safe(u.phone||"—")}</td><td><small>${safe(u.uid||u.id)}</small></td><td>${safe(u.status||"Actif")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun profil enregistré.</td></tr>`;
       tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application");
-      const recent=[...cams.map(x=>({...x,kind:"Caméra Dahua",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
+      const recent=[...cams.map(x=>({...x,kind:"Caméra"+(x.manufacturer&&x.manufacturer!=="Inconnue"?" "+x.manufacturer:""),icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
       $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div class="itemicon">${x.icon}</div><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hosting||"Application Web")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
       $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`;
-      $("ticketRows").innerHTML=tickets.length?tickets.map(t=>`<tr><td>${safe(t.reference||t.id.slice(0,8))}</td><td>${safe(t.subject)}</td><td>${safe(t.assetType||"Autre")}</td><td>${safe(t.priority||"Normale")}</td><td>${safe(t.status||"Ouvert")}</td><td>${safe(dateLabel(t.createdAt))}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun ticket pour le moment.</td></tr>`;
+      $("ticketRows").innerHTML=tickets.length?tickets.map(t=>{const tech=t.assignedTo?(usersCache.find(u=>(u.uid||u.id)===t.assignedTo)?.name||"Assigné"):"";const canManage=currentRole==="admin"||currentRole==="technician";return `<tr><td>${safe(t.reference||t.id.slice(0,8))}</td><td>${safe(t.subject)}</td><td>${safe(t.assetType||"Autre")}</td><td>${safe(t.priority||"Normale")}</td><td>${safe(t.status||"Ouvert")}${tech?`<br><small class="muted">${safe(tech)}</small>`:""}</td><td>${safe(dateLabel(t.createdAt))}</td><td>${canManage?`<button class="btn" data-manage="${safe(t.id)}">Gérer</button>`:"—"}</td></tr>`;}).join(""):`<tr><td colspan="7" class="muted">Aucun ticket pour le moment.</td></tr>`;
+      document.querySelectorAll("[data-manage]").forEach(b=>b.addEventListener("click",()=>openModal("ticketManage",ticketsCache.find(t=>t.id===b.dataset.manage))));
     } catch(err) { console.error(err); $("connectionLabel").textContent="Erreur de lecture Firestore"; }
   }
   const viewNames={dashboard:["Vue générale","Vue d'ensemble de vos actifs techniques"],cameras:["Caméras multi-marques","Parc de vidéosurveillance"],starlink:["Antennes Starlink","Supervision multi-sites"],applications:["Applications & activités","Suivi de toutes les activités HABATECH"],users:["Utilisateurs & clients","Gestion des accès et profils"],tickets:["Tickets d’assistance","Demandes et interventions"],events:["Journal des événements","Historique des alertes et opérations"],settings:["Configuration","Paramètres de sécurité"]};
@@ -292,17 +296,22 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
   $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
-  function openModal(type) {
-    activeType=type; $("modal").style.display="flex"; $("modal").classList.remove("hidden");
+  function openModal(type, ticket) {
+    activeType=type; editingTicketId=ticket?ticket.id:null; $("modal").style.display="flex"; $("modal").classList.remove("hidden");
     const defs={
-      camera:{title:"Ajouter une caméra / un système vidéo",fields:[["name","Nom de la caméra ou du système","text"],["site","Site / Client","text"],["ownerUid","UID Firebase du client propriétaire","text"],["assignedTo","UID du technicien affecté (facultatif)","text"],["manufacturer","Marque / fabricant (ou Inconnue)","text"],["model","Modèle / référence exacte","text"],["serial","Numéro de série (facultatif)","text"],["location","Ville / Emplacement","text"],["cameraType","Type d'équipement","select:NVR / XVR;Caméra IP filaire;Caméra Wi-Fi;Caméra autonome sur batterie;Caméra 4G;Caméra solaire;Kit autonome avec enregistreur"],["connectionMethod","Méthode de connexion disponible","select:ONVIF;RTSP;API / CGI Dahua;P2P / Cloud constructeur;Passerelle locale;À déterminer"],["powerSource","Alimentation","select:PoE / Ethernet;12 V / secteur;Wi-Fi + secteur;Batterie;Solaire;4G + batterie;À déterminer"]]},
-      starlink:{title:"Ajouter une antenne Starlink",fields:[["site","Nom du site / Client","text"],["ownerUid","UID Firebase du client propriétaire","text"],["assignedTo","UID du technicien affecté (facultatif)","text"],["deviceId","Identifiant interne (pas le mot de passe)","text"],["location","Ville / Emplacement","text"],["plan","Type de service (facultatif)","text"]]},
+      camera:{title:"Ajouter une caméra / un système vidéo",fields:[["name","Nom de la caméra ou du système","text"],["site","Site / Client","text"],["ownerUid","Client propriétaire","users:client"],["assignedTo","Technicien affecté (facultatif)","users:technician"],["manufacturer","Marque / fabricant (ou Inconnue)","text"],["model","Modèle / référence exacte","text"],["serial","Numéro de série (facultatif)","text"],["location","Ville / Emplacement","text"],["cameraType","Type d'équipement","select:NVR / XVR;Caméra IP filaire;Caméra Wi-Fi;Caméra autonome sur batterie;Caméra 4G;Caméra solaire;Kit autonome avec enregistreur"],["connectionMethod","Méthode de connexion disponible","select:ONVIF;RTSP;API / CGI Dahua;P2P / Cloud constructeur;Passerelle locale;À déterminer"],["powerSource","Alimentation","select:PoE / Ethernet;12 V / secteur;Wi-Fi + secteur;Batterie;Solaire;4G + batterie;À déterminer"]]},
+      starlink:{title:"Ajouter une antenne Starlink",fields:[["site","Nom du site / Client","text"],["ownerUid","Client propriétaire","users:client"],["assignedTo","Technicien affecté (facultatif)","users:technician"],["deviceId","Identifiant interne (pas le mot de passe)","text"],["location","Ville / Emplacement","text"],["plan","Type de service (facultatif)","text"]]},
       application:{title:"Ajouter une activité / application HABATECH",fields:[["name","Nom du projet / service","text"],["category","Activité","select:Développement Web;Caméras de surveillance;Starlink;Maintenance informatique;Réseaux & Wi-Fi;Support technique;Autre"],["url","URL publique HTTPS (facultatif)","url"],["hosting","Hébergement / plateforme","text"],["repository","URL GitHub (facultatif)","url"]]},
       user:{title:"Créer un compte client / technicien",fields:[["name","Nom complet","text"],["email","Adresse email","email"],["phone","Téléphone WhatsApp","tel"],["role","Type de compte","select:client;technician"],["clientName","Entreprise / client (facultatif)","text"],["temporaryPassword","Mot de passe initial (8 caractères minimum)","password"]]},
+      ticketManage:{title:"Gérer le ticket",fields:[["status","État","select:Ouvert;En cours;En attente;Résolu;Fermé"],["assignedTo","Technicien affecté","users:technician"],["resolution","Résolution / note","text"]]},
       ticket:{title:"Créer un ticket d'assistance",fields:[["subject","Objet de la demande","text"],["assetType","Équipement concerné","select:Caméra;Starlink;Réseau;Application;Autre"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["description","Description du problème","text"]]}
     };
-    const d=defs[type]; $("modalTitle").textContent=d.title;
-    $("formFields").innerHTML=d.fields.map(([name,label,inputType])=>{if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${name==="url" && activeType!=="application"?"required":""} placeholder="${label}"></div>`;}).join("");
+    const d=defs[type];
+    if(type==="ticket" && currentRole==="admin") d.fields=[["ownerUid","Client concerné","users:client"],...d.fields,["assignedTo","Technicien affecté (facultatif)","users:technician"]];
+    if(type==="ticketManage" && currentRole!=="admin") d.fields=d.fields.filter(f=>f[0]!=="assignedTo");
+    $("modalTitle").textContent=d.title;
+    $("formFields").innerHTML=d.fields.map(([name,label,inputType])=>{if(inputType.startsWith("users:")){const r=inputType.slice(6);const list=usersCache.filter(u=>u.role===r);const req=name==="ownerUid";const ph=req?(list.length?"— Choisir un client —":"Aucun client : créez d'abord un compte"):"— Aucun —";return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}" ${req?"required":""}><option value="">${ph}</option>${list.map(u=>`<option value="${safe(u.uid||u.id)}">${safe(u.name||u.email)} (${safe(u.email||"")})</option>`).join("")}</select></div>`;}if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${name==="url" && activeType!=="application"?"required":""} placeholder="${label}"></div>`;}).join("");
+    if(type==="ticketManage"&&ticket){for(const k of ["status","assignedTo","resolution"]){const el=$("f_"+k);if(el&&ticket[k]!==undefined)el.value=ticket[k];}}
   }
   function closeModal(){ $("modal").style.display="none"; $("modal").classList.add("hidden"); $("assetForm").reset(); }
   document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.add)));
@@ -310,17 +319,44 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   $("assetForm").addEventListener("submit",async e=>{
     e.preventDefault(); if(!db||!currentUser||!activeType)return;
     const data=Object.fromEntries(new FormData(e.target).entries());
-    const collectionName={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets",user:"users"}[activeType];
-    if(activeType==="ticket"){data.status="Ouvert";data.reference="HT-"+Date.now().toString().slice(-8);data.ownerUid=currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=serverTimestamp();}
-    else if(currentRole!=="admin"){alert("Action réservée à l'administration.");return;}
+    Object.keys(data).forEach(k=>{if(data[k]==="")delete data[k];});
     try {
+      if(activeType==="ticketManage"){
+        if(!editingTicketId||!["admin","technician"].includes(currentRole)){alert("Action non autorisée.");return;}
+        const upd={status:data.status,updatedAt:serverTimestamp()};
+        if(data.resolution!==undefined) upd.resolution=data.resolution;
+        if(currentRole==="admin") upd.assignedTo=data.assignedTo||deleteField();
+        await updateDoc(doc(db,"tickets",editingTicketId),upd);
+        closeModal(); await refreshData(); return;
+      }
+      const collectionName={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets",user:"users"}[activeType];
+      if(activeType==="ticket"){
+        data.status="Ouvert";
+        data.reference="HT-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
+        data.ownerUid=currentRole==="admin"?(data.ownerUid||currentUser.uid):currentUser.uid;
+        data.createdBy=currentUser.uid; data.createdAt=serverTimestamp();
+      } else if(currentRole!=="admin"){alert("Action réservée à l'administration.");return;}
+      if(activeType==="application"){
+        for(const k of ["url","repository"]){ if(data[k]&&!/^https:\/\//i.test(data[k])){alert("L'adresse doit commencer par https://");return;} }
+      }
       if(activeType==="user"){
-        if(!functions){throw new Error("Le service sécurisé de création de comptes n'est pas initialisé.");}
-        const createAccount=httpsCallable(functions,"adminCreateHabatechAccount");
-        const result=await createAccount({name:data.name,email:data.email,phone:data.phone||"",role:data.role,clientName:data.clientName||"",temporaryPassword:data.temporaryPassword});
-        alert(`Compte créé avec succès. UID : ${result.data.uid}. Communiquez les identifiants au titulaire de manière sécurisée.`);
+        const secondary=getApps().find(a=>a.name==="secondary")||initializeApp(firebaseConfig,"secondary");
+        const sAuth=getAuth(secondary);
+        let cred=null;
+        try {
+          if(!["client","technician"].includes(data.role)) throw new Error("Rôle non autorisé.");
+          cred=await createUserWithEmailAndPassword(sAuth,data.email,data.temporaryPassword);
+          await setDoc(doc(db,"users",cred.user.uid),{uid:cred.user.uid,name:data.name,email:data.email.toLowerCase(),phone:data.phone||"",role:data.role,clientName:data.clientName||"",status:"Actif",mustChangePassword:true,createdBy:currentUser.uid,createdAt:serverTimestamp()});
+          try{ await addDoc(collection(db,"events"),{source:"Administration",level:"info",message:`Création du compte ${data.role}: ${data.email}`,actorUid:currentUser.uid,targetUid:cred.user.uid,createdAt:serverTimestamp()}); }catch(_){}
+          alert(`Compte créé. UID : ${cred.user.uid}. Communiquez l'e-mail et le mot de passe initial au titulaire de manière sécurisée.`);
+        } catch(err) {
+          if(cred&&cred.user) await deleteUser(cred.user).catch(()=>{});
+          if(err.code==="auth/email-already-in-use") throw new Error("Cette adresse e-mail possède déjà un compte.");
+          if(err.code==="auth/weak-password") throw new Error("Mot de passe initial trop faible (6 caractères minimum).");
+          throw err;
+        } finally { await signOut(sAuth).catch(()=>{}); }
       } else {
-        data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;
+        if(activeType!=="ticket"){data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;}
         await addDoc(collection(db,collectionName),data);
       }
       closeModal(); await refreshData();
@@ -336,8 +372,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     $("passwordChangeBtn").disabled=true; $("passwordChangeError").textContent="";
     try {
       await updatePassword(auth.currentUser,password);
-      const finish=httpsCallable(functions,"completeHabatechPasswordChange");
-      await finish({});
+      await updateDoc(doc(db,"users",auth.currentUser.uid),{mustChangePassword:false,passwordChangedAt:serverTimestamp()});
       $("passwordChangeScreen").classList.add("hidden");
       showApp(auth.currentUser,currentRole);
       await refreshData();
@@ -357,7 +392,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 
   if(configured){
     try{
-      const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app); functions=getFunctions(app,"europe-west1");
+      const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
       $("firebaseStatus").textContent="Configuration chargée. En attente de l'authentification administrateur.";
       $("setupNotice").textContent="Connecteur Firebase configuré. Les états des équipements restent « À connecter » tant que les passerelles ne transmettent pas de mesures.";
       onAuthStateChanged(auth,async user=>{

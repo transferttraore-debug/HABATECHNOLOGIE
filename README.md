@@ -84,3 +84,6 @@ Voir `ARCHITECTURE-HABATECH.md` pour l’architecture multi-accès et `README-CO
 
 ## Version V2.9 — audit et corrections
 Consulter `README-CONTROL.md` pour les prérequis Firebase, les étapes de déploiement, les corrections de sécurité et les limites fonctionnelles à valider avant production.
+
+
+> **V3.2** : le panneau `/control` n'utilise plus de Cloud Functions ni de custom claims. Voir `README-CONTROL.md` pour l'installation actuelle (les sections ci-dessus sur les claims sont obsolètes).

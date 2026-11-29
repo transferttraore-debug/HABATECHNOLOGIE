@@ -2,17 +2,31 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
-    function isClient() { return signedIn() && request.auth.token.role == "client"; }
-    function isTechnician() { return signedIn() && request.auth.token.role == "technician"; }
-    function owns(data) { return signedIn() && data.ownerUid == request.auth.uid; }
+    function userPath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    // Administrateur = document admins/{uid} créé à la main dans la console Firestore.
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function hasRole(r) {
+      return signedIn() && exists(userPath())
+        && get(userPath()).data.role == r
+        && get(userPath()).data.get('status', 'Actif') == 'Actif';
+    }
+    function isClient() { return hasRole('client'); }
+    function isTechnician() { return hasRole('technician'); }
+    function owns(data) { return isClient() && data.ownerUid == request.auth.uid; }
     function validText(value, max) { return value is string && value.size() > 0 && value.size() <= max; }
+    function httpsOrEmpty(value) { return value is string && (value == '' || value.matches('https://.*')); }
+
+    match /admins/{id} {
+      allow read: if signedIn() && request.auth.uid == id;
+      allow write: if false;
+    }
 
     match /cameras/{id} {
       allow read: if isAdmin() || owns(resource.data) ||
         (isTechnician() && resource.data.assignedTo == request.auth.uid);
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['name','site','ownerUid','createdBy','createdAt','status'])
+        && request.resource.data.keys().hasOnly(['name','site','ownerUid','assignedTo','manufacturer','model','serial','location','cameraType','connectionMethod','powerSource','status','createdBy','createdAt'])
         && validText(request.resource.data.name, 120)
         && validText(request.resource.data.site, 120)
         && request.resource.data.ownerUid is string
@@ -25,6 +39,7 @@ service cloud.firestore {
         (isTechnician() && resource.data.assignedTo == request.auth.uid);
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['site','ownerUid','createdBy','createdAt','status'])
+        && request.resource.data.keys().hasOnly(['site','ownerUid','assignedTo','deviceId','location','plan','status','createdBy','createdAt'])
         && validText(request.resource.data.site, 120)
         && request.resource.data.ownerUid is string
         && request.resource.data.createdBy == request.auth.uid;
@@ -32,7 +47,10 @@ service cloud.firestore {
     }
 
     match /applications/{id} {
-      allow read, write: if isAdmin();
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && httpsOrEmpty(request.resource.data.get('url', ''))
+        && httpsOrEmpty(request.resource.data.get('repository', ''));
     }
 
     match /tickets/{id} {
@@ -46,12 +64,14 @@ service cloud.firestore {
         && validText(request.resource.data.subject, 160)
         && validText(request.resource.data.description, 4000)
         && request.resource.data.keys().hasAll(['ownerUid','createdBy','subject','description','status','createdAt','reference'])
+        && request.resource.data.keys().hasOnly(['ownerUid','createdBy','subject','description','status','createdAt','reference','assetType','priority'])
       ) || (
         isAdmin()
         && request.resource.data.ownerUid is string
         && request.resource.data.createdBy == request.auth.uid
         && validText(request.resource.data.subject, 160)
         && validText(request.resource.data.description, 4000)
+        && request.resource.data.keys().hasOnly(['ownerUid','createdBy','subject','description','status','createdAt','reference','assetType','priority','assignedTo'])
       );
       allow update: if isAdmin() || (
         isTechnician()
@@ -65,12 +85,24 @@ service cloud.firestore {
 
     match /users/{id} {
       allow read: if isAdmin() || (signedIn() && request.auth.uid == id);
-      allow write: if false;
+      // L'admin crée les profils client/technicien (jamais de rôle admin ici).
+      allow create: if isAdmin()
+        && request.resource.data.uid == id
+        && request.resource.data.role in ['client','technician']
+        && validText(request.resource.data.name, 120)
+        && request.resource.data.keys().hasOnly(['uid','name','email','phone','role','clientName','status','mustChangePassword','createdBy','createdAt']);
+      allow update: if (isAdmin() && request.resource.data.role in ['client','technician'])
+        || (signedIn() && request.auth.uid == id
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mustChangePassword','passwordChangedAt'])
+            && request.resource.data.mustChangePassword == false);
+      allow delete: if isAdmin();
     }
 
     match /events/{id} {
       allow read: if isAdmin();
-      allow write: if false;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['source','level','message','actorUid','targetUid','createdAt']);
+      allow update, delete: if false;
     }
 
     match /{document=**} {
