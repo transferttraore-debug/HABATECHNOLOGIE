@@ -29,7 +29,51 @@
     .mobilehead{display:none}.tagline{font-size:11px;color:#7e9ab5;margin-top:3px}
     @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}}
     @media(max-width:720px){.shell{display:block}aside{position:fixed;z-index:20;top:0;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.mobilehead{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:#10243a;color:#fff;border-radius:10px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.userpill{display:none}main{padding:17px 14px 35px}.stats{gap:10px}.card{padding:14px}.statnum{font-size:24px}.sectionhead{align-items:flex-start}.formgrid{grid-template-columns:1fr}.sidefoot{position:static;margin:30px 8px 0}}
-  </style>
+  
+
+/* HABATECH V3.0 — boutons bombés, relief 3D premium */
+:root {
+  --hbt-3d-shadow: 0 5px 0 rgba(0, 76, 105, .72), 0 9px 18px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255,255,255,.34);
+  --hbt-3d-shadow-hover: 0 7px 0 rgba(0, 76, 105, .72), 0 13px 24px rgba(0, 0, 0, .36), inset 0 1px 0 rgba(255,255,255,.42);
+}
+button:not(.hero-dot):not(.hero-carousel-arrow),
+.btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta,
+.nav a, a.button, [role="button"] {
+  border-radius: 13px !important;
+  border: 1px solid rgba(255,255,255,.24) !important;
+  box-shadow: var(--hbt-3d-shadow) !important;
+  transform: translateY(0);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 1px 1px rgba(0,0,0,.18);
+}
+button:not(.hero-dot):not(.hero-carousel-arrow):hover,
+.btn-cyan:hover, .btn-ghost:hover, .btn-submit:hover, .promo-gif-cta:hover,
+.nav a:hover, a.button:hover, [role="button"]:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--hbt-3d-shadow-hover) !important;
+  filter: brightness(1.08) saturate(1.08);
+}
+button:not(.hero-dot):not(.hero-carousel-arrow):active,
+.btn-cyan:active, .btn-ghost:active, .btn-submit:active, .promo-gif-cta:active,
+.nav a:active, a.button:active, [role="button"]:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 76, 105, .7), 0 4px 9px rgba(0,0,0,.24), inset 0 2px 5px rgba(0,0,0,.16) !important;
+  filter: brightness(.98);
+}
+button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
+.btn-submit:focus-visible, .promo-gif-cta:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid rgba(0,229,255,.75);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .btn-cyan, .btn-ghost, .btn-submit, .promo-gif-cta, .nav a, [role="button"] {
+    transition: none !important;
+  }
+}
+
+</style>
 </head>
 <body>
 <div id="loginScreen" class="loginwrap">
@@ -44,6 +88,20 @@
       <div class="loginerr" id="loginError"></div>
     </form>
     <div class="notice" style="margin:18px 0 0">Firebase doit être configuré et le compte administrateur autorisé avant toute connexion. Aucun compte par défaut n'est créé.</div>
+  </div>
+</div>
+
+<div id="passwordChangeScreen" class="loginwrap hidden">
+  <div class="loginbox">
+    <div class="brand" style="padding:0"><div class="logo">H</div><div><strong>HABA<span>TECH</span></strong><small>CONTROL CENTER</small></div></div>
+    <h1>Créer votre mot de passe personnel</h1>
+    <p>Pour sécuriser votre compte, remplacez le mot de passe temporaire avant de continuer.</p>
+    <form id="passwordChangeForm">
+      <div class="field"><label for="newPassword">Nouveau mot de passe (8 caractères minimum)</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="confirmPassword">Confirmer le mot de passe</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn primary" type="submit" id="passwordChangeBtn">Mettre à jour et continuer</button>
+      <div class="loginerr" id="passwordChangeError" role="alert"></div>
+    </form>
   </div>
 </div>
 
@@ -139,18 +197,18 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
   import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-functions.js";
 
-  // Configuration Web Firebase HABATECH — projet fourni par le propriétaire.
+  // Remplacer ces valeurs par la configuration du projet Firebase HABATECH.
   const firebaseConfig = {
-    apiKey: "AIzaSyCwdq5iaSWq48M8S2MtYOj_-ESrFGBCrBs",
-    authDomain: "habatechnolgie.firebaseapp.com",
-    projectId: "habatechnolgie",
-    storageBucket: "habatechnolgie.firebasestorage.app",
-    messagingSenderId: "821654576558",
-    appId: "1:821654576558:web:44732cb5e36ac1d55e3c3f"
+    apiKey: "REMPLACER_PAR_API_KEY",
+    authDomain: "REMPLACER_PAR_AUTH_DOMAIN",
+    projectId: "REMPLACER_PAR_PROJECT_ID",
+    storageBucket: "REMPLACER_PAR_STORAGE_BUCKET",
+    messagingSenderId: "REMPLACER_PAR_MESSAGING_SENDER_ID",
+    appId: "REMPLACER_PAR_APP_ID"
   };
   const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("REMPLACER"));
   let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client";
@@ -218,7 +276,7 @@
       $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
       $("userRows").innerHTML=users.length?users.map(u=>`<tr><td>${safe(u.name||u.clientName||"—")}</td><td>${safe(u.email||"—")}</td><td>${safe(u.role||"client")}</td><td>${safe(u.phone||"—")}</td><td><small>${safe(u.uid||u.id)}</small></td><td>${safe(u.status||"Actif")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun profil enregistré.</td></tr>`;
       tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application");
-      const recent=[...cams.map(x=>({...x,kind:"Caméra",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
+      const recent=[...cams.map(x=>({...x,kind:"Caméra Dahua",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
       $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div class="itemicon">${x.icon}</div><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hosting||"Application Web")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
       $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`;
@@ -269,6 +327,25 @@
     } catch(err){ alert("Création/enregistrement impossible : "+(err.message||"vérifiez Firebase et les droits")); console.error(err); }
   });
 
+  $("passwordChangeForm").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const password=$("newPassword").value;
+    const confirm=$("confirmPassword").value;
+    if(password.length<8){$("passwordChangeError").textContent="Choisissez au moins 8 caractères.";return;}
+    if(password!==confirm){$("passwordChangeError").textContent="Les deux mots de passe ne correspondent pas.";return;}
+    $("passwordChangeBtn").disabled=true; $("passwordChangeError").textContent="";
+    try {
+      await updatePassword(auth.currentUser,password);
+      const finish=httpsCallable(functions,"completeHabatechPasswordChange");
+      await finish({});
+      $("passwordChangeScreen").classList.add("hidden");
+      showApp(auth.currentUser,currentRole);
+      await refreshData();
+    } catch(err) {
+      $("passwordChangeError").textContent=err.code==="auth/weak-password"?"Mot de passe trop faible.":"Mise à jour impossible. Reconnectez-vous puis réessayez.";
+    } finally { $("passwordChangeBtn").disabled=false; }
+  });
+
   $("loginForm").addEventListener("submit",async e=>{
     e.preventDefault();
     if(!configured){$("loginError").textContent="Firebase n'est pas encore configuré. Consultez README-CONTROL.md.";return;}
@@ -284,9 +361,23 @@
       $("firebaseStatus").textContent="Configuration chargée. En attente de l'authentification administrateur.";
       $("setupNotice").textContent="Connecteur Firebase configuré. Les états des équipements restent « À connecter » tant que les passerelles ne transmettent pas de mesures.";
       onAuthStateChanged(auth,async user=>{
-        if(!user){showLogin();return;}
-        try{const role=await getAccountRole(user);if(role){showApp(user,role);await refreshData();}}
-        catch(e){showLogin("Vérification des autorisations impossible.");}
+        if(!user){$("passwordChangeScreen").classList.add("hidden");showLogin();return;}
+        try{
+          const role=await getAccountRole(user);
+          if(!role)return;
+          currentRole=role;
+          if(role!=="admin"){
+            const profile=await getDoc(doc(db,"users",user.uid));
+            if(profile.exists() && profile.data().mustChangePassword===true){
+              $("loginScreen").classList.add("hidden");
+              $("appShell").classList.add("hidden");
+              $("passwordChangeScreen").classList.remove("hidden");
+              return;
+            }
+          }
+          $("passwordChangeScreen").classList.add("hidden");
+          showApp(user,role); await refreshData();
+        } catch(e){console.error(e);showLogin("Vérification des autorisations impossible.");}
       });
     }catch(e){$("firebaseStatus").textContent="Erreur de configuration Firebase.";}
   }else{

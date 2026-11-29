@@ -82,4 +82,5 @@ Le site vitrine est à la racine; le portail privé est dans `control/`.
 Voir `ARCHITECTURE-HABATECH.md` pour l’architecture multi-accès et `README-CONTROL.md` pour la configuration Firebase.
 
 
-Firebase du projet : `habatechnolgie` (configuration Web intégrée dans `control/index.html`; déploiement des règles/fonctions encore requis).
+## Version V2.9 — audit et corrections
+Consulter `README-CONTROL.md` pour les prérequis Firebase, les étapes de déploiement, les corrections de sécurité et les limites fonctionnelles à valider avant production.
