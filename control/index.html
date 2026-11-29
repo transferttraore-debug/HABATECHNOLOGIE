@@ -385,8 +385,27 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     e.preventDefault();
     if(!configured){$("loginError").textContent="Firebase n'est pas encore configuré. Consultez README-CONTROL.md.";return;}
     $("loginBtn").disabled=true; $("loginError").textContent="";
-    try { await signInWithEmailAndPassword(auth,$("email").value,$("password").value); }
-    catch(err){ $("loginError").textContent="Connexion refusée. Vérifiez vos identifiants et l'activation de Firebase Authentication."; }
+    try { await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value); }
+    catch(err){
+      console.error("HABATECH CONTROL — Firebase Auth:", err.code, err.message);
+      const authMessages={
+        "auth/invalid-email":"Adresse e-mail invalide.",
+        "auth/user-not-found":"Aucun compte Firebase Authentication ne correspond à cette adresse.",
+        "auth/wrong-password":"Mot de passe incorrect.",
+        "auth/invalid-credential":"Identifiants incorrects ou compte inexistant dans ce projet Firebase.",
+        "auth/invalid-password":"Mot de passe invalide. Vérifiez sa longueur.",
+        "auth/too-many-requests":"Trop de tentatives. Attendez avant de réessayer.",
+        "auth/user-disabled":"Ce compte Firebase est désactivé.",
+        "auth/operation-not-allowed":"La connexion Email/Mot de passe n'est pas activée dans Firebase Authentication.",
+        "auth/unauthorized-domain":"Ce domaine n'est pas autorisé dans Firebase Authentication. Ajoutez-le dans les domaines autorisés.",
+        "auth/network-request-failed":"Erreur réseau. Vérifiez votre connexion Internet.",
+        "auth/invalid-api-key":"Clé API Firebase invalide ou mal configurée.",
+        "auth/internal-error":"Erreur interne Firebase Authentication. Consultez la console navigateur.",
+        "auth/invalid-app-credential":"Configuration Firebase de l'application invalide. Vérifiez le projet et les paramètres.",
+        "auth/configuration-not-found":"Configuration Firebase Authentication introuvable pour ce projet."
+      };
+      $("loginError").textContent=(authMessages[err.code]||("Erreur Firebase : "+(err.code||"inconnue")))+" ("+(err.code||"sans code")+")";
+    }
     finally{$("loginBtn").disabled=false;}
   });
 
