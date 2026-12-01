@@ -1,0 +1,9 @@
+HABATECH CONTROL V3.22 — ORGANISATION DES LIENS LÉGAUX
+
+- Suppression des liens Confidentialité et Préférences cookies du bas de la barre latérale, qui se chevauchaient sur les petits écrans.
+- Conservation du lien Politique de confidentialité sur l'écran de connexion.
+- Conservation du lien Préférences cookies sur l'écran de connexion.
+- Ajout d'un pied de page discret dans la zone principale après connexion avec les deux accès légaux.
+- Conservation du bouton flottant Préférences cookies pour modifier le consentement à tout moment.
+- Conservation de la rubrique Confidentialité dans la navigation principale.
+- Aucun changement apporté aux données, à Firebase, aux comptes ou aux règles Firestore.

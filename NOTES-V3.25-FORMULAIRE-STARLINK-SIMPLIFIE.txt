@@ -1,0 +1,7 @@
+HABATECH CONTROL V3.25 — FORMULAIRE STARLINK SIMPLIFIÉ
+
+- Le formulaire d'ajout Starlink ne demande plus que : nom du site, numéro de série et e-mail de compte facultatif.
+- Le nom du site et le numéro de série sont obligatoires.
+- Les anciens champs techniques (UTID, passerelle, mode d'accès, référence coffre, technicien, etc.) sont conservés dans les enregistrements déjà existants mais ne sont plus demandés à la création.
+- Le statut reste fondé sur une télémétrie authentifiée. Aucun statut vert/rouge n'est simulé.
+- Aucun mot de passe Starlink n'est demandé ni stocké.

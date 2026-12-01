@@ -40,11 +40,15 @@ service cloud.firestore {
         (isTechnician() && resource.data.assignedTo == request.auth.uid);
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['site','ownerUid','createdBy','createdAt','status'])
-        && request.resource.data.keys().hasOnly(['site','ownerUid','assignedTo','deviceId','kitSerial','terminalId','location','plan','connectionMethod','gatewayId','status','createdBy','createdAt'])
+        && request.resource.data.keys().hasOnly(['site','ownerUid','assignedTo','deviceId','kitSerial','terminalId','location','plan','connectionMethod','gatewayId','starlinkAccountName','starlinkAccountEmail','accessMode','credentialVaultRef','status','createdBy','createdAt'])
         && validText(request.resource.data.site, 120)
         && request.resource.data.ownerUid is string
         && request.resource.data.createdBy == request.auth.uid
-        && (!('connectionMethod' in request.resource.data) || request.resource.data.connectionMethod in ['Connecteur distant sécurisé','API officielle Starlink','Identification seulement']);
+        && (!('connectionMethod' in request.resource.data) || request.resource.data.connectionMethod in ['Connecteur distant sécurisé','API officielle Starlink','Identification seulement'])
+        && (!('accessMode' in request.resource.data) || request.resource.data.accessMode in ['Passerelle locale sécurisée','API officielle Starlink (Premium Business / Enterprise)','Identification seulement'])
+        && (!('starlinkAccountName' in request.resource.data) || request.resource.data.starlinkAccountName is string && request.resource.data.starlinkAccountName.size() <= 120)
+        && (!('starlinkAccountEmail' in request.resource.data) || request.resource.data.starlinkAccountEmail is string && request.resource.data.starlinkAccountEmail.size() <= 254)
+        && (!('credentialVaultRef' in request.resource.data) || request.resource.data.credentialVaultRef is string && request.resource.data.credentialVaultRef.size() <= 200);
       allow update, delete: if isAdmin();
     }
 

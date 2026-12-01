@@ -1,0 +1,7 @@
+V3.23 — Préparation Starlink multi-comptes
+- Champs de compte et mode d’accès distincts par antenne.
+- Référence coffre uniquement ; aucun secret enregistré.
+- Tableau Starlink affiche le compte, le mode et la passerelle.
+- Règles Firestore étendues aux métadonnées non sensibles.
+- Voir CONNECTEUR-STARLINK-MULTICOMPTES-V3.23.md pour le déploiement.
+- Aucune télémétrie réelle n’est activée sans API autorisée ou passerelle déployée sur chaque réseau.

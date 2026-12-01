@@ -94,3 +94,7 @@ Les listes Caméras et Starlink affichent maintenant des vignettes réalistes de
 
 
 V3.12 — Comptes associés Firebase, GitHub, Vercel et Netlify : voir NOTES-V3.12-COMPTES-PLATEFORMES.txt. Ne jamais saisir de secrets ou tokens dans Firestore.
+
+## V3.24 — Statut Starlink simplifié
+
+Affichage vert/rouge uniquement sur télémétrie authentifiée, avec gris « Non vérifié » ou « Signal absent » dans les autres cas. Voir `CONNECTEUR-STARLINK-STATUT-V3.24.md`. Cette version ne déploie pas encore les passerelles Starlink.

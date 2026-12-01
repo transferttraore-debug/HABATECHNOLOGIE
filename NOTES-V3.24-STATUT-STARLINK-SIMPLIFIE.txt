@@ -1,0 +1,18 @@
+HABATECH CONTROL V3.24 — STATUT STARLINK SIMPLIFIÉ
+
+Affichage demandé :
+- Vert : EN LIGNE, seulement si une source de confiance confirme l'état online.
+- Rouge : HORS LIGNE, seulement si une source de confiance confirme explicitement l'état offline.
+- Gris : NON VÉRIFIÉ, si aucune télémétrie authentifiée n'est reçue.
+- Gris : SIGNAL ABSENT, si le dernier heartbeat de la passerelle date de plus de 3 minutes.
+
+Les badges Starlink du tableau des antennes et de la section « Équipements récemment ajoutés » utilisent la même logique.
+Les mesures de débit et de latence ne sont pas nécessaires à cet affichage et ne sont pas présentées comme critères de statut.
+
+CONTRAT DE DONNÉES ATTENDU (écrit côté serveur uniquement, via Admin SDK / fonction sécurisée) :
+- status: "online" ou "offline"
+- telemetryVerified: true
+- statusSource: "trusted_gateway"
+- lastHeartbeatAt: timestamp Firestore récent
+
+IMPORTANT : cette version prépare et sécurise l'affichage. Elle ne déploie pas de passerelle sur le réseau Starlink Hôtel Manden et ne crée pas automatiquement le flux de télémétrie. Tant que le connecteur serveur n'a pas écrit ces champs après authentification, le statut restera gris. Ne jamais rendre ces champs modifiables depuis le formulaire client.
