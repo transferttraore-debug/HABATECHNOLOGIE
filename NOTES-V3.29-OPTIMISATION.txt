@@ -1,0 +1,3 @@
+HABATECH CONTROL V3.29 - OPTIMISATION
+
+Optimisation des ressources graphiques : recompression WebP en qualité 82 et réduction de palette des GIF animés. Dimensions et nombre d’images des animations conservés. Aucune suppression de fonctionnalité ou modification des données Firebase.

@@ -1,0 +1,10 @@
+HABATECH CONTROL V3.26 — STATUT STARLINK MANUEL
+
+- Ajout d'un contrôle administrateur par antenne : En ligne / Hors ligne / Non vérifié.
+- Enregistrement du statut, de sa source (manual), de l'heure et de l'identifiant administrateur.
+- Synchronisation Firestore en mode connecté ; persistance locale en mode démo local.
+- Journalisation de l'action dans events lorsque Firebase est utilisé.
+- Les statuts manuels sont visuellement marqués MANUEL et ne sont pas présentés comme une télémétrie Starlink.
+- Les états automatiques authentifiés conservent leur logique existante.
+
+Important : cette mise à jour ajoute la fonctionnalité à l'application. Elle ne modifie pas à distance le document Firestore de l'utilisateur ; l'état Hôtel Manden devra être appliqué dans l'interface après déploiement et connexion administrateur.

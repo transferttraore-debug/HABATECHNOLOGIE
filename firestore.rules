@@ -157,13 +157,14 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['source','level','message','createdAt'])
-        && request.resource.data.keys().hasOnly(['source','level','message','actorUid','targetUid','createdAt'])
+        && request.resource.data.keys().hasOnly(['source','level','message','actorUid','targetUid','targetId','createdAt'])
         && validText(request.resource.data.source, 120)
         && request.resource.data.level in ['info','warning','critical']
         && validText(request.resource.data.message, 2000)
         && request.resource.data.createdAt is timestamp
         && (!('actorUid' in request.resource.data) || request.resource.data.actorUid is string)
-        && (!('targetUid' in request.resource.data) || request.resource.data.targetUid is string);
+        && (!('targetUid' in request.resource.data) || request.resource.data.targetUid is string)
+        && (!('targetId' in request.resource.data) || request.resource.data.targetId is string);
       allow update, delete: if false;
     }
 

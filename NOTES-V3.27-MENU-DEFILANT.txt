@@ -1,0 +1,7 @@
+HABATECH CONTROL V3.27 — MENU LATÉRAL DÉFILANT
+
+- Ajout d’une barre de défilement verticale au menu latéral (menu hamburger sur mobile).
+- Le menu peut être parcouru jusqu’aux dernières rubriques sans masquer les éléments inférieurs.
+- Barre de défilement fine, assortie au thème bleu/cyan existant.
+- Défilement contenu dans le menu, sans déplacer la page principale.
+- Aucune modification des données Firebase, des comptes ou des fonctionnalités métier.

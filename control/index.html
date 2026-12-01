@@ -9,13 +9,19 @@
     :root{--bg:#07111f;--panel:#0d1b2d;--panel2:#10243a;--line:rgba(118,174,220,.16);--text:#eef6ff;--muted:#91a9c2;--cyan:#00d7f5;--blue:#287bff;--green:#35d68a;--amber:#ffbf47;--red:#ff667a;--shadow:0 18px 50px rgba(0,0,0,.24)}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,rgba(0,215,245,.13),transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
     button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-    aside{padding:24px 16px;border-right:1px solid var(--line);background:rgba(7,17,31,.9);position:sticky;top:0;height:100vh}
+    aside{padding:24px 16px;border-right:1px solid var(--line);background:rgba(7,17,31,.9);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;min-height:0}
+    /* V3.27 — menu latéral défilant sur mobile et desktop */
+    #sidebar{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(0,215,245,.65) rgba(7,17,31,.35)}
+    #sidebar::-webkit-scrollbar{width:7px}
+    #sidebar::-webkit-scrollbar-track{background:rgba(7,17,31,.35);border-radius:8px}
+    #sidebar::-webkit-scrollbar-thumb{background:rgba(0,215,245,.55);border-radius:8px;border:1px solid rgba(7,17,31,.5)}
+    #sidebar::-webkit-scrollbar-thumb:hover{background:rgba(0,215,245,.85)}
     .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 28px}.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#00d7f5,#0873db);color:#04101c;font-weight:950;font-size:23px;box-shadow:0 0 24px #00d7f533}
     .brand strong{font-size:18px;letter-spacing:1.4px}.brand strong span{color:var(--cyan)}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}
     .navlabel{padding:12px 12px 7px;color:#69849f;font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
     .nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#a9bfd4;padding:12px;border-radius:11px;text-align:left;margin:3px 0}
     .nav button:hover,.nav button.active{background:linear-gradient(90deg,rgba(0,215,245,.15),rgba(0,215,245,.035));color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}
-    .nav .ico{width:22px;text-align:center;font-size:17px}.sidefoot{position:absolute;bottom:18px;left:20px;right:20px;color:#718aa3;font-size:11px}
+    .nav .ico{width:22px;text-align:center;font-size:17px}.sidefoot{position:static;margin:24px 4px 4px;color:#718aa3;font-size:11px;flex:0 0 auto}
     main{min-width:0;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.top h1{font-size:clamp(23px,3vw,32px);margin:4px 0 0;letter-spacing:-.8px}.topright{display:flex;align-items:center;gap:10px}.livepill,.userpill{border:1px solid var(--line);background:#0d1b2d;border-radius:999px;padding:9px 13px;color:#bcd0e3;font-size:12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px #35d68a}
     .grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:linear-gradient(145deg,rgba(16,36,58,.94),rgba(10,25,42,.96));border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);min-width:0}
     .stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.staticon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#00d7f51a;color:var(--cyan);font-size:19px}.statnum{font-size:29px;font-weight:800;letter-spacing:-1px;margin-top:14px}.statnote{font-size:11px;color:#7892ac;margin-top:3px}
@@ -28,7 +34,7 @@
     .loginwrap{max-width:430px;margin:9vh auto;padding:18px}.loginbox{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#10243a,#091726);box-shadow:var(--shadow)}.loginbox h1{font-size:25px;margin:15px 0 5px}.loginbox p{font-size:12px;color:var(--muted);margin:0 0 22px}.loginbox .field{margin:13px 0}.loginbox .btn{width:100%;margin-top:8px;padding:13px}.loginerr{color:#ff9aaa;font-size:12px;margin-top:10px;min-height:18px}
     .mobilehead{display:none}.tagline{font-size:11px;color:#7e9ab5;margin-top:3px}
     @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}}
-    @media(max-width:720px){.shell{display:block}aside{position:fixed;z-index:20;top:0;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.mobilehead{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:#10243a;color:#fff;border-radius:10px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.userpill{display:none}main{padding:17px 14px 35px}.stats{gap:10px}.card{padding:14px}.statnum{font-size:24px}.sectionhead{align-items:flex-start}.formgrid{grid-template-columns:1fr}.sidefoot{position:static;margin:30px 8px 0}}
+    @media(max-width:720px){.shell{display:block}aside{position:fixed;z-index:20;top:0;bottom:0;left:0;width:260px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.mobilehead{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:#10243a;color:#fff;border-radius:10px}.top{align-items:flex-start}.topright{flex-direction:column;align-items:flex-end}.userpill{display:none}main{padding:17px 14px 35px}.stats{gap:10px}.card{padding:14px}.statnum{font-size:24px}.sectionhead{align-items:flex-start}.formgrid{grid-template-columns:1fr}.sidefoot{position:static;margin:24px 8px 4px}}
   
 
 /* HABATECH V3.0 — boutons bombés, relief 3D premium */
@@ -202,8 +208,8 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 
     <section class="view" id="view-starlink">
       <div class="sectionhead"><div><h2>Parc Starlink multi-sites</h2><p>Suivi des antennes et de leurs clients.</p></div><button class="btn primary" data-add="starlink">+ Ajouter une antenne</button></div>
-      <div class="equipment-visual-note">Statut simplifié : vert = confirmé en ligne, rouge = coupure confirmée, gris = aucune confirmation réelle. Aucun statut n’est déduit de la simple présence d’un compte ou d’un numéro de série.</div>
-      <div class="notice"><strong>Connexion multi-comptes :</strong> chaque site Starlink possède sa propre autorisation. L’état vert/rouge n’apparaît qu'après réception d'un signal authentifié par une passerelle ou un service serveur. Un état gris signifie que HABATECH ne dispose pas encore d'une confirmation. Pour l'API officielle, créez un compte de service dans le compte Starlink concerné (si celui-ci est éligible). Sinon, installez une passerelle locale sur le réseau de l'antenne. Ne saisissez jamais de mot de passe, jeton ou clé privée dans HABATECH.</div>
+      <div class="equipment-visual-note">Statut simplifié : vert = en ligne, rouge = hors ligne, gris = non vérifié. L’administrateur peut déclarer manuellement l’état de chaque antenne ; le badge indique alors « MANUEL ». Les états automatiques restent réservés aux mesures authentifiées.</div>
+      <div class="notice"><strong>Gestion des états :</strong> un administrateur peut choisir En ligne, Hors ligne ou Non vérifié dans la colonne Actions. Une déclaration manuelle est clairement marquée « MANUEL » et ne constitue pas une mesure automatique Starlink. Les états automatiques nécessitent toujours une télémétrie authentifiée. Ne saisissez jamais de mot de passe, jeton ou clé privée dans HABATECH.</div>
       <div class="card tablewrap"><table class="table"><thead><tr><th>Site / Client</th><th>Compte Starlink</th><th>Identifiant</th><th>Localisation</th><th>État</th><th>Dernière mesure</th></tr></thead><tbody id="starlinkRows"><tr><td colspan="6" class="muted">Aucune antenne enregistrée.</td></tr></tbody></table></div>
     </section>
 
@@ -421,9 +427,14 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const label = value === "online" ? "EN LIGNE" : value === "offline" ? "HORS LIGNE" : "À CONNECTER";
     return `<span class="state ${cls}">${label}</span>`;
   }
-  // Starlink : aucun statut vert/rouge sans confirmation authentifiée d'une passerelle ou API serveur.
+  // Statut Starlink : manuel (déclaratif) ou télémétrie authentifiée (automatique).
   function starlinkConnectionBadge(site) {
     const status=String(site?.status||"").toLowerCase();
+    if(site?.statusSource==="manual") {
+      if(!["online","offline"].includes(status)) return `<span class="state unknown" title="État non vérifié, défini manuellement">● NON VÉRIFIÉ · MANUEL</span>`;
+      const online=status==="online";
+      return `<span class="state ${online?"online":"offline"}" title="État déclaré manuellement">● ${online?"EN LIGNE":"HORS LIGNE"} · MANUEL</span>`;
+    }
     const trusted=site?.telemetryVerified===true && site?.statusSource==="trusted_gateway";
     if(!trusted || !["online","offline"].includes(status))
       return `<span class="state unknown" title="Aucune confirmation réelle reçue">● NON VÉRIFIÉ</span>`;
@@ -484,13 +495,28 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const body=$(id);
     if(!rows.length){body.innerHTML=`<tr><td colspan="${kind==="application"?7:6}" class="muted">Aucune donnée enregistrée.</td></tr>`;return;}
     body.innerHTML=rows.map(x=>{
-      const actions=currentRole==="admin"?`<td class="rowactions"><button class="btn" data-edit-kind="${kind}" data-edit-id="${safe(x.id)}">Modifier</button> <button class="btn danger" data-delete-kind="${kind}" data-delete-id="${safe(x.id)}">Supprimer</button></td>`:"";
+      const actions=currentRole==="admin"?`<td class="rowactions">${kind==="starlink"?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><select class="input" aria-label="État manuel" data-starlink-status-select="${safe(x.id)}" style="min-width:125px"><option value="online" ${x.status==="online"?"selected":""}>En ligne</option><option value="offline" ${x.status==="offline"?"selected":""}>Hors ligne</option><option value="unknown" ${!["online","offline"].includes(x.status)?"selected":""}>Non vérifié</option></select><button class="btn primary" data-starlink-status-save="${safe(x.id)}">Appliquer</button></div>`:""}<button class="btn" data-edit-kind="${kind}" data-edit-id="${safe(x.id)}">Modifier</button> <button class="btn danger" data-delete-kind="${kind}" data-delete-id="${safe(x.id)}">Supprimer</button></td>`:"";
       if(kind==="camera") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif de caméra" loading="lazy" decoding="async"><strong>${safe(x.name||"Caméra")}</strong></div></td><td>${safe(x.site||"—")}</td><td>${safe([x.manufacturer,x.model||x.cameraType||"Caméra"].filter(Boolean).join(" · "))}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}${x.connectionMethod?`<small style="display:block;color:var(--muted)">${safe(x.connectionMethod)}</small>`:""}</td>${actions}</tr>`;
       if(kind==="starlink") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif antenne Starlink" loading="lazy" decoding="async"><strong>${safe(x.site||"Site Starlink")}</strong></div></td><td>${safe(x.starlinkAccountName||"Compte non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.starlinkAccountEmail||"")}</small><small style="display:block;color:var(--muted)">${safe(x.accessMode||x.connectionMethod||"Mode à définir")}</small></td><td>${safe(x.deviceId||x.terminalId||x.kitSerial||"—")}</td><td>${safe(x.location||"Non précisée")}</td><td>${starlinkConnectionBadge(x)}</td><td>${safe(dateLabel(x.lastHeartbeatAt||x.lastSeen))}${x.gatewayId?`<small style="display:block;color:var(--muted)">Passerelle : ${safe(x.gatewayId)}</small>`:""}</td>${actions}</tr>`;
       return `<tr><td><strong>${safe(x.name||"Site Web")}</strong><small style="display:block;color:var(--muted)">${safe(x.category||"Projet Web")}</small></td><td>${safe(x.domain||x.url||"—")}${x.url?`<small style="display:block"><a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le site</a></small>`:""}</td><td>${safe(x.hostingProvider||x.hosting||"Non précisé")}<small style="display:block;color:var(--muted)">${safe(x.hostingPlan||"Formule non précisée")}</small></td><td>${safe(x.hostingAccountEmail||x.hostingUsername||"Non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.hostingUsername&&x.hostingAccountEmail?x.hostingUsername:"")}</small><small style="display:block;color:var(--muted)">${safe([x.firebaseProjectId?"Firebase":"",x.githubRepository?"GitHub":"",x.vercelProjectId?"Vercel":"",x.netlifySiteId?"Netlify":""].filter(Boolean).join(" · ")||"Aucun compte associé renseigné")}</small></td><td>${safe(x.hostingRenewalDate||"Non renseigné")}</td><td>${statusBadge(x.status)}</td>${actions}</tr>`;
     }).join("");
   }
   function bindRowActions(){
+    document.querySelectorAll("[data-starlink-status-save]").forEach(b=>b.addEventListener("click",async()=>{
+      if(currentRole!=="admin") return;
+      const id=b.dataset.starlinkStatusSave;
+      const select=document.querySelector(`[data-starlink-status-select="${CSS.escape(id)}"]`);
+      const next=select?.value;
+      if(!["online","offline","unknown"].includes(next)) return;
+      b.disabled=true;
+      try{
+        const patch={status:next,statusSource:"manual",telemetryVerified:false,statusUpdatedAt:localMode?new Date().toISOString():serverTimestamp(),statusUpdatedBy:currentUser?.uid||"local-admin",updatedAt:localMode?new Date().toISOString():serverTimestamp()};
+        if(localMode){const item=localData.starlink_sites.find(x=>x.id===id);if(!item)throw new Error("Antenne introuvable");Object.assign(item,patch);localEvent(`État Starlink modifié manuellement : ${item.site} → ${next}`,"info");saveLocalData();}
+        else {if(!db||!currentUser)throw new Error("Connexion Firebase requise");await updateDoc(doc(db,"starlink_sites",id),patch);try{await addDoc(collection(db,"events"),{source:"Administration Starlink",level:next==="offline"?"warning":"info",message:`État manuel de l’antenne ${id} : ${next}`,actorUid:currentUser.uid,targetId:id,createdAt:serverTimestamp()});}catch(_){}}
+        await refreshData();
+      }catch(err){alert("Mise à jour impossible : "+(err.message||"vérifiez les droits Firebase"));}
+      finally{b.disabled=false;}
+    }));
     document.querySelectorAll("[data-edit-kind]").forEach(b=>b.addEventListener("click",()=>{
       const kind=b.dataset.editKind, id=b.dataset.editId;
       const coll={camera:"cameras",starlink:"starlink_sites",application:"applications"}[kind];
