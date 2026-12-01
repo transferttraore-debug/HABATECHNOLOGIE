@@ -1,0 +1,14 @@
+HABATECH CONTROL V3.12 — COMPTES PLATEFORMES ASSOCIES
+
+Ajouts au registre Sites Web & hébergements :
+- Firebase : Project ID, URL console, email du compte, référence coffre-fort.
+- GitHub : organisation/propriétaire, dépôt, email du compte, référence coffre-fort.
+- Vercel : Project ID, Team, URL du projet, email du compte, référence coffre-fort.
+- Netlify : Site ID, Team, URL du site, email du compte, référence coffre-fort.
+- Plateforme de déploiement principale et aperçu des plateformes renseignées dans la liste.
+
+SECURITE : aucun mot de passe, token, clé API, secret OAuth ou clé privée ne doit être saisi dans ces champs. Les identifiants secrets restent dans un gestionnaire sécurisé ; l'application ne conserve qu'une référence au coffre.
+
+LIMITES : cette version centralise les métadonnées et liens des comptes. Elle n'effectue pas encore d'authentification OAuth, de lecture automatique des projets ou de déploiement depuis Firebase/GitHub/Vercel/Netlify. Ces fonctions nécessitent des intégrations OAuth sécurisées et un service backend.
+
+Les règles Firestore de la collection applications acceptent les nouveaux champs et valident les URL HTTPS. Publier firestore.rules avant usage cloud.

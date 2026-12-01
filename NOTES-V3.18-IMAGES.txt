@@ -1,0 +1,7 @@
+HABATECH CONTROL V3.18 — CORRECTION DES IMAGES
+
+- Correction des images manquantes sur la page de démonstration Starlink et caméras.
+- Les trois visuels d’équipement (Starlink, caméra dôme, caméra bullet) sont désormais embarqués en data URI WebP dans la page de contrôle.
+- Les tableaux et le résumé des équipements utilisent les mêmes visuels embarqués, sans dépendre des chemins relatifs /assets ou de la route /main.
+- Aucun changement aux données Firebase, aux identifiants des équipements ou aux règles Firestore.
+- Visuels illustratifs uniquement : ils ne représentent pas un flux vidéo ou une télémétrie réelle.

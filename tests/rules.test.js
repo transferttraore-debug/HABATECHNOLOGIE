@@ -97,6 +97,9 @@ test("admin : affecte et ferme un ticket, crée un ticket pour un client", async
 test("applications : admin seulement, https obligatoire", async () => {
   await assertFails(getDoc(doc(clientA(), "applications/app1")));
   await assertSucceeds(addDoc(collection(admin(), "applications"), { name: "N", url: "https://ok.com", status: "pending" }));
+  await assertSucceeds(addDoc(collection(admin(), "applications"), { name: "Site client", domain: "site.example", url: "https://site.example", hostingProvider: "Vercel", hostingAccountEmail: "admin@example.com", hostingUsername: "admin-site", hostingRenewalDate: "2027-01-01", hostingCost: 120, hostingCurrency: "USD", vaultReference: "Coffre/clients/site", status: "pending" }));
+  await assertFails(addDoc(collection(admin(), "applications"), { name: "Site", hostingPassword: "secret123", status: "pending" }));
+  await assertFails(addDoc(collection(admin(), "applications"), { name: "Site", hostingCost: -10, status: "pending" }));
   await assertFails(addDoc(collection(admin(), "applications"), { name: "N", url: "javascript:alert(1)", status: "pending" }));
   await assertFails(addDoc(collection(admin(), "applications"), { name: "N", url: "http://insecure.com", status: "pending" }));
   await assertSucceeds(deleteDoc(doc(admin(), "applications/app1")));
@@ -141,4 +144,27 @@ test("events : admin lit et ajoute, personne ne modifie", async () => {
   await assertFails(updateDoc(doc(admin(), "events/e1"), { message: "x" }));
   await assertFails(getDoc(doc(clientA(), "events/e1")));
   await assertFails(addDoc(collection(clientA(), "events"), { source: "x", level: "info", message: "x", createdAt: ts() }));
+});
+
+
+test("factures : champs autorisés et montants contrôlés", async () => {
+  const valid = { reference: "HT-F-1", clientName: "Client", clientPhone: "+224600000000", description: "Maintenance", amount: 100000, paidAmount: 0, status: "En attente", dueDate: "2026-12-15", createdAt: ts(), createdBy: "adminUid" };
+  await assertSucceeds(addDoc(collection(admin(), "invoices"), valid));
+  await assertFails(addDoc(collection(admin(), "invoices"), { ...valid, password: "secret" }));
+  await assertFails(addDoc(collection(admin(), "invoices"), { ...valid, paidAmount: 100001 }));
+  await assertFails(addDoc(collection(admin(), "invoices"), { ...valid, amount: -1 }));
+});
+
+test("interventions : liste blanche et champs validés", async () => {
+  const valid = { title: "Installation caméra", site: "Site A", technicianName: "Technicien", scheduledAt: "2026-12-05T10:00", priority: "Normale", status: "Planifiée", details: "Contrôle", createdAt: ts(), createdBy: "adminUid" };
+  await assertSucceeds(addDoc(collection(admin(), "interventions"), valid));
+  await assertFails(addDoc(collection(admin(), "interventions"), { ...valid, accessToken: "secret" }));
+  await assertFails(addDoc(collection(admin(), "interventions"), { ...valid, priority: "Extrême" }));
+});
+
+test("journal : événements typés, non modifiables et non supprimables", async () => {
+  await assertSucceeds(addDoc(collection(admin(), "events"), { source: "Administration", level: "info", message: "Action test", actorUid: "adminUid", createdAt: ts() }));
+  await assertFails(addDoc(collection(admin(), "events"), { source: "Admin", level: "danger", message: "x", createdAt: ts() }));
+  await assertFails(addDoc(collection(admin(), "events"), { source: "Admin", level: "info", message: "x", createdAt: ts(), secret: "no" }));
+  await assertFails(deleteDoc(doc(admin(), "events/e1")));
 });

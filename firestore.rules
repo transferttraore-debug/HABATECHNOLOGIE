@@ -26,11 +26,12 @@ service cloud.firestore {
         (isTechnician() && resource.data.assignedTo == request.auth.uid);
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['name','site','ownerUid','createdBy','createdAt','status'])
-        && request.resource.data.keys().hasOnly(['name','site','ownerUid','assignedTo','manufacturer','model','serial','location','cameraType','connectionMethod','powerSource','status','createdBy','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','site','ownerUid','assignedTo','manufacturer','model','serial','cloudDeviceId','location','cameraType','connectionMethod','connectionHost','connectionPort','gatewayId','powerSource','status','createdBy','createdAt'])
         && validText(request.resource.data.name, 120)
         && validText(request.resource.data.site, 120)
         && request.resource.data.ownerUid is string
-        && request.resource.data.createdBy == request.auth.uid;
+        && request.resource.data.createdBy == request.auth.uid
+        && (!('connectionMethod' in request.resource.data) || request.resource.data.connectionMethod in ['Connecteur distant sécurisé','P2P / Cloud constructeur','ONVIF via connecteur','RTSP via connecteur','À configurer']);
       allow update, delete: if isAdmin();
     }
 
@@ -39,18 +40,28 @@ service cloud.firestore {
         (isTechnician() && resource.data.assignedTo == request.auth.uid);
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['site','ownerUid','createdBy','createdAt','status'])
-        && request.resource.data.keys().hasOnly(['site','ownerUid','assignedTo','deviceId','location','plan','status','createdBy','createdAt'])
+        && request.resource.data.keys().hasOnly(['site','ownerUid','assignedTo','deviceId','kitSerial','terminalId','location','plan','connectionMethod','gatewayId','status','createdBy','createdAt'])
         && validText(request.resource.data.site, 120)
         && request.resource.data.ownerUid is string
-        && request.resource.data.createdBy == request.auth.uid;
+        && request.resource.data.createdBy == request.auth.uid
+        && (!('connectionMethod' in request.resource.data) || request.resource.data.connectionMethod in ['Connecteur distant sécurisé','API officielle Starlink','Identification seulement']);
       allow update, delete: if isAdmin();
     }
 
     match /applications/{id} {
       allow read, delete: if isAdmin();
       allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name','category','url','domain','repository','hosting','hostingProvider','hostingPlan','hostingPanelUrl','hostingAccountEmail','hostingUsername','hostingRenewalDate','hostingBillingCycle','hostingCost','hostingCurrency','dnsProvider','sslExpiry','supportContact','vaultReference','deployProvider','firebaseProjectId','firebaseConsoleUrl','firebaseAccountEmail','firebaseVaultReference','githubOrganization','githubRepository','githubAccountEmail','githubVaultReference','vercelProjectId','vercelTeam','vercelDashboardUrl','vercelAccountEmail','vercelVaultReference','netlifySiteId','netlifyTeam','netlifyDashboardUrl','netlifyAccountEmail','netlifyVaultReference','status','ownerUid','createdBy','createdAt','updatedAt'])
+        && validText(request.resource.data.get('name',''), 160)
         && httpsOrEmpty(request.resource.data.get('url', ''))
-        && httpsOrEmpty(request.resource.data.get('repository', ''));
+        && httpsOrEmpty(request.resource.data.get('repository', ''))
+        && httpsOrEmpty(request.resource.data.get('hostingPanelUrl', ''))
+        && httpsOrEmpty(request.resource.data.get('firebaseConsoleUrl', ''))
+        && httpsOrEmpty(request.resource.data.get('vercelDashboardUrl', ''))
+        && httpsOrEmpty(request.resource.data.get('netlifyDashboardUrl', ''))
+        && (!('deployProvider' in request.resource.data) || request.resource.data.deployProvider in ['Firebase Hosting','Vercel','Netlify','Autre / non défini'])
+        && (!('hostingCost' in request.resource.data) || request.resource.data.hostingCost is number && request.resource.data.hostingCost >= 0)
+        && (!('hostingCurrency' in request.resource.data) || request.resource.data.hostingCurrency in ['GNF','USD','EUR','XOF']);
     }
 
     match /tickets/{id} {
@@ -91,17 +102,64 @@ service cloud.firestore {
         && request.resource.data.role in ['client','technician']
         && validText(request.resource.data.name, 120)
         && request.resource.data.keys().hasOnly(['uid','name','email','phone','role','clientName','status','mustChangePassword','createdBy','createdAt']);
-      allow update: if (isAdmin() && request.resource.data.role in ['client','technician'])
+      allow update: if (isAdmin() && request.resource.data.role in ['client','technician']
+        && request.resource.data.status in ['Actif','Suspendu']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','phone','role','status','updatedAt']))
         || (signedIn() && request.auth.uid == id
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mustChangePassword','passwordChangedAt'])
             && request.resource.data.mustChangePassword == false);
       allow delete: if isAdmin();
     }
 
+    match /invoices/{id} {
+      allow read: if isAdmin();
+      // Liste blanche : empêche l'enregistrement accidentel de mots de passe ou champs non prévus.
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll(['reference','clientName','description','amount','paidAmount','status','createdAt','createdBy'])
+        && request.resource.data.keys().hasOnly(['reference','clientName','clientPhone','description','amount','paidAmount','status','dueDate','createdAt','createdBy'])
+        && validText(request.resource.data.reference, 80)
+        && validText(request.resource.data.clientName, 160)
+        && validText(request.resource.data.description, 1000)
+        && (!('clientPhone' in request.resource.data) || request.resource.data.clientPhone is string && request.resource.data.clientPhone.size() <= 40)
+        && (!('dueDate' in request.resource.data) || request.resource.data.dueDate is string)
+        && request.resource.data.amount is number && request.resource.data.amount > 0
+        && request.resource.data.paidAmount is number
+        && request.resource.data.paidAmount >= 0
+        && request.resource.data.paidAmount <= request.resource.data.amount
+        && request.resource.data.status in ['Brouillon','En attente','Partiellement payée','Payée','En retard']
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdBy == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    match /interventions/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasAll(['title','site','scheduledAt','priority','status','createdAt','createdBy'])
+        && request.resource.data.keys().hasOnly(['title','site','technicianName','scheduledAt','priority','status','details','createdAt','createdBy'])
+        && validText(request.resource.data.title, 180)
+        && validText(request.resource.data.site, 180)
+        && request.resource.data.scheduledAt is string
+        && (!('technicianName' in request.resource.data) || request.resource.data.technicianName is string && request.resource.data.technicianName.size() <= 160)
+        && (!('details' in request.resource.data) || request.resource.data.details is string && request.resource.data.details.size() <= 2000)
+        && request.resource.data.priority in ['Basse','Normale','Haute','Urgente']
+        && request.resource.data.status in ['Planifiée','Confirmée','En cours','Terminée','Reportée']
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.createdBy == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
     match /events/{id} {
       allow read: if isAdmin();
       allow create: if isAdmin()
-        && request.resource.data.keys().hasOnly(['source','level','message','actorUid','targetUid','createdAt']);
+        && request.resource.data.keys().hasAll(['source','level','message','createdAt'])
+        && request.resource.data.keys().hasOnly(['source','level','message','actorUid','targetUid','createdAt'])
+        && validText(request.resource.data.source, 120)
+        && request.resource.data.level in ['info','warning','critical']
+        && validText(request.resource.data.message, 2000)
+        && request.resource.data.createdAt is timestamp
+        && (!('actorUid' in request.resource.data) || request.resource.data.actorUid is string)
+        && (!('targetUid' in request.resource.data) || request.resource.data.targetUid is string);
       allow update, delete: if false;
     }
 

@@ -1,0 +1,15 @@
+HABATECH CONTROL V3.3 — MODULE ENRICHI
+
+Mode local :
+- Donnees persistantes dans le stockage local du navigateur.
+- Creation et gestion des cameras, sites Starlink, applications, tickets et profils locaux.
+- Journal des evenements locaux.
+- Edition et suppression des actifs/applications ; suivi des tickets.
+- Aucun envoi automatique vers Firebase. Les profils locaux ne sont pas des comptes Firebase.
+- Mode Firebase conserve l'authentification existante.
+
+Identifiants de demonstration :
+admin@habatech.local
+Admin2081@
+
+Attention : identifiants locaux visibles dans le code client. Ne pas exposer en production publique. Les données locales sont propres au navigateur et ne sont pas chiffrées par cette application.

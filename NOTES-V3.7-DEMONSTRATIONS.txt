@@ -1,0 +1,4 @@
+V3.7 — Centre de démonstration initial.
+Les simulations sont fictives et ne sont pas enregistrées dans Firebase.
+Périmètre actuel depuis V3.10 : Starlink et caméras uniquement.
+Les anciennes simulations routeur MikroTik et Wi-Fi ont été retirées de l'interface.

@@ -24,7 +24,7 @@
     .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed rgba(118,174,220,.22);border-radius:13px;font-size:12px}.empty b{display:block;color:#d8e8f7;font-size:14px;margin-bottom:5px}
     .view{display:none}.view.active{display:block}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:580px}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:#7892ac;font-size:10px;text-transform:uppercase;letter-spacing:1px}.table td{color:#d7e6f5}
     .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#9bb2c9;font-size:11px;margin:0 0 6px}.field input,.field select{width:100%;background:#071525;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-    .notice{padding:13px 15px;border-radius:12px;background:#ffbf4710;border:1px solid #ffbf4730;color:#f5d69b;font-size:12px;margin-bottom:16px}.muted{color:var(--muted)}.hidden{display:none!important}
+    .notice{padding:13px 15px;border-radius:12px;background:#ffbf4710;border:1px solid #ffbf4730;color:#f5d69b;font-size:12px;margin-bottom:16px}.muted{color:var(--muted)}.hidden{display:none!important}.rowactions{white-space:nowrap}.btn.danger{border-color:#ef6474;color:#ff9aaa}
     .loginwrap{max-width:430px;margin:9vh auto;padding:18px}.loginbox{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#10243a,#091726);box-shadow:var(--shadow)}.loginbox h1{font-size:25px;margin:15px 0 5px}.loginbox p{font-size:12px;color:var(--muted);margin:0 0 22px}.loginbox .field{margin:13px 0}.loginbox .btn{width:100%;margin-top:8px;padding:13px}.loginerr{color:#ff9aaa;font-size:12px;margin-top:10px;min-height:18px}
     .mobilehead{display:none}.tagline{font-size:11px;color:#7e9ab5;margin-top:3px}
     @media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}}
@@ -73,6 +73,42 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   }
 }
 
+
+/* V3.6 — supervision visuelle des équipements */
+.recent-equipment-thumb{width:58px;height:46px;object-fit:contain;background:#eef4fb;border:1px solid #d7e4f2;border-radius:9px;padding:2px;flex:0 0 auto}
+@media(max-width:700px){.recent-equipment-thumb{width:52px;height:42px}}
+
+.equipment-thumb{width:76px;height:54px;object-fit:contain;display:inline-block;background:linear-gradient(145deg,#f7fbff,#e8f1fb);border:1px solid #d7e4f2;border-radius:10px;padding:3px;vertical-align:middle;box-shadow:0 3px 10px rgba(15,55,100,.08)}
+.equipment-namecell{display:flex;align-items:center;gap:10px;min-width:190px}.equipment-namecell strong{display:block}.equipment-visual-note{font-size:12px;color:var(--muted,#718096);margin:8px 0 12px}.equipment-live-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line,#dce5ef);border-radius:13px;background:linear-gradient(135deg,#fff,#f5f9ff);margin:7px 0}.equipment-live-card img{width:82px;height:62px;object-fit:contain;border-radius:9px;background:#eef4fb}.equipment-live-card .itembody{flex:1;min-width:0}.equipment-live-card .itembody small{display:block;color:var(--muted,#718096)}
+@media(max-width:700px){.equipment-thumb{width:62px;height:48px}.equipment-namecell{min-width:150px;gap:7px}.equipment-live-card img{width:68px;height:54px}}
+
+
+/* V3.7 — laboratoire de démonstration (données fictives, aucune écriture Firebase) */
+.demo-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px solid #ffbf4750;background:linear-gradient(110deg,#ffbf4718,#00d7f50b);border-radius:14px;margin-bottom:16px}.demo-banner strong{color:#ffd27a}.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.demo-card{overflow:hidden;position:relative}.demo-card-head{display:flex;align-items:center;gap:14px}.demo-device-img{width:112px;height:88px;object-fit:contain;display:block;background:linear-gradient(145deg,#f7fbff,#dceafa);border-radius:13px;padding:7px;flex:0 0 auto}.demo-device-meta{min-width:0;flex:1}.demo-device-meta h3{font-size:16px;margin:0 0 3px}.demo-device-meta p{font-size:11px;color:var(--muted);margin:0}.demo-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.demo-metric{padding:11px 9px;border:1px solid var(--line);border-radius:11px;background:#061525;text-align:center}.demo-metric strong{display:block;font-size:18px;color:#e9faff}.demo-metric small{font-size:10px;color:var(--muted)}.demo-log{font-size:11px;color:#9bb2c9;padding:10px 12px;background:#061525;border-radius:10px;min-height:38px}.demo-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}.demo-state{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;padding:5px 9px;border-radius:99px;background:#35d68a18;color:var(--green)}.demo-state.paused{background:#ffbf4718;color:var(--amber)}.demo-state.alert{background:#ff667a18;color:var(--red)}.demo-state:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}@media(max-width:760px){.demo-grid{grid-template-columns:1fr}.demo-device-img{width:88px;height:76px}.demo-metric strong{font-size:16px}}
+
+
+/* V3.9 — Centre de rapports premium */
+.report-hero{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:175px;background:radial-gradient(circle at 90% 10%,rgba(0,215,245,.20),transparent 34%),linear-gradient(120deg,#102e4b,#071727);border-color:rgba(0,215,245,.24);overflow:hidden}.report-hero>div:first-child{max-width:680px}.report-kicker{font-size:9px;font-weight:900;letter-spacing:1.7px;color:#48d8ec}.report-hero h2{font-size:25px;margin:10px 0 6px;color:#f3f9ff}.report-hero p{font-size:12px;color:#a9bfd3;margin:0}.report-hero-mark{font-size:105px;line-height:1;font-weight:900;color:rgba(72,216,236,.16);padding:0 20px}.report-tools{margin-top:16px}.report-tools h3{font-size:15px;margin:0 0 8px}.report-export-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.report-generate{display:flex;flex-direction:column;justify-content:space-between;gap:15px;background:linear-gradient(145deg,rgba(0,215,245,.09),rgba(16,36,58,.94))}.report-generate .btn{align-self:flex-start}.report-info-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}.report-info-grid .card{display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;padding:13px}.report-info-icon{grid-row:span 2;width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#00d7f51a;color:var(--cyan);font-size:20px}.report-info-grid strong{font-size:12px}.report-info-grid small{font-size:10px;color:var(--muted)}@media(max-width:760px){.report-hero{min-height:145px}.report-hero h2{font-size:20px}.report-hero-mark{font-size:70px;padding:0}.report-info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.report-export-actions{display:grid;grid-template-columns:1fr}.report-generate .btn{width:100%}}
+
+
+/* V3.13 — compresseur d'images local */
+#imageFiles{display:block;width:100%;background:#071525;border:1px dashed rgba(0,215,245,.4);border-radius:11px;padding:14px;color:#dceeff}
+#imageQuality{accent-color:var(--cyan)}.image-result{overflow:hidden;padding:12px}.image-result img{width:100%;height:150px;object-fit:contain;background:#071525;border-radius:10px}.image-result h3{font-size:13px;overflow-wrap:anywhere}.image-result .muted{font-size:11px}.image-result-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.image-result-actions .btn{font-size:11px;padding:8px 10px}
+@media(max-width:720px){#view-image-compressor .twocol{grid-template-columns:1fr}.image-result img{height:130px}}
+
+
+    .privacy-content h3{color:#eaf8ff;font-size:14px;margin:20px 0 6px}.privacy-content p,.privacy-content li{color:#b4c8dc;font-size:13px;line-height:1.7}.privacy-content ul{padding-left:20px}.privacy-meta{font-size:11px;color:#7f9bb5}
+    .privacy-overlay{position:fixed;inset:0;z-index:100;background:rgba(2,8,16,.88);backdrop-filter:blur(8px);overflow:auto;padding:24px 14px;display:none}.privacy-overlay.open{display:block}.privacy-dialog{max-width:900px;margin:20px auto;background:#0d1b2d;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);box-shadow:var(--shadow)}.privacy-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.privacy-link{display:inline-block;margin-top:16px;color:#8ceeff;font-size:12px;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0}
+    @media(max-width:600px){.privacy-overlay{padding:8px}.privacy-dialog{margin:8px auto}.privacy-top{align-items:flex-start}}
+
+/* V3.15 — consentement cookies */
+.cookie-banner{position:fixed;z-index:120;left:18px;right:18px;bottom:18px;max-width:900px;margin:auto;padding:18px;background:linear-gradient(145deg,#10243a,#091726);border:1px solid rgba(0,215,245,.38);border-radius:17px;box-shadow:0 18px 55px rgba(0,0,0,.55);display:none;gap:16px;align-items:center;justify-content:space-between}
+.cookie-banner.show{display:flex}.cookie-copy{min-width:0}.cookie-copy strong{display:block;font-size:14px;margin-bottom:4px}.cookie-copy p{font-size:12px;color:#a9bfd4;margin:0}.cookie-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}.cookie-actions .btn{white-space:nowrap}
+.cookie-settings{position:fixed;z-index:110;right:14px;bottom:14px;border:1px solid rgba(0,215,245,.4);background:#10243a;color:#dffaff;border-radius:999px;padding:9px 13px;font-size:11px;box-shadow:0 6px 18px #0006}
+.cookie-preferences{position:fixed;inset:0;z-index:130;background:rgba(2,8,16,.88);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}.cookie-preferences.open{display:flex}.cookie-preferences .privacy-dialog{width:min(540px,100%);margin:0}.cookie-choice{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.cookie-choice small{display:block;color:var(--muted);font-size:11px}.cookie-choice input{width:19px;height:19px;accent-color:var(--cyan)}
+@media(max-width:650px){.cookie-banner{left:10px;right:10px;bottom:10px;display:none;flex-direction:column;align-items:stretch;padding:15px}.cookie-banner.show{display:flex}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button{width:100%}.cookie-settings{right:12px;left:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);font-size:10px;padding:8px 11px}.public-legal-links{gap:8px;flex-wrap:wrap}.side-legal-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}}
+.public-legal-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.public-legal-links .privacy-link{margin-top:8px}.side-legal-links button{background:none;border:0;color:#8ceeff;text-decoration:underline;font-size:10px;padding:0;cursor:pointer}.side-legal-links button:hover{color:#fff}
+
 </style>
 </head>
 <body>
@@ -82,12 +118,17 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     <h1>Accès administrateur</h1>
     <p>Connectez-vous pour superviser vos installations et applications.</p>
     <form id="loginForm">
-      <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="username" required placeholder="admin@habatech..."></div>
+      <div class="field"><label for="email">Identifiant</label><input id="email" type="text" autocomplete="username" required placeholder="admin@habatech.local" value="admin@habatech.local"></div>
       <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe"></div>
       <button class="btn primary" type="submit" id="loginBtn">Se connecter</button>
       <div class="loginerr" id="loginError"></div>
     </form>
-    <div class="notice" style="margin:18px 0 0">Firebase doit être configuré et le compte administrateur autorisé avant toute connexion. Aucun compte par défaut n'est créé.</div>
+    <div class="notice" style="margin:18px 0 0">Accès local de démonstration : fonctionne sans compte Firebase. Les données cloud ne sont pas disponibles hors connexion.</div>
+    <div class="public-legal-links" aria-label="Informations légales">
+      <button class="privacy-link" type="button" data-open-privacy>Politique de confidentialité</button>
+      <span aria-hidden="true">·</span>
+      <button class="privacy-link" type="button" data-open-cookie-settings>Préférences cookies</button>
+    </div>
   </div>
 </div>
 
@@ -113,14 +154,22 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       <button class="active" data-view="dashboard"><span class="ico">▦</span>Vue générale</button>
       <button data-view="cameras"><span class="ico">◉</span>Caméras multi-marques</button>
       <button data-view="starlink"><span class="ico">◌</span>Antennes Starlink</button>
+      <button data-view="demos"><span class="ico">▶</span>Démonstrations</button>
+      <button data-view="image-compressor" class="admin-only"><span class="ico">▧</span>Compresseur d’images</button>
       <button data-view="applications" class="admin-only"><span class="ico">▣</span>Applications & activités</button>
       <button data-view="users" class="admin-only"><span class="ico">♙</span>Utilisateurs & clients</button>
       <button data-view="tickets"><span class="ico">▤</span>Tickets d'assistance</button>
+      <button data-view="invoices" class="admin-only"><span class="ico">₣</span>Factures & paiements</button>
+      <button data-view="interventions" class="admin-only"><span class="ico">▣</span>Planning interventions</button>
+      <button data-view="reports" class="admin-only"><span class="ico">▥</span>Rapports & exports</button>
       <button data-view="events" class="admin-only"><span class="ico">◷</span>Journal des événements</button>
+      <button data-view="privacy"><span class="ico">♧</span>Confidentialité</button>
     </nav>
     <div class="navlabel admin-only">Administration</div>
     <nav class="nav admin-only"><button data-view="settings"><span class="ico">⚙</span>Configuration</button></nav>
-    <div class="sidefoot">HABATECH © 2026<br>Console privée — accès administrateur</div>
+    <div class="sidefoot">HABATECH © 2026<br>Console privée — accès administrateur
+      <div class="side-legal-links"><button type="button" data-open-privacy>Confidentialité</button><button type="button" data-open-cookie-settings>Préférences cookies</button></div>
+    </div>
   </aside>
 
   <main>
@@ -129,7 +178,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         <button class="mobilehead" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
         <div><div class="eyebrow">Centre de supervision</div><h1 id="pageTitle">Vue générale</h1><div class="tagline" id="pageSubtitle">Vue d'ensemble de vos actifs techniques</div></div>
       </div>
-      <div class="topright"><div class="livepill"><span class="dot"></span><span id="connectionLabel">Session sécurisée</span></div><div class="userpill" id="userLabel">Administrateur</div><button class="btn" id="logoutBtn">Déconnexion</button></div>
+      <div class="topright"><div class="livepill"><span class="dot"></span><span id="connectionLabel">Session sécurisée</span></div><div class="userpill" id="userLabel">Administrateur</div><button class="btn" id="refreshDataBtn" type="button" title="Actualiser les données">↻ Actualiser</button><button class="btn" id="logoutBtn">Déconnexion</button></div>
     </header>
 
     <div class="notice" id="setupNotice">Mode de préparation : configurez Firebase et vos passerelles Dahua / Starlink. Les statuts ne seront considérés comme réels qu'après réception de mesures signées par les connecteurs.</div>
@@ -149,40 +198,123 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 
     <section class="view" id="view-cameras">
       <div class="sectionhead"><div><h2>Parc de vidéosurveillance multi-marques</h2><p>Référencement des caméras, NVR et emplacements.</p></div><button class="btn primary" data-add="camera">+ Ajouter une caméra</button></div>
-      <div class="notice">Le navigateur ne lit pas directement un flux RTSP privé. La vidéo en direct nécessitera un NVR ou une passerelle sécurisée qui convertit le flux vers WebRTC/HLS avec authentification.</div>
+      <div class="equipment-visual-note">Visuels réalistes indicatifs des modèles. Le badge d’état et la dernière activité proviennent des données de l’équipement ; aucune mesure n’est inventée.</div><div class="notice">Le navigateur ne lit pas directement un flux RTSP privé. La vidéo en direct nécessitera un NVR ou une passerelle sécurisée qui convertit le flux vers WebRTC/HLS avec authentification. Les mots de passe caméra ne sont jamais enregistrés dans Firestore : ils doivent être configurés sur le connecteur du site.</div>
       <div class="card tablewrap"><table class="table"><thead><tr><th>Nom</th><th>Site</th><th>Type</th><th>État</th><th>Dernière mesure</th></tr></thead><tbody id="cameraRows"><tr><td colspan="5" class="muted">Aucune caméra enregistrée.</td></tr></tbody></table></div>
     </section>
 
     <section class="view" id="view-starlink">
       <div class="sectionhead"><div><h2>Parc Starlink multi-sites</h2><p>Suivi des antennes et de leurs clients.</p></div><button class="btn primary" data-add="starlink">+ Ajouter une antenne</button></div>
-      <div class="notice">Les métriques réelles (débit, latence, obstruction et disponibilité) nécessitent un connecteur autorisé installé sur le réseau du site ou une API compatible. Ne saisissez pas vos mots de passe Starlink ici.</div>
+      <div class="equipment-visual-note">Visuel réaliste de l’antenne. Le statut reste « À connecter » tant qu’une télémétrie réelle n’est pas reçue.</div><div class="notice">Les métriques réelles (débit, latence, obstruction et disponibilité) nécessitent un connecteur autorisé installé sur le réseau du site ou une API compatible. Ne saisissez pas vos mots de passe Starlink ici.</div>
       <div class="card tablewrap"><table class="table"><thead><tr><th>Site / Client</th><th>Identifiant</th><th>Localisation</th><th>État</th><th>Dernière mesure</th></tr></thead><tbody id="starlinkRows"><tr><td colspan="5" class="muted">Aucune antenne enregistrée.</td></tr></tbody></table></div>
     </section>
 
+    <section class="view" id="view-demos">
+      <div class="sectionhead"><div><h2>Centre de démonstration</h2><p>Découvrez les fonctions de supervision avant de connecter vos équipements.</p></div></div>
+      <div class="demo-banner"><div><strong>MODE DÉMONSTRATION — DONNÉES SIMULÉES</strong><div class="muted" style="font-size:11px">Les valeurs et états ci-dessous sont fictifs. Aucune commande n'est envoyée aux appareils et aucune donnée n'est enregistrée dans Firebase.</div></div><button class="btn primary" id="demoToggle">▶ Démarrer les démonstrations</button></div>
+      <div class="demo-grid">
+        <article class="card demo-card"><div class="demo-card-head"><img class="demo-device-img" src="data:image/webp;base64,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" alt="Antenne Starlink illustrative"><div class="demo-device-meta"><h3>Starlink — liaison satellite</h3><p>Simulation de connectivité et de qualité réseau</p><span class="demo-state paused" id="demoStarState">En attente</span></div></div><div class="demo-metrics"><div class="demo-metric"><strong id="demoStarDown">—</strong><small>Débit descendant</small></div><div class="demo-metric"><strong id="demoStarUp">—</strong><small>Débit montant</small></div><div class="demo-metric"><strong id="demoStarPing">—</strong><small>Latence</small></div></div><div class="demo-log" id="demoStarLog">Simulation arrêtée. Cliquez sur « Démarrer ».</div></article>
+        <article class="card demo-card"><div class="demo-card-head"><img class="demo-device-img" src="data:image/webp;base64,UklGRqIRAABXRUJQVlA4IJYRAADQVACdASqlAKEAPj0ci0QiIaETWj40IAPEspbABSdPjKofg62fab8x/1V9sfiRdPz+d+gD+Qf7L9XfeY9GP+I9QD9ROs89ADy1/2v+Fj9zP2W9qe6MfkB58+VL197c/kT8ctgHqQfLfvH+i/tH7d/mV7Tf4Z/lV8I/JHUI/Iv5z/hPy5/sX7Y838Ab8z/p3+W/MD+1/th7Of+H6dfX7/X+4F/M/6b/i/zc54Dz72Bf5f/a/9//gvYY/3f8p+UfvI/O/8X/2/818B38p/qP+x/vn+L/7f7/8sB+06BT6TKLGU/SOZ22xS6/kZnEK382P8dlxLaJHDM04uZ0sjLatMOWO9AZaOU6gwVWwxl/Gp2jvaEVyq7NXfh3p5r0FT093stgKMAWY8h6VzdRM9EHWE7380Qkrkc1vO5DQiwwjeCF1s5rFSUep0o0naFSWb2eV9eVdk2oJQV+9zd3rf7yG7ko/Lxri5jQXtPTpDvnxs/5OwofSry+CVU8kXYDtq7WokZihuGQs5TI2HBNhbnDXGYXg2FSwwwuSFpqzj8YMWRFgmPDhalOvgvS73cdMt6tTYl7gSUCGIgwb2ueL/PqwrUcw5+hibpDucMsEbd2rnlEYWJwl5Z7qpScdlgxcg6siWzBI6y8kw89dj7Rexu3+5WuQBPloA5tCB3rmmDzkHGM6iss99PipNH1KGsfiFGt2Oe/d/J8Qg96UldxuXaVxxLFG/DXuMvIcR1T+RWWzQ/tHAEEigJQfJ4+fA2F7Nv/zmRUPDCzJNSD28ODp9fE42QmH5R6dIrkVJZiNox34XfSIfhXCJOueb7AJEB4A/r/bLcN7ho4/nePdRDmw4OYPzrBsxtL8f+bX6Bw3PBfr5Myoj2dHk3vtud4fDZkjGpsm1pc/dWoG5xTejhlU3R+IIAA/v5vrcStgD8/MY0Dx09L95gmNP8iNYm/eYE5vKjpPxs3hRVHDOf7sCy/gqJvwg6jMJrFC6xKPz3+esmf0ALu9fDD19jqFi/yvuH5wXnIDI+7Dz/+oTgMXYvhU8ooJyJj0VJorP6nbccdCq0IUNeZU7aPhulzV/MS26nlUEt2lQ5isKIOCyKHTAfXRrq9sxnggI+sZa9U/Bbmyw98EVhq2gg1KQ+F5+Tdz65EkuPfiHg67dLxY6dwpy/786RmLC+gacNeG/xzI2AWFPyyYEdWPEcqYfUu7fbxkMFj/TeV0F7qvblH3+qhwULGFiC4TSoBOLs/f2VD5hZT7cgkpB2ICFeE5IqP/dJIUZ4sPXoA7MVoTrD4BApyZMTONNTduMkziZ2Q0e0wBFThTACqoRN+Bb/yCLv+XfCnT3HxOHks4dMfSwLJ2yV6nRZfh308q2OsUo79j2GY1UhCoT/D1tj5zUskQmPISraR43yKF9SckGvknicyZeXYa6N1/wlVykZhQ/1R35/Kyc6uU2LoDbEf/A3pJCqgIHa+DxDlULy9fVD2hlr2v0Rjz8YGDw+YY/G1jFGRtBz5+3mwAdPj9WDsaonq5xnCi+/H+LdsPyjyaXX4ekEo4j4Zlalm9N+68DhgA+7Hpjls5zhq4ga/FbxOFpkxEtv51KrHxADHMFy1B9UdWgRrTQ9OqPbmHkmTngCHPYdRBo7Dnb3+vueDHZDO2ZPXXlfBmTMO5yx7VOKRAdDxRSqNJGSo4bDH/92WC44LTnGam6V24+U4PF/4VhoGJj/THBxUJD+atOHKGN3tbYEggMu08Tp67uJ/JG02suoZSBwnNOqEbHQjyIBnqDgN841/iLSQjEaXXXvP6pWlffiqXZfKOy/Yv4ltVXI3lUS3lRNoR3SC82jUj6Gix/0mekmOnGJ+mRkgU5qQHM0aJlj7kvvACPoCJ4u8lgo5UQI4+R/kGZyqOpP5mtPuuKnJ5z7vPFTeA0JSINqQg65/aiPL4J63+SsPr2lHXqeII4QlH+JxZ4PF3VdhNQz9CdqHPnemkiZ0dSOykHu8f4kK7zWu1RK93ICVQqXqq8HQ7q+5EH9iT/gliXVjSAsnJibU7NER/0CWiNWR1ixghoauCSAT3WIpd9JCdqrsdvHrIYXsCIdV9EwMe1ANJ7TpwrkySHXXeMNkts4hOFGvGOcVH9TkqMifZB8F1SO+ZXQcYd2rys4ff/M2eHH/7O00Q0Pd4X468H8jXeMcgld/0UzYJnfv/JqkGif+EDlLSk9zYMHV/xUJ8z6ZFCbWcr0z4fj//OYeYlqq+iXrH5bt/6pi69nnkz+lbzfBNfrf9HsHqYGOJCg3y2KyRqRroT+b7qvjLcb5E76DOAUdiCxvb1eMWvVtJ0odWp1yz+Xduw+KU+GvmZzxs6Rg2XYJjnZXFi44J4ac+Yx03mskyW8fxLkYAjt42Mg7PnLTQnuFdL6lQ/J9aWPOTiw0xxCCqtNpRTEiYAMk5HLiU3oRZKIg+ZNEjoQAHBCT/5fcEyr1Msr9n6RD+rbYsbgQX3uue58nuYji5EPsif4/C7ML9DgDrtXD/OCsnyVR13hd5hpjmhGvCdyhdN9+tp7lvf1DH2gc2SkIFiKqBA4E0BFFs/pKLMXom869BSpUne+u9i23nWvQGI8xhpJH79K97CD7laZC2Gaao/fnCfrRINCjoTbyhMef58dy2zXV7lef4a6WYfftBffykfKtiS0+w9jTutFaWKQDWsfwQYHapudY8F5nz+fs6F8xKPEHZzxCTO0B8JSf/JZ/oT//KR8qel+Uj5UQWk3T2gJoBQB97YYB/SUUdhqXT9fnM1s7c9saDiYrmtOtN1EwOwB3k2VHIFpbtf6V0vqCuJM3j9+2ygmaH6VtIZ1bhwsw12BQnt3kkyJ/byt0QIDs5aA9DfIOehI2P0Xt8gFxgWPOhJ/PWcthqoZzN3m/MM8STw7+SLjKVnTmpoCVp4WQPPn3bzzlaVQ5n3s1MGPTOvPfkr1VHeeWH3uohw8D728/U47bH1wHlAciPUWHCy43xwyw30WRjKP+IrAgChfogGzf0M2qJISvY4Q/dJA2SvFdYDRoNL5Gnap3n7y19nLHrltN47jtbGc4pdYW/S+a+QF78mPJgrZ+7GydpEG0NepCMukEdBBY6IGzrJsu3MKiNQB7pOmC3UPjhVRDPHWn6OnAJpLTDVFnFiGUIYDwtYzLxZsiomCtIGW2XfdDYv+c50FL208cVSmHqn98qLfU8wD5O06qHVQml59l6yEArf1p+0UoF67OsO7Cg4puqzqkyPhafJMkErnJ4NzUOhxgH4Pt6YzPjNT+gk/1l+L86ahgjcvyiVEMRB62RI28wW1+Fsmuhq/oclc5tXzli2CunD+0udfy/R4oy5IMO+FNc/olhE7ultxisFx1YsfcrhwfTEVPm1D5zt/3nmy5EkyEOJ+oyElfDSVdexvyCmU3AnKXscIhaCtw6kXIfSnpP9rni5fHwW2qh4XJH4IAc6LepKYnF1pJRmIanSLJ2ScUzcC9rXRPChJnTX/F5ihRyePqZdZKyGnpSrXAokvd9ddJ767wM2pIC3q7BzPVrnDbwZ1k5ZUhEcW1F2CGGjoQjRGLhVQBBvnxe+ekA20h4tIBv9cnJyT1BpYc5aA+SIQEvUgfFLV+95l6JE7olKUiPpPAVt9Iuw2pEgu7bktBwroyIZK077aZIr1/0XE1kQlRxsf3dKKYnukrxHYMzO+ABsUez5rySkFV9XQYcZG51zvFp2ZWI2c5g4IHrKMszjbxpsVT1t+5JGufUeYY5JnUr/L6sxUKzD9Gn3wQxGQ0sMUqNBPEKCeCf/y5YpQdEcUqyaKS0p8/21PPeDHMWoJAMhp+yVa4bdmxJ12cOfG7U8ml1A9VoH/OO5FBvS3kDIua5kXtIPz/SaUtlpOr1t1dyGalAaGlYfWEQSdylDPxPu6+OOeVm//zl7xMLk3kQuDv+CcNd69GTDD3gIEAz3A6WC7+cTgplbywj5aqPubZOy8L5kyUMtqJONCBMfwwsFun4B4/cH8ctJFciZLdMJd6QZUzJQZi1BiU21ukQZeJOzbIXB8cVduKJAjzHW62e9smj17D3fdAoHzU61qXnPX+QdfawAXAAcj00Xnb/uSdQLAxTMEdQh7YkOG22/TGUxnG6JIyr25Z8CjunyNcFRGR9jieukEYtakmzUHUh9DZKQQeQCS7769GigCVSxxwIxvk42u2TZ3OqWxeTi1TxvrzHS0dfkdRg78AvUZyN11nypJLHKsJaFbuT5EPqZMwT5tNO4ZRibvpgn6GMx8AMSQZ7bxubPdY9UGWeLK9voesweJ6qheAvV3xb0KVtkmUOCNvmphr+LAHLHafp5mCeWqeXFvlySEW/LqmCkQjeWi8tjBBpoHzy6Yk5GqvP8HBEYjr4q1m7csMzp/iNziIwtUsBriIIUUtYOQKZfd9hf3ds+15DugsVg09Te29t9sGSTMQu7BDdt1XDGUXkFmA6s0AVuRCQ6bNf5ZI3hjH0Daa0E7pHD1zLK//JXx83g6rOwo5qG+LNtjwqT23FLZb+66p0bnPwKYD1/3FN/mNU680hi9rGpWzWSItt+//r/7En2DTHLrwwvkcd1i6gZbYjF2YXTwWhHdR3dT/j7GgYf+N5h/zRKJoe1seHHyIunSIgLj9C5BjQjpsdSzmCdQv+KJ71vzJ7Fu9EgjU+oAXNV3ggXaa8VxY3LIdlokW9RRAQzbq2MaYuEzbcSAbVjq14kqSR99A/1kzk92PM4znXGhIbnun0B8M7Pqq/vtNlveibwEgTvlsVHgCkvaqJ9eUh8dwmKG56c2LHLz8SbS1+CpmLYeCid5xazY8o1QiWUX1+tLvuOEF5tuJfJS833GZfjjDNEp5P6wukpsuamrWn00DE6QwkpYs6QQvPrKcB56Kta/T59mO40LmWlesGFDpo0bfs7GSO3phP4NltGItopfnNcw6xPAt+N8d/eLbyddHBlRN9oYf5slLLlXO7WDRTQYlafA6x5MUxqwU3OHvnRDN2Ek4CVmTfEJXM9ybl9bEvBo66PEb1NrJjKVQNhwagOGKK5Pc6VnzoAwdyKA3qUOOe30LvrfxaRTH+T+ro2oieomYNR9iYpYcr2Q3GDfkySKvd5CbPeCwMFz8ogciHfQA+cXUiEZpNmhiZXD0ZVSjQZ+kWzQY1z7BN66TnO9AHiYtLhAPlBrUCBs7flm6aFF4wyhUuqWSRE00LBwW3lZrCCDPUNNy8VF8DfTfabO9wwdOJbE+cCTTLayF2Z7+x4v38X/VAH7FcVoHtI6LwsMdjh10Roq+YoIGg6SHo23/7PUw64/d9zmjiUV6fFazg/vG38CH34sk2fvBt2Z/cAIims79yuIynTeONXU+3n7lpV0GBdE0dKN+P77c+EeyIsO0cKAXNU+0ovcJsibhJh2zd4TjDSv6VjGlwhGJKS6s7krZfBZuo+x36nPpSMcJLrMh+LAujZ+SaUznAlFUSr5ItAOZs5BEb/oYZnk+WB46glg0yjlhcJ2vRXSZB9jF6IeVnb9FgmoSH5QKbt+/bPW8TfLtTALU/U8jBc/XPe7LZdvDldrWJGjS7h/SY7d3sDlw0pqmcy7/FZtcBlha6FnD5CFzjAKY3xZxyBw2riUyKBbkn/9ARhvB5mYrYEAlKo4DvV52jHzAsJpyyn58S4K7N8Gzaqy33xSeMZ2fq9mZUglUUVafklYAkcOuEFsiikVh4Rl3qtMGDTrSob2Vr+DamwAz/JO14xDmm87eAan3QKaV6O3Fmmid0iasopEj9PL+BKgIq9fpn8854nip6WtQN1dfSusCr0WoE0Num6rlAByjjvymE4w91tv+6SoOQotZ8xZGagE1P+KRu0n+5JQInpLQFTH2YfEWTjIJZ8xtXGHUIKEgQBYRIlRpf3myH8Zo+kBF5ZjnwlUVfufeyxGPtd0uStWvrhDIsFoNKQUr7A0JYChkzA4lA6Y0iCpBo7v+DNhw2Ko//erBv9L8EzwNsx9Wq8SNCWzAK3f+u4gVjYi0hG1nQsBksBo3cKT31Sw4fKe/WYYSoUnwAA==" alt="Caméra de surveillance illustrative"><div class="demo-device-meta"><h3>Dahua — vidéosurveillance</h3><p>Simulation caméra, enregistrement et détection</p><span class="demo-state paused" id="demoCamState">En attente</span></div></div><div class="demo-metrics"><div class="demo-metric"><strong id="demoCamOnline">—</strong><small>Caméras actives</small></div><div class="demo-metric"><strong id="demoCamStorage">—</strong><small>Stockage NVR</small></div><div class="demo-metric"><strong id="demoCamEvents">—</strong><small>Événements</small></div></div><div class="demo-log" id="demoCamLog">Aucun flux vidéo réel. Aperçu et événements simulés uniquement.</div></article>
+      </div>
+      <div class="notice" style="margin-top:16px">Pour passer en production : les équipements devront être reliés à des connecteurs sécurisés (API constructeur Starlink ou passerelle distante pour les caméras). Les valeurs de démonstration ne seront jamais présentées comme des mesures réelles.</div>
+    </section>
+
+    <section class="view" id="view-image-compressor">
+      <div class="sectionhead"><div><h2>Compresseur d’images</h2><p>Réduisez le poids des photos avant de les utiliser sur vos sites et applications.</p></div></div>
+      <div class="notice">Traitement effectué directement dans votre navigateur. Les images sélectionnées ne sont pas envoyées à Firebase ni à un serveur. Gardez toujours vos originaux.</div>
+      <div class="grid twocol">
+        <div class="card">
+          <div class="field"><label for="imageFiles">Choisir une ou plusieurs images</label><input id="imageFiles" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" multiple></div>
+          <div class="formgrid" style="margin-top:14px">
+            <div class="field"><label for="imageFormat">Format de sortie</label><select id="imageFormat"><option value="image/webp">WebP — recommandé</option><option value="image/jpeg">JPEG — compatible partout</option><option value="image/png">PNG — sans perte</option></select></div>
+            <div class="field"><label for="imageMaxWidth">Largeur maximale (pixels)</label><select id="imageMaxWidth"><option value="1920">1920 px — haute qualité</option><option value="1600" selected>1600 px — équilibré</option><option value="1200">1200 px — web</option><option value="800">800 px — léger</option><option value="0">Conserver la taille</option></select></div>
+          </div>
+          <div class="field" style="margin-top:14px"><label for="imageQuality">Qualité : <strong id="imageQualityValue">82 %</strong></label><input id="imageQuality" type="range" min="40" max="100" value="82" style="width:100%"></div>
+          <div class="formactions"><button class="btn primary" id="compressImages" type="button" disabled>Compresser les images</button></div>
+          <p class="muted" id="compressStatus" aria-live="polite" style="font-size:12px;margin-top:12px">Sélectionnez des images pour commencer.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Conseils de compression</h3>
+          <div class="list">
+            <div class="rowitem"><div class="itemicon">⚡</div><div class="itembody"><strong>WebP</strong><small>Bon compromis entre qualité et poids pour les sites web.</small></div></div>
+            <div class="rowitem"><div class="itemicon">▧</div><div class="itembody"><strong>JPEG</strong><small>Adapté aux photos et largement compatible.</small></div></div>
+            <div class="rowitem"><div class="itemicon">◇</div><div class="itembody"><strong>PNG</strong><small>Préserve la transparence, mais les fichiers peuvent rester plus lourds.</small></div></div>
+          </div>
+          <div class="notice" style="margin-top:14px">Pour les logos et images avec transparence, choisissez PNG ou WebP. Le JPEG remplace la transparence par un fond blanc.</div>
+        </div>
+      </div>
+      <div class="sectionhead"><div><h2>Résultats</h2><p id="imageResultSummary">Aucune image compressée.</p></div><button class="btn" id="downloadAllImages" type="button" disabled>Télécharger les fichiers</button></div>
+      <div class="grid" id="imageResults" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px"><div class="empty"><b>Aucun résultat</b>Les aperçus et économies de poids apparaîtront ici.</div></div>
+    </section>
+
     <section class="view" id="view-applications">
-      <div class="sectionhead"><div><h2>Applications et services Web</h2><p>Registre central de vos projets, URL et hébergements.</p></div><button class="btn primary" data-add="application">+ Ajouter une application</button></div>
-      <div class="card tablewrap"><table class="table"><thead><tr><th>Application</th><th>URL</th><th>Hébergement</th><th>État</th><th>Dernière vérification</th></tr></thead><tbody id="applicationRows"><tr><td colspan="5" class="muted">Aucune application enregistrée.</td></tr></tbody></table></div>
+      <div class="sectionhead"><div><h2>Sites Web & hébergements</h2><p>Registre des domaines, hébergeurs, comptes d’accès et renouvellements.</p></div><button class="btn primary" data-add="application">+ Ajouter un site</button></div>
+      <div class="notice">Centralisez les informations de gestion de chaque site. Les identifiants de compte (email / login) peuvent être enregistrés. Ne saisissez jamais les mots de passe ici : conservez-les dans un gestionnaire de mots de passe sécurisé et indiquez uniquement sa référence.</div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Site / Projet</th><th>Domaine</th><th>Hébergeur / formule</th><th>Compte d’accès</th><th>Renouvellement</th><th>État</th><th>Gestion</th></tr></thead><tbody id="applicationRows"><tr><td colspan="7" class="muted">Aucun site enregistré.</td></tr></tbody></table></div>
     </section>
 
     <section class="view" id="view-users">
       <div class="sectionhead"><div><h2>Utilisateurs, clients et techniciens</h2><p>Répertoire des comptes autorisés et de leurs rôles.</p></div><button class="btn primary" data-add="user">+ Ajouter un profil</button></div>
-      <div class="notice">Créez ici les comptes clients et techniciens. Le serveur Firebase génère leur UID et applique leur rôle sécurisé. La création nécessite le déploiement préalable de la fonction sécurisée.</div>
-      <div class="card tablewrap"><table class="table"><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Téléphone</th><th>UID Firebase</th><th>Accès</th></tr></thead><tbody id="userRows"><tr><td colspan="6" class="muted">Aucun profil.</td></tr></tbody></table></div>
+      <div class="notice">L’administrateur peut modifier les rôles client/technicien, suspendre ou réactiver un accès et supprimer un profil. Les comptes administrateurs se gèrent séparément dans Firebase.</div>
+      <div class="grid stats"><div class="card"><div class="stathead">Comptes enregistrés</div><div class="statnum" id="userTotal">0</div></div><div class="card"><div class="stathead">Accès actifs</div><div class="statnum" id="userActive">0</div></div><div class="card"><div class="stathead">Accès suspendus</div><div class="statnum" id="userSuspended">0</div></div></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Téléphone</th><th>UID Firebase</th><th>Accès</th><th>Gestion</th></tr></thead><tbody id="userRows"><tr><td colspan="7" class="muted">Aucun profil.</td></tr></tbody></table></div>
     </section>
     <section class="view" id="view-tickets">
       <div class="sectionhead"><div><h2>Mes tickets d'assistance</h2><p>Signaler une panne ou suivre une intervention.</p></div><button class="btn primary" data-add="ticket">+ Nouveau ticket</button></div>
       <div class="card tablewrap"><table class="table"><thead><tr><th>Référence</th><th>Sujet</th><th>Équipement</th><th>Priorité</th><th>État</th><th>Création</th><th>Action</th></tr></thead><tbody id="ticketRows"><tr><td colspan="7" class="muted">Aucun ticket.</td></tr></tbody></table></div>
+    </section>
+    <section class="view" id="view-invoices">
+      <div class="sectionhead"><div><h2>Facturation et paiements</h2><p>Suivi des factures, montants encaissés et soldes clients.</p></div><button class="btn primary" data-add="invoice">+ Nouvelle facture</button></div>
+      <div class="grid stats">
+        <div class="card"><div class="stathead">Total facturé</div><div class="statnum" id="invoiceTotal">0 GNF</div></div>
+        <div class="card"><div class="stathead">Total encaissé</div><div class="statnum" id="invoicePaid">0 GNF</div></div>
+        <div class="card"><div class="stathead">Reste à encaisser</div><div class="statnum" id="invoiceDue">0 GNF</div></div>
+      </div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Référence</th><th>Client</th><th>Objet</th><th>Montant (GNF)</th><th>Payé</th><th>Solde</th><th>Échéance</th><th>État</th></tr></thead><tbody id="invoiceRows"><tr><td colspan="8" class="muted">Aucune facture.</td></tr></tbody></table></div>
+    </section>
+    <section class="view" id="view-interventions">
+      <div class="sectionhead"><div><h2>Planning des interventions</h2><p>Planifier les installations, maintenances et dépannages.</p></div><button class="btn primary" data-add="intervention">+ Planifier</button></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Date prévue</th><th>Intervention</th><th>Site / Client</th><th>Technicien</th><th>Priorité</th><th>État</th></tr></thead><tbody id="interventionRows"><tr><td colspan="6" class="muted">Aucune intervention planifiée.</td></tr></tbody></table></div>
+    </section>
+    <section class="view" id="view-reports">
+      <div class="sectionhead"><div><h2>Centre de rapports & analyses</h2><p>Tableaux de bord de gestion, synthèses financières et suivi opérationnel HABATECH.</p></div><span class="state online">Données de la session</span></div>
+      <div class="report-hero card"><div><span class="report-kicker">HABATECH CONTROL · BUSINESS INTELLIGENCE</span><h2>Vos activités, en un seul rapport.</h2><p>Générez un état professionnel prêt à imprimer ou à enregistrer en PDF, avec indicateurs, tableaux et synthèse de gestion.</p></div><div class="report-hero-mark">H</div></div>
+      <div class="grid twocol report-tools">
+        <div class="card"><h3>Exports de données</h3><p class="muted">Téléchargez les données détaillées pour vos analyses dans Excel ou LibreOffice.</p><div class="report-export-actions"><button class="btn" id="exportInvoices">Factures · CSV</button><button class="btn" id="exportInterventions">Interventions · CSV</button><button class="btn" id="exportTickets">Tickets · CSV</button></div></div>
+        <div class="card report-generate"><div><span class="report-kicker">RAPPORT COMPLET</span><h3>Rapport de gestion professionnel</h3><p class="muted">Finances, factures, interventions, tickets, taux d'encaissement et points de vigilance.</p></div><button class="btn primary" id="printReport">Générer le rapport PDF</button></div>
+      </div>
+      <div class="grid report-info-grid"><div class="card"><span class="report-info-icon">₣</span><strong>Finances</strong><small>Facturé · encaissé · solde</small></div><div class="card"><span class="report-info-icon">◷</span><strong>Interventions</strong><small>Planning · priorités · états</small></div><div class="card"><span class="report-info-icon">◎</span><strong>Assistance</strong><small>Tickets · suivi · activité</small></div><div class="card"><span class="report-info-icon">▤</span><strong>Export PDF</strong><small>Impression professionnelle</small></div></div>
+      <div class="notice">Les rapports utilisent les données disponibles dans la session : stockage local en mode local, Firestore en mode connecté. Les indicateurs sont calculés à partir des enregistrements présents au moment de la génération.</div>
     </section>
     <section class="view" id="view-events">
       <div class="sectionhead"><div><h2>Journal des événements</h2><p>Alertes et changements remontés par les systèmes connectés.</p></div></div>
       <div class="card tablewrap"><table class="table"><thead><tr><th>Date</th><th>Source</th><th>Événement</th><th>Niveau</th></tr></thead><tbody id="eventRows"><tr><td colspan="4" class="muted">Aucun événement.</td></tr></tbody></table></div>
     </section>
 
+    <section class="view" id="view-privacy">
+      <div class="sectionhead"><div><h2>Politique de confidentialité</h2><p>Informations sur les données utilisées dans HABATECH CONTROL.</p></div><button class="btn" type="button" data-open-privacy>Ouvrir en lecture seule</button></div>
+      <div class="card privacy-content">
+        <p class="privacy-meta">Version 1.0 — Mise à jour : 1er décembre 2026</p>
+        <p>La présente politique explique comment HABATECH CONTROL traite les informations nécessaires à la gestion des équipements, des clients et des interventions de HABATECH. Elle doit être lue avec les conditions de service et les règles applicables dans le pays d'exploitation.</p>
+        <h3>1. Responsable et contact</h3><p>Le service est exploité sous le nom HABATECH. Pour toute question relative à vos données, demande de consultation, correction ou suppression, contactez l'administrateur HABATECH par le canal de support qui vous a été communiqué. Les coordonnées officielles de contact doivent être ajoutées par l'exploitant avant la mise en production.</p>
+        <h3>2. Données susceptibles d'être traitées</h3><ul><li>Informations de compte : nom, adresse e-mail, téléphone, rôle et état du compte.</li><li>Informations de service : client ou site associé, tickets, demandes d'assistance, interventions, factures et paiements saisis dans l'application.</li><li>Informations techniques : marque, modèle, numéro de série ou identifiant d'équipement, emplacement déclaré, état et données de diagnostic transmises par un connecteur configuré.</li><li>Informations relatives aux sites web : domaines, liens, hébergeurs, identifiants de compte non secrets et références vers un coffre sécurisé.</li><li>Événements d'administration et journaux nécessaires à la sécurité et au suivi des opérations.</li></ul>
+        <h3>3. Finalités</h3><p>Ces données servent à créer et gérer les comptes, associer les clients à leurs équipements, traiter les tickets, organiser les interventions, établir le suivi de facturation, superviser les équipements lorsque les connecteurs sont réellement activés, sécuriser les accès et produire des rapports de gestion.</p>
+        <h3>4. Hébergement et prestataires</h3><p>Selon la configuration déployée, les comptes et données cloud peuvent être traités par Firebase / Google Cloud. Le site peut également être publié via un hébergeur ou une plateforme de déploiement telle que Vercel ou Netlify. Ces fournisseurs peuvent traiter certaines données techniques nécessaires à leurs services, selon leurs propres conditions et politiques. La configuration exacte doit être vérifiée par l'administrateur avant publication.</p>
+        <h3>5. Images et fichiers</h3><p>Le module Compresseur d'images traite les fichiers sélectionnés directement dans le navigateur. Dans cette fonction, les images ne sont pas envoyées à Firebase ni à un serveur par le module. Si vous téléversez séparément des fichiers dans une autre fonction ou un service connecté, leur traitement dépend de cette fonction et de sa configuration.</p>
+        <h3>6. Sécurité</h3><p>HABATECH doit limiter les accès selon les rôles, appliquer des règles Firestore adaptées, protéger les secrets dans un coffre ou un service côté serveur et utiliser des connexions chiffrées. Ne communiquez jamais votre mot de passe, clé privée, jeton API ou code de connexion à un technicien. Aucun mot de passe de compte tiers ne doit être saisi dans les fiches de sites.</p>
+        <h3>7. Conservation</h3><p>Les données sont conservées pendant la durée nécessaire à la fourniture du service, au suivi des interventions, à la gestion administrative et au respect des obligations applicables. Les durées précises doivent être définies par HABATECH selon les catégories de données et les exigences légales locales. Les sauvegardes peuvent subsister temporairement après une suppression.</p>
+        <h3>8. Partage et transferts</h3><p>Les données peuvent être accessibles aux administrateurs et aux techniciens autorisés dans la limite de leurs missions, ainsi qu'aux prestataires techniques nécessaires à l'hébergement et au fonctionnement du service. Elles ne doivent pas être vendues. Tout partage supplémentaire doit reposer sur une base légitime et être expliqué aux personnes concernées.</p>
+        <h3>9. Vos choix et vos droits</h3><p>Vous pouvez demander l'accès aux informations liées à votre compte, leur rectification, ou leur suppression lorsque cela est applicable. Vous pouvez également demander des précisions sur les données conservées et les destinataires. Certaines informations peuvent devoir être conservées pour des raisons légales, de sécurité ou de preuve. Adressez votre demande à l'administrateur HABATECH.</p>
+        <h3>10. Modifications</h3><p>Cette politique peut être mise à jour en cas d'évolution de l'application, des prestataires ou des règles applicables. La date de mise à jour figurant en haut de cette page sera alors modifiée.</p>
+        <div class="notice" style="margin-top:18px">Important : ce texte constitue une base d'information pour l'application. Avant une mise en production, HABATECH doit compléter ses coordonnées officielles, vérifier les services réellement activés, fixer les durées de conservation et faire valider la conformité au droit applicable.</div>
+      </div>
+    </section>
+
     <section class="view" id="view-settings">
       <div class="sectionhead"><div><h2>Configuration</h2><p>Paramètres de connexion et de sécurité.</p></div></div>
       <div class="grid twocol">
         <div class="card"><h2 style="font-size:16px;margin-top:0">État Firebase</h2><p class="muted" id="firebaseStatus" style="font-size:12px">Configuration à renseigner.</p><div class="notice">Les clés de configuration Firebase destinées au client identifient le projet mais ne remplacent jamais les règles Firestore. Les autorisations sont imposées côté serveur par les règles et les rôles.</div></div>
-        <div class="card"><h2 style="font-size:16px;margin-top:0">Sécurité recommandée</h2><ul class="muted" style="font-size:12px;padding-left:18px;line-height:2"><li>Compte administrateur créé dans Firebase Authentication.</li><li>Rôle administrateur attribué par custom claim.</li><li>Règles Firestore deny-by-default.</li><li>Secrets Dahua et Starlink conservés côté passerelle.</li><li>Journal d'audit append-only.</li><li>HTTPS obligatoire pour les flux et API.</li></ul></div>
+        <div class="card"><h2 style="font-size:16px;margin-top:0">Sécurité recommandée</h2><ul class="muted" style="font-size:12px;padding-left:18px;line-height:2"><li>Compte administrateur créé dans Firebase Authentication.</li><li>Rôle administrateur attribué par document admins/{uid}.</li><li>Règles Firestore deny-by-default.</li><li>Secrets Dahua et Starlink conservés côté passerelle.</li><li>Journal d'audit append-only.</li><li>HTTPS obligatoire pour les flux et API.</li></ul></div>
+        <div class="card" style="grid-column:1/-1"><h2 style="font-size:16px;margin-top:0">Synchronisation des données locales vers Firebase</h2><p class="muted" style="font-size:12px">Transfère les caméras, sites Starlink, applications, tickets, factures et interventions enregistrés sur cet appareil vers le compte Firebase administrateur actuellement connecté. Les comptes locaux de démonstration ne sont jamais transférés.</p><div class="notice">Sécurité : connectez-vous avec un véritable compte administrateur Firebase. Les éléments déjà présents dans le cloud sont ignorés, jamais écrasés. Cette opération est une synchronisation à sens unique (appareil → Firebase).</div><div class="formactions"><button class="btn primary" id="syncLocalToCloud">Synchroniser vers Firebase</button><span class="muted" id="syncStatus" aria-live="polite">En attente d'une connexion administrateur.</span></div></div>
       </div>
     </section>
   </main>
@@ -195,10 +327,55 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   </div>
 </div>
 
+<div class="privacy-overlay" id="privacyOverlay" role="dialog" aria-modal="true" aria-labelledby="privacyDialogTitle">
+  <div class="privacy-dialog">
+    <div class="privacy-top"><div><div class="eyebrow">HABATECH CONTROL</div><h2 id="privacyDialogTitle" style="margin:5px 0 0">Politique de confidentialité</h2></div><button class="btn" type="button" data-close-privacy aria-label="Fermer">Fermer ✕</button></div>
+    <div class="privacy-content">
+      <p class="privacy-meta">Version 1.0 — Mise à jour : 1er décembre 2026</p>
+      <p>La présente politique explique comment HABATECH CONTROL traite les informations nécessaires à la gestion des équipements, des clients et des interventions de HABATECH.</p>
+      <h3>Responsable et contact</h3><p>Le service est exploité sous le nom HABATECH. Pour toute question ou demande relative à vos données, contactez l'administrateur HABATECH par le canal de support qui vous a été communiqué. Les coordonnées officielles doivent être ajoutées avant la mise en production.</p>
+      <h3>Données traitées</h3><ul><li>Compte : nom, e-mail, téléphone, rôle et état du compte.</li><li>Service : sites, équipements, tickets, interventions, factures et paiements saisis.</li><li>Technique : identifiants d'équipements et diagnostics transmis par les connecteurs activés.</li><li>Administration : journaux d'événements et informations nécessaires à la sécurité.</li></ul>
+      <h3>Utilisation des données</h3><p>Les données servent à gérer les comptes, les clients, les équipements, l'assistance, les interventions, la facturation, les rapports et la sécurité de l'application.</p>
+      <h3>Hébergement et prestataires</h3><p>Selon la configuration, les données cloud peuvent être traitées par Firebase / Google Cloud. L'application peut être hébergée sur une plateforme tierce. Les fournisseurs concernés appliquent leurs propres conditions et politiques. L'exploitant doit confirmer la configuration réelle.</p>
+      <h3>Images</h3><p>Le compresseur d'images intégré fonctionne dans le navigateur et n'envoie pas les images sélectionnées à Firebase ni à un serveur via ce module. Les autres téléversements éventuels dépendent de la fonction utilisée.</p>
+      <h3>Sécurité et conservation</h3><p>Les accès doivent être limités selon les rôles, les règles de base de données correctement configurées et les secrets conservés hors du navigateur. Les données sont conservées le temps nécessaire au service et aux obligations applicables ; les durées précises doivent être définies par HABATECH.</p>
+      <h3>Partage et droits</h3><p>Les données peuvent être accessibles aux personnes autorisées et aux prestataires techniques nécessaires. Elles ne doivent pas être vendues. Vous pouvez demander l'accès, la correction ou la suppression de vos données lorsque cela est applicable, en contactant l'administrateur HABATECH.</p>
+      <h3>Cookies et stockage local</h3><p>HABATECH CONTROL utilise des stockages techniques nécessaires au fonctionnement de l’application, notamment pour conserver certaines données locales et mémoriser votre choix de cookies. Ces stockages peuvent être enregistrés dans le navigateur et ne sont pas tous des cookies HTTP. Les préférences facultatives ne sont utilisées qu’après votre choix. Aucun outil publicitaire ou de mesure d’audience n’est déclaré comme actif dans cette version.</p>
+      <h3>Gestion de vos choix</h3><p>Vous pouvez accepter ou refuser les éléments facultatifs depuis le bandeau de consentement, puis modifier votre choix à tout moment avec le bouton « Préférences cookies » affiché en bas de l’écran. Les éléments strictement nécessaires au fonctionnement ne peuvent pas être désactivés depuis ce panneau.</p>
+      <h3>Mises à jour</h3><p>Cette politique peut évoluer avec le service. Consultez la date de mise à jour affichée dans l'application.</p>
+      <div class="notice">Cette politique est une base à compléter et à valider avant mise en production : coordonnées officielles, prestataires effectivement utilisés, durées de conservation et conformité au droit applicable.</div>
+    </div>
+  </div>
+</div>
+
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Choix des cookies" aria-live="polite">
+  <div class="cookie-copy"><strong>🍪 Votre confidentialité compte</strong><p>Nous utilisons le stockage nécessaire au fonctionnement de HABATECH CONTROL. Vous pouvez choisir les éléments facultatifs ou consulter notre politique de confidentialité.</p><button class="privacy-link" type="button" data-open-privacy>Lire la politique de confidentialité</button></div>
+  <div class="cookie-actions"><button class="btn primary" type="button" id="cookieAccept">Accepter</button><button class="btn" type="button" id="cookieReject">Refuser</button><button class="btn" type="button" id="cookieCustomize">Personnaliser</button></div>
+</div>
+<button class="cookie-settings" id="cookieSettings" type="button">🍪 Préférences cookies</button>
+<div class="cookie-preferences" id="cookiePreferences" role="dialog" aria-modal="true" aria-labelledby="cookiePreferencesTitle">
+  <div class="privacy-dialog">
+    <div class="privacy-top"><div><div class="eyebrow">HABATECH CONTROL</div><h2 id="cookiePreferencesTitle" style="margin:5px 0 0">Préférences cookies</h2></div><button class="btn" type="button" id="cookieClose">Fermer ✕</button></div>
+    <p class="muted" style="font-size:12px">Choisissez les catégories que vous autorisez. Votre choix peut être modifié à tout moment.</p>
+    <div class="cookie-choice"><div><strong>Stockage nécessaire</strong><small>Connexion, sécurité, préférences et fonctionnement de l’application. Toujours actif.</small></div><input type="checkbox" checked disabled aria-label="Toujours actif"></div>
+    <div class="cookie-choice"><div><strong>Mesure d’audience facultative</strong><small>Autorisation pour un éventuel outil de statistiques. Aucun outil de mesure d’audience n’est actuellement activé dans cette version.</small></div><input type="checkbox" id="cookieAnalytics"></div>
+    <div class="formactions"><button class="btn" type="button" id="cookieSave">Enregistrer mes choix</button><button class="btn primary" type="button" id="cookieAllowAll">Tout accepter</button></div>
+  </div>
+</div>
+
 <script type="module">
-  import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, createUserWithEmailAndPassword, deleteUser } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-  import { getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteField, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+  let initializeApp, getApps, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, createUserWithEmailAndPassword, deleteUser;
+  let getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteDoc, deleteField, setDoc;
+  let firebaseSdkReady=false;
+  try {
+    const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+    const authSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+    const dbSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    ({initializeApp,getApps}=appSdk);
+    ({getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,updatePassword,createUserWithEmailAndPassword,deleteUser}=authSdk);
+    ({getFirestore,collection,addDoc,getDocs,getDoc,doc,query,orderBy,limit,where,serverTimestamp,updateDoc,deleteDoc,deleteField,setDoc}=dbSdk);
+    firebaseSdkReady=true;
+  } catch(e) { console.warn("Firebase SDK indisponible : mode local uniquement.",e); }
 
   // Remplacer ces valeurs par la configuration du projet Firebase HABATECH.
   const firebaseConfig = {
@@ -210,11 +387,27 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     appId: "1:821654576558:web:44732cb5e36ac1d55e3c3f"
   };
   const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("REMPLACER"));
+  // Sécurité production : le compte local de démonstration est désactivé par défaut.
+  // Pour une copie de démonstration strictement locale, activer explicitement cette option.
+  const ENABLE_LOCAL_DEMO = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
   let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client", usersCache=[], ticketsCache=[], editingTicketId=null;
+  const LOCAL_KEY="habatech_control_local_v33";
+  const emptyLocalData=()=>({cameras:[],starlink_sites:[],applications:[],tickets:[],users:[],events:[],invoices:[],interventions:[]});
+  function readLocalData(){
+    try { const saved=JSON.parse(localStorage.getItem(LOCAL_KEY)||"null"); return saved&&typeof saved==="object"?{...emptyLocalData(),...saved}:emptyLocalData(); }
+    catch(_){ return emptyLocalData(); }
+  }
+  let localData=readLocalData();
+  function saveLocalData(){ localStorage.setItem(LOCAL_KEY,JSON.stringify(localData)); }
+  function localEvent(message,level="info"){
+    localData.events.unshift({id:"evt-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),source:"Mode local",level,message,createdAt:new Date().toISOString()});
+    localData.events=localData.events.slice(0,300); saveLocalData();
+  }
+  const localDateLabel=v=>v?new Date(v).toLocaleString("fr-FR"):"—";
 
   const $ = id => document.getElementById(id);
   const safe = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const dateLabel = v => v?.toDate ? v.toDate().toLocaleString("fr-FR") : "En attente";
+  const dateLabel = v => v?.toDate ? v.toDate().toLocaleString("fr-FR") : (typeof v==="string" ? localDateLabel(v) : "En attente");
   function statusBadge(s) {
     const value = String(s || "pending").toLowerCase();
     const cls = value === "online" ? "online" : value === "offline" ? "offline" : "";
@@ -256,71 +449,316 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     if(currentRole!=="admin") rows.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     return rows;
   }
+  // Visuels embarqués : aucune dépendance à un chemin relatif ou à la route /main.
+  const EQUIPMENT_IMAGES = {
+    starlink: "data:image/webp;base64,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",
+    cameraDome: "data:image/webp;base64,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",
+    cameraBullet: "data:image/webp;base64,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"
+  };
+  function equipmentImage(kind, record={}){
+    if(kind==="starlink") return EQUIPMENT_IMAGES.starlink;
+    const type=String(record.cameraType||record.model||record.type||"").toLowerCase();
+    return /dome|ptz|360|tourelle/.test(type)?EQUIPMENT_IMAGES.cameraDome:EQUIPMENT_IMAGES.cameraBullet;
+  }
   function tableRows(id, rows, kind) {
     const body=$(id);
-    if(!rows.length){body.innerHTML=`<tr><td colspan="5" class="muted">Aucune donnée enregistrée.</td></tr>`;return;}
+    if(!rows.length){body.innerHTML=`<tr><td colspan="${kind==="application"?7:6}" class="muted">Aucune donnée enregistrée.</td></tr>`;return;}
     body.innerHTML=rows.map(x=>{
-      if(kind==="camera") return `<tr><td>${safe(x.name)}</td><td>${safe(x.site)}</td><td>${safe(x.cameraType||x.model||"Caméra")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}</td></tr>`;
-      if(kind==="starlink") return `<tr><td>${safe(x.site)}</td><td>${safe(x.deviceId)}</td><td>${safe(x.location||"Non précisée")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}</td></tr>`;
-      return `<tr><td>${safe(x.name)}</td><td>${/^https:\/\//i.test(x.url||"")?`<a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">${safe(x.url)}</a>`:safe(x.url||"—")}</td><td>${safe(x.hosting||"Non précisé")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastChecked))}</td></tr>`;
+      const actions=currentRole==="admin"?`<td class="rowactions"><button class="btn" data-edit-kind="${kind}" data-edit-id="${safe(x.id)}">Modifier</button> <button class="btn danger" data-delete-kind="${kind}" data-delete-id="${safe(x.id)}">Supprimer</button></td>`:"";
+      if(kind==="camera") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif de caméra" loading="lazy" decoding="async"><strong>${safe(x.name||"Caméra")}</strong></div></td><td>${safe(x.site||"—")}</td><td>${safe([x.manufacturer,x.model||x.cameraType||"Caméra"].filter(Boolean).join(" · "))}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}${x.connectionMethod?`<small style="display:block;color:var(--muted)">${safe(x.connectionMethod)}</small>`:""}</td>${actions}</tr>`;
+      if(kind==="starlink") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif antenne Starlink" loading="lazy" decoding="async"><strong>${safe(x.site||"Site Starlink")}</strong></div></td><td>${safe(x.deviceId||x.terminalId||x.kitSerial||"—")}</td><td>${safe(x.location||"Non précisée")}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}${x.connectionMethod?`<small style="display:block;color:var(--muted)">${safe(x.connectionMethod)}</small>`:""}</td>${actions}</tr>`;
+      return `<tr><td><strong>${safe(x.name||"Site Web")}</strong><small style="display:block;color:var(--muted)">${safe(x.category||"Projet Web")}</small></td><td>${safe(x.domain||x.url||"—")}${x.url?`<small style="display:block"><a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le site</a></small>`:""}</td><td>${safe(x.hostingProvider||x.hosting||"Non précisé")}<small style="display:block;color:var(--muted)">${safe(x.hostingPlan||"Formule non précisée")}</small></td><td>${safe(x.hostingAccountEmail||x.hostingUsername||"Non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.hostingUsername&&x.hostingAccountEmail?x.hostingUsername:"")}</small><small style="display:block;color:var(--muted)">${safe([x.firebaseProjectId?"Firebase":"",x.githubRepository?"GitHub":"",x.vercelProjectId?"Vercel":"",x.netlifySiteId?"Netlify":""].filter(Boolean).join(" · ")||"Aucun compte associé renseigné")}</small></td><td>${safe(x.hostingRenewalDate||"Non renseigné")}</td><td>${statusBadge(x.status)}</td>${actions}</tr>`;
     }).join("");
   }
-  async function refreshData() {
+  function bindRowActions(){
+    document.querySelectorAll("[data-edit-kind]").forEach(b=>b.addEventListener("click",()=>{
+      const kind=b.dataset.editKind, id=b.dataset.editId;
+      const coll={camera:"cameras",starlink:"starlink_sites",application:"applications"}[kind];
+      const record=(localMode?localData[coll]:window.__habatechRows?.[coll]||[]).find(x=>x.id===id);
+      if(record) openModal(kind,record);
+    }));
+    document.querySelectorAll("[data-delete-kind]").forEach(b=>b.addEventListener("click",async()=>{
+      const kind=b.dataset.deleteKind,id=b.dataset.deleteId;
+      const coll={camera:"cameras",starlink:"starlink_sites",application:"applications"}[kind];
+      if(!confirm("Supprimer définitivement cet élément ?"))return;
+      try{
+        if(localMode){localData[coll]=localData[coll].filter(x=>x.id!==id);localEvent("Suppression : "+kind+" "+id,"warning");saveLocalData();}
+        else await deleteDoc(doc(db,coll,id));
+        await refreshData();
+      }catch(err){alert("Suppression impossible : "+(err.message||"droits insuffisants"));}
+    }));
+  }
+  function renderUserRows(users){
+    const active=users.filter(u=>(u.status||"Actif")==="Actif").length;
+    $("userTotal").textContent=users.length; $("userActive").textContent=active; $("userSuspended").textContent=users.length-active;
+    $("userRows").innerHTML=users.length?users.map(u=>{const id=u.uid||u.id;const status=u.status||"Actif";return `<tr><td>${safe(u.name||u.clientName||"—")}</td><td>${safe(u.email||"—")}</td><td>${safe(u.role||"client")}</td><td>${safe(u.phone||"—")}</td><td><small>${safe(id)}</small></td><td>${safe(status)}${u.localOnly?" · Local":""}</td><td><button class="btn" data-user-edit="${safe(id)}">Modifier</button> <button class="btn" data-user-toggle="${safe(id)}">${status==="Actif"?"Suspendre":"Réactiver"}</button> <button class="btn danger" data-user-delete="${safe(id)}">Supprimer</button></td></tr>`;}).join(""):`<tr><td colspan="7" class="muted">Aucun profil enregistré.</td></tr>`;
+  }
+  $("userRows").addEventListener("click",async e=>{
+    const edit=e.target.closest("[data-user-edit]"),toggle=e.target.closest("[data-user-toggle]"),del=e.target.closest("[data-user-delete]");
+    const btn=edit||toggle||del;if(!btn)return; if(currentRole!=="admin"){alert("Action réservée à l’administrateur.");return;}
+    const id=btn.dataset.userEdit||btn.dataset.userToggle||btn.dataset.userDelete;const u=usersCache.find(x=>(x.uid||x.id)===id);if(!u)return;
+    try{
+      if(edit){
+        const name=prompt("Nom complet :",u.name||"");if(name===null)return;
+        const phone=prompt("Téléphone :",u.phone||"");if(phone===null)return;
+        const role=prompt("Rôle : saisir client ou technician",u.role||"client");if(role===null)return;
+        if(!["client","technician"].includes(role.trim()))throw new Error("Seuls les rôles client et technician sont autorisés ici.");
+        const patch={name:name.trim(),phone:phone.trim(),role:role.trim()};
+        if(localMode){Object.assign(u,patch);localEvent("Modification du profil "+(u.email||id));saveLocalData();}
+        else await updateDoc(doc(db,"users",id),patch);
+      } else if(toggle){
+        const next=(u.status||"Actif")==="Actif"?"Suspendu":"Actif";
+        if(!confirm(`${next} l’accès de ${u.email||u.name||id} ?`))return;
+        if(localMode){u.status=next;localEvent(`${next} : ${u.email||id}`,"warning");saveLocalData();}
+        else await updateDoc(doc(db,"users",id),{status:next,updatedAt:serverTimestamp()});
+      } else {
+        if(!confirm(`Supprimer le profil Firestore de ${u.email||u.name||id} ? Le compte Firebase Authentication n’est pas supprimé par cette action.`))return;
+        if(localMode){localData.users=localData.users.filter(x=>(x.uid||x.id)!==id);localEvent("Suppression du profil local "+(u.email||id),"warning");saveLocalData();}
+        else await deleteDoc(doc(db,"users",id));
+      }
+      await refreshData();
+    }catch(err){alert("Gestion du compte impossible : "+(err.message||"vérifiez les droits Firebase"));}
+  });
+  async function refreshDataCore() {
+    if(localMode && currentUser){
+      const cams=localData.cameras, sats=localData.starlink_sites, apps=localData.applications, events=localData.events, tickets=localData.tickets, users=localData.users, invoices=localData.invoices, interventions=localData.interventions;
+      usersCache=users; ticketsCache=tickets;
+      $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
+      $("alertCount").textContent=events.filter(e=>["warning","critical"].includes(e.level)).length;
+      renderUserRows(users);
+      window.__habatechRows={cameras:cams,starlink_sites:sats,applications:apps,invoices,interventions,tickets};
+      tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
+      $("recentAssets").innerHTML=[...cams.map(x=>({...x,kind:"Caméra",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5).map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||x.location||"")}</small></div>${statusBadge(x.status)}</div>`).join("")||`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
+      $("appSummary").innerHTML=apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hostingProvider||x.hosting||"Hébergement à renseigner")}</small></div>${statusBadge(x.status)}</div>`).join("")||`<div class="empty"><b>Aucune application</b>Ajoutez vos activités HABATECH.</div>`;
+      $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`; 
+      renderBusinessModules(invoices,interventions);
+      $("connectionLabel").textContent="Mode local — actualisé à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+      $("ticketRows").innerHTML=tickets.length?tickets.map(t=>`<tr><td>${safe(t.reference||t.id)}</td><td>${safe(t.subject)}</td><td>${safe(t.assetType||"Autre")}</td><td>${safe(t.priority||"Normale")}</td><td>${safe(t.status||"Ouvert")}</td><td>${safe(dateLabel(t.createdAt))}</td><td><button class="btn" data-local-manage="${safe(t.id)}">Gérer</button> <button class="btn danger" data-local-ticket-delete="${safe(t.id)}">Supprimer</button></td></tr>`).join(""):`<tr><td colspan="7" class="muted">Aucun ticket local.</td></tr>`;
+      bindRowActions();
+      document.querySelectorAll("[data-local-manage]").forEach(b=>b.addEventListener("click",()=>openModal("ticketManage",localData.tickets.find(t=>t.id===b.dataset.localManage))));
+      document.querySelectorAll("[data-local-ticket-delete]").forEach(b=>b.addEventListener("click",()=>{if(confirm("Supprimer ce ticket ?")){localData.tickets=localData.tickets.filter(t=>t.id!==b.dataset.localTicketDelete);localEvent("Suppression d'un ticket","warning");saveLocalData();refreshData();}}));
+      return;
+    }
     if(!db || !currentUser) return;
     try {
-      const [cams, sats, apps, events, tickets, users]=await Promise.all([
+      const [cams, sats, apps, events, tickets, users, invoices, interventions]=await Promise.all([
         loadCollection("cameras"),loadCollection("starlink_sites"),
         currentRole === "admin" ? loadCollection("applications") : Promise.resolve([]),
         currentRole === "admin" ? loadCollection("events") : Promise.resolve([]),
         loadCollection("tickets"),
-        currentRole === "admin" ? loadCollection("users") : Promise.resolve([])
+        currentRole === "admin" ? loadCollection("users") : Promise.resolve([]),
+        currentRole === "admin" ? loadCollection("invoices") : Promise.resolve([]),
+        currentRole === "admin" ? loadCollection("interventions") : Promise.resolve([])
       ]);
       usersCache=users; ticketsCache=tickets; $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
       $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
-      $("userRows").innerHTML=users.length?users.map(u=>`<tr><td>${safe(u.name||u.clientName||"—")}</td><td>${safe(u.email||"—")}</td><td>${safe(u.role||"client")}</td><td>${safe(u.phone||"—")}</td><td><small>${safe(u.uid||u.id)}</small></td><td>${safe(u.status||"Actif")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucun profil enregistré.</td></tr>`;
-      tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application");
+      renderUserRows(users);
+      window.__habatechRows={cameras:cams,starlink_sites:sats,applications:apps,invoices,interventions,tickets};
+      tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
       const recent=[...cams.map(x=>({...x,kind:"Caméra"+(x.manufacturer&&x.manufacturer!=="Inconnue"?" "+x.manufacturer:""),icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
-      $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><div class="itemicon">${x.icon}</div><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
-      $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hosting||"Application Web")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
-      $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`;
+      $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
+      $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hostingProvider||x.hosting||"Hébergement à renseigner")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
+      $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`; 
+      renderBusinessModules(invoices,interventions);
       $("ticketRows").innerHTML=tickets.length?tickets.map(t=>{const tech=t.assignedTo?(usersCache.find(u=>(u.uid||u.id)===t.assignedTo)?.name||"Assigné"):"";const canManage=currentRole==="admin"||currentRole==="technician";return `<tr><td>${safe(t.reference||t.id.slice(0,8))}</td><td>${safe(t.subject)}</td><td>${safe(t.assetType||"Autre")}</td><td>${safe(t.priority||"Normale")}</td><td>${safe(t.status||"Ouvert")}${tech?`<br><small class="muted">${safe(tech)}</small>`:""}</td><td>${safe(dateLabel(t.createdAt))}</td><td>${canManage?`<button class="btn" data-manage="${safe(t.id)}">Gérer</button>`:"—"}</td></tr>`;}).join(""):`<tr><td colspan="7" class="muted">Aucun ticket pour le moment.</td></tr>`;
       document.querySelectorAll("[data-manage]").forEach(b=>b.addEventListener("click",()=>openModal("ticketManage",ticketsCache.find(t=>t.id===b.dataset.manage))));
-    } catch(err) { console.error(err); $("connectionLabel").textContent="Erreur de lecture Firestore"; }
+      $("connectionLabel").textContent="Données actualisées à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+    } catch(err) { console.error(err); $("connectionLabel").textContent="Erreur de lecture Firestore"; throw err; }
   }
-  const viewNames={dashboard:["Vue générale","Vue d'ensemble de vos actifs techniques"],cameras:["Caméras multi-marques","Parc de vidéosurveillance"],starlink:["Antennes Starlink","Supervision multi-sites"],applications:["Applications & activités","Suivi de toutes les activités HABATECH"],users:["Utilisateurs & clients","Gestion des accès et profils"],tickets:["Tickets d’assistance","Demandes et interventions"],events:["Journal des événements","Historique des alertes et opérations"],settings:["Configuration","Paramètres de sécurité"]};
+  let refreshPromise=null;
+  function refreshData(){
+    if(refreshPromise)return refreshPromise;
+    refreshPromise=refreshDataCore().finally(()=>{refreshPromise=null;});
+    return refreshPromise;
+  }
+  const moneyGNF=n=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(Number(n)||0)+" GNF";
+  async function syncLocalDataToFirebase(){
+    const status=$("syncStatus"), button=$("syncLocalToCloud");
+    if(localMode || !auth?.currentUser || !db || currentRole!=="admin"){
+      status.textContent="Connexion requise : utilisez un vrai compte administrateur Firebase."; return;
+    }
+    if(!confirm("Envoyer les données locales de cet appareil vers Firebase ? Les documents déjà présents seront conservés.")) return;
+    button.disabled=true; status.textContent="Synchronisation en cours…";
+    const uid=auth.currentUser.uid;
+    const jobs=[
+      ["cameras",x=>({name:String(x.name||"Caméra locale"),site:String(x.site||"Site local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.cloudDeviceId?{cloudDeviceId:String(x.cloudDeviceId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.cameraType?{cameraType:String(x.cameraType)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.connectionHost?{connectionHost:String(x.connectionHost)}:{}),...(x.connectionPort?{connectionPort:Number(x.connectionPort)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.powerSource?{powerSource:String(x.powerSource)}:{}),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
+      ["starlink_sites",x=>({site:String(x.site||"Site Starlink local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.deviceId?{deviceId:String(x.deviceId)}:{}),...(x.kitSerial?{kitSerial:String(x.kitSerial)}:{}),...(x.terminalId?{terminalId:String(x.terminalId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.plan?{plan:String(x.plan)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
+      ["applications",x=>({name:String(x.name||"Application locale"),url:String(x.url||""),domain:String(x.domain||""),repository:String(x.repository||""),hosting:String(x.hosting||""),hostingProvider:String(x.hostingProvider||x.hosting||""),hostingPlan:String(x.hostingPlan||""),hostingPanelUrl:String(x.hostingPanelUrl||""),hostingAccountEmail:String(x.hostingAccountEmail||""),hostingUsername:String(x.hostingUsername||""),hostingRenewalDate:String(x.hostingRenewalDate||""),hostingBillingCycle:String(x.hostingBillingCycle||""),hostingCost:Number(x.hostingCost||0),hostingCurrency:String(x.hostingCurrency||"GNF"),dnsProvider:String(x.dnsProvider||""),sslExpiry:String(x.sslExpiry||""),supportContact:String(x.supportContact||""),vaultReference:String(x.vaultReference||""),deployProvider:String(x.deployProvider||""),firebaseProjectId:String(x.firebaseProjectId||""),firebaseConsoleUrl:String(x.firebaseConsoleUrl||""),firebaseAccountEmail:String(x.firebaseAccountEmail||""),firebaseVaultReference:String(x.firebaseVaultReference||""),githubOrganization:String(x.githubOrganization||""),githubRepository:String(x.githubRepository||""),githubAccountEmail:String(x.githubAccountEmail||""),githubVaultReference:String(x.githubVaultReference||""),vercelProjectId:String(x.vercelProjectId||""),vercelTeam:String(x.vercelTeam||""),vercelDashboardUrl:String(x.vercelDashboardUrl||""),vercelAccountEmail:String(x.vercelAccountEmail||""),vercelVaultReference:String(x.vercelVaultReference||""),netlifySiteId:String(x.netlifySiteId||""),netlifyTeam:String(x.netlifyTeam||""),netlifyDashboardUrl:String(x.netlifyDashboardUrl||""),netlifyAccountEmail:String(x.netlifyAccountEmail||""),netlifyVaultReference:String(x.netlifyVaultReference||""),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
+      ["tickets",x=>({ownerUid:String(x.ownerUid||"local-unassigned"),createdBy:uid,subject:String(x.subject||"Ticket importé"),description:String(x.description||"Ticket créé en mode local"),status:String(x.status||"Ouvert"),reference:String(x.reference||("HT-IMPORT-"+Date.now().toString(36))),...(x.assetType?{assetType:String(x.assetType)}:{}),...(x.priority?{priority:String(x.priority)}:{}),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{})})],
+      ["invoices",x=>({reference:String(x.reference||"HT-IMPORT-"+Date.now().toString(36)),clientName:String(x.clientName||"Client local"),description:String(x.description||"Facture importée"),amount:Number(x.amount||0),paidAmount:Number(x.paidAmount||0),status:String(x.status||"En attente"),createdAt:serverTimestamp(),createdBy:uid,...(x.dueDate?{dueDate:String(x.dueDate)}:{})})],
+      ["interventions",x=>({title:String(x.title||"Intervention importée"),site:String(x.site||"Site local"),scheduledAt:String(x.scheduledAt||new Date().toISOString()),priority:["Basse","Normale","Haute","Urgente"].includes(x.priority)?x.priority:"Normale",status:["Planifiée","Confirmée","En cours","Terminée","Reportée"].includes(x.status)?x.status:"Planifiée",createdAt:serverTimestamp(),createdBy:uid,...(x.details?{details:String(x.details)}:{})})]
+    ];
+    let added=0, skipped=0, failed=0; const errors=[];
+    try{
+      for(const [name,normalize] of jobs){
+        for(const row of (Array.isArray(localData[name])?localData[name]:[])){
+          const id=String(row.id||"");
+          if(!/^local-[A-Za-z0-9_-]{3,100}$/.test(id)){skipped++;continue;}
+          try{
+            const ref=doc(db,name,id); const existing=await getDoc(ref);
+            if(existing.exists()){skipped++;continue;}
+            const data=normalize(row);
+            if(name==="cameras" && (!data.name.trim()||!data.site.trim())) throw new Error("nom ou site manquant");
+            if(name==="starlink_sites" && !data.site.trim()) throw new Error("site manquant");
+            if(name==="applications" && ((data.url&&!/^https:\/\//i.test(data.url))||(data.repository&&!/^https:\/\//i.test(data.repository)))) throw new Error("URL non sécurisée");
+            if(name==="tickets" && (!data.subject.trim()||!data.description.trim())) throw new Error("sujet ou description manquant");
+            if(name==="invoices" && (!(data.amount>0)||data.paidAmount<0||data.paidAmount>data.amount||!['Brouillon','En attente','Partiellement payée','Payée','En retard'].includes(data.status))) throw new Error("données de facture invalides");
+            await setDoc(ref,data); added++;
+          }catch(err){failed++;errors.push(name+"/"+id+": "+(err.message||"erreur"));}
+        }
+      }
+      try{await addDoc(collection(db,"events"),{source:"Synchronisation locale",level:failed?"warning":"info",message:`Synchronisation locale : ${added} ajouté(s), ${skipped} ignoré(s), ${failed} erreur(s).`,actorUid:uid,createdAt:serverTimestamp()});}catch(_){}
+      status.textContent=`Terminé : ${added} ajouté(s), ${skipped} ignoré(s), ${failed} erreur(s).`+(errors.length?" Détail : "+errors.slice(0,2).join(" ; "):"");
+      await refreshData();
+    }catch(err){status.textContent="Synchronisation interrompue : "+(err.message||"erreur Firebase");}
+    finally{button.disabled=false;}
+  }
+  $("syncLocalToCloud").addEventListener("click",syncLocalDataToFirebase);
+  function activeRecords(name){return localMode?localData[name]:(window.__habatechRows?.[name]||[]);}
+  function csvDownload(filename,rows){
+    if(!rows.length){alert("Aucune donnée à exporter.");return;}
+    const cols=[...new Set(rows.flatMap(x=>Object.keys(x)))];
+    const csv=[cols.join(";"),...rows.map(r=>cols.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(";"))].join("\r\n");
+    const blob=new Blob(["\\ufeff"+csv],{type:"text/csv;charset=utf-8"});
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+  }
+  function renderBusinessModules(invoices,interventions){
+    const total=invoices.reduce((n,x)=>n+Number(x.amount||0),0),paid=invoices.reduce((n,x)=>n+Number(x.paidAmount||0),0);
+    $("invoiceTotal").textContent=moneyGNF(total);$("invoicePaid").textContent=moneyGNF(paid);$("invoiceDue").textContent=moneyGNF(Math.max(0,total-paid));
+    $("invoiceRows").innerHTML=invoices.length?invoices.map(x=>`<tr><td>${safe(x.reference||x.id)}</td><td>${safe(x.clientName||"—")}</td><td>${safe(x.description||"—")}</td><td>${moneyGNF(x.amount)}</td><td>${moneyGNF(x.paidAmount)}</td><td>${moneyGNF(Math.max(0,Number(x.amount||0)-Number(x.paidAmount||0)))}</td><td>${safe(x.dueDate||"—")}</td><td>${safe(x.status||"En attente")}</td></tr>`).join(""):`<tr><td colspan="8" class="muted">Aucune facture enregistrée.</td></tr>`;
+    $("interventionRows").innerHTML=interventions.length?interventions.map(x=>`<tr><td>${safe(x.scheduledAt||"—")}</td><td>${safe(x.title||"—")}</td><td>${safe(x.site||"—")}</td><td>${safe(x.technicianName||"—")}</td><td>${safe(x.priority||"Normale")}</td><td>${safe(x.status||"Planifiée")}</td></tr>`).join(""):`<tr><td colspan="6" class="muted">Aucune intervention planifiée.</td></tr>`;
+  }
+  // V3.15 — gestion du consentement cookies (aucun traceur analytique tiers activé ici).
+  (function(){
+    const KEY="habatech_cookie_consent_v1";
+    const banner=document.getElementById("cookieBanner"), panel=document.getElementById("cookiePreferences");
+    const analytics=document.getElementById("cookieAnalytics");
+    if(!banner||!panel)return;
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){saved=null;}
+    function persist(optional){const choice={necessary:true,analytics:!!optional,updatedAt:new Date().toISOString(),version:1};localStorage.setItem(KEY,JSON.stringify(choice));banner.classList.remove("show");panel.classList.remove("open");analytics.checked=!!optional;}
+    function openPanel(){let current=null;try{current=JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){}analytics.checked=!!(current&&current.analytics);panel.classList.add("open");}
+    if(!saved||saved.version!==1)banner.classList.add("show");
+    document.getElementById("cookieAccept")?.addEventListener("click",()=>persist(true));
+    document.getElementById("cookieReject")?.addEventListener("click",()=>persist(false));
+    document.getElementById("cookieCustomize")?.addEventListener("click",openPanel);
+    document.getElementById("cookieSettings")?.addEventListener("click",openPanel);
+    document.querySelectorAll("[data-open-cookie-settings]").forEach(el=>el.addEventListener("click",openPanel));
+    document.getElementById("cookieClose")?.addEventListener("click",()=>panel.classList.remove("open"));
+    document.getElementById("cookieSave")?.addEventListener("click",()=>persist(analytics.checked));
+    document.getElementById("cookieAllowAll")?.addEventListener("click",()=>persist(true));
+    panel.addEventListener("click",e=>{if(e.target===panel)panel.classList.remove("open");});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")panel.classList.remove("open");});
+  })();
+
+  const viewNames={dashboard:["Vue générale","Vue d'ensemble de vos actifs techniques"],cameras:["Caméras multi-marques","Parc de vidéosurveillance"],starlink:["Antennes Starlink","Supervision multi-sites"],demos:["Démonstrations","Simulations interactives — données fictives"],"image-compressor":["Compresseur d’images","Optimisation locale des images pour le web"],applications:["Applications & activités","Suivi de toutes les activités HABATECH"],users:["Utilisateurs & clients","Gestion des accès et profils"],tickets:["Tickets d’assistance","Demandes et interventions"],invoices:["Factures & paiements","Suivi des encaissements et soldes"],interventions:["Planning interventions","Organisation des interventions techniques"],reports:["Rapports & exports","États de gestion et téléchargements"],events:["Journal des événements","Historique des alertes et opérations"],privacy:["Confidentialité","Politique de confidentialité et traitement des données"],settings:["Configuration","Paramètres de sécurité"]};
+  const privacyOverlay=$("privacyOverlay");
+  document.querySelectorAll("[data-open-privacy]").forEach(btn=>btn.addEventListener("click",()=>privacyOverlay.classList.add("open")));
+  document.querySelectorAll("[data-close-privacy]").forEach(btn=>btn.addEventListener("click",()=>privacyOverlay.classList.remove("open")));
+  privacyOverlay.addEventListener("click",e=>{if(e.target===privacyOverlay)privacyOverlay.classList.remove("open")});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")privacyOverlay.classList.remove("open")});
   document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{
     document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b===btn));
     document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+btn.dataset.view));
     $("pageTitle").textContent=viewNames[btn.dataset.view][0]; $("pageSubtitle").textContent=viewNames[btn.dataset.view][1]; $("sidebar").classList.remove("open");
   }));
   $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
-  $("logoutBtn").addEventListener("click",()=>signOut(auth));
+  $("logoutBtn").addEventListener("click",()=>{ if(localMode){localMode=false;currentUser=null;showLogin();$("connectionLabel").textContent="Session sécurisée";} else if(auth) signOut(auth); });
 
   function openModal(type, ticket) {
     activeType=type; editingTicketId=ticket?ticket.id:null; $("modal").style.display="flex"; $("modal").classList.remove("hidden");
     const defs={
-      camera:{title:"Ajouter une caméra / un système vidéo",fields:[["name","Nom de la caméra ou du système","text"],["site","Site / Client","text"],["ownerUid","Client propriétaire","users:client"],["assignedTo","Technicien affecté (facultatif)","users:technician"],["manufacturer","Marque / fabricant (ou Inconnue)","text"],["model","Modèle / référence exacte","text"],["serial","Numéro de série (facultatif)","text"],["location","Ville / Emplacement","text"],["cameraType","Type d'équipement","select:NVR / XVR;Caméra IP filaire;Caméra Wi-Fi;Caméra autonome sur batterie;Caméra 4G;Caméra solaire;Kit autonome avec enregistreur"],["connectionMethod","Méthode de connexion disponible","select:ONVIF;RTSP;API / CGI Dahua;P2P / Cloud constructeur;Passerelle locale;À déterminer"],["powerSource","Alimentation","select:PoE / Ethernet;12 V / secteur;Wi-Fi + secteur;Batterie;Solaire;4G + batterie;À déterminer"]]},
-      starlink:{title:"Ajouter une antenne Starlink",fields:[["site","Nom du site / Client","text"],["ownerUid","Client propriétaire","users:client"],["assignedTo","Technicien affecté (facultatif)","users:technician"],["deviceId","Identifiant interne (pas le mot de passe)","text"],["location","Ville / Emplacement","text"],["plan","Type de service (facultatif)","text"]]},
-      application:{title:"Ajouter une activité / application HABATECH",fields:[["name","Nom du projet / service","text"],["category","Activité","select:Développement Web;Caméras de surveillance;Starlink;Maintenance informatique;Réseaux & Wi-Fi;Support technique;Autre"],["url","URL publique HTTPS (facultatif)","url"],["hosting","Hébergement / plateforme","text"],["repository","URL GitHub (facultatif)","url"]]},
+      camera:{title:"Ajouter une caméra / un NVR à distance",fields:[["name","Nom de la caméra ou du système","text"],["site","Site / Client","text"],["ownerUid","Client propriétaire","users:client"],["assignedTo","Technicien affecté (facultatif)","users:technician"],["manufacturer","Marque","select:Dahua;Hikvision;Uniview;Ezviz;Reolink;Axis;ONVIF générique;Autre"],["model","Modèle / référence exacte","text"],["serial","Numéro de série / QR code","text"],["cloudDeviceId","Identifiant P2P / Cloud constructeur (si disponible)","text"],["location","Ville / Emplacement","text"],["cameraType","Type d'équipement","select:NVR / XVR;Caméra IP filaire;Caméra Wi-Fi;Caméra autonome sur batterie;Caméra 4G;Caméra solaire;Kit autonome avec enregistreur"],["connectionMethod","Méthode de connexion","select:Connecteur distant sécurisé;P2P / Cloud constructeur;ONVIF via connecteur;RTSP via connecteur;À configurer"],["connectionHost","Adresse IP ou nom DNS (facultatif)","text"],["connectionPort","Port ONVIF (facultatif)","number"],["gatewayId","Identifiant du connecteur installé sur le site","text"],["powerSource","Alimentation","select:PoE / Ethernet;12 V / secteur;Wi-Fi + secteur;Batterie;Solaire;4G + batterie;À déterminer"]]},
+      starlink:{title:"Ajouter une antenne Starlink à distance",fields:[["site","Nom du site / Client","text"],["ownerUid","Client propriétaire","users:client"],["assignedTo","Technicien affecté (facultatif)","users:technician"],["deviceId","Identifiant interne HABATECH","text"],["kitSerial","Numéro de série du kit (facultatif)","text"],["terminalId","Terminal ID / UTID (si disponible)","text"],["location","Ville / Emplacement","text"],["plan","Type de service (facultatif)","text"],["connectionMethod","Méthode de supervision","select:Connecteur distant sécurisé;API officielle Starlink;Identification seulement"],["gatewayId","Identifiant du connecteur installé sur le site","text"]]},
+      application:{title:"Fiche complète du site et de son hébergement",fields:[["name","Nom du site / projet","text"],["category","Type de site","select:Site vitrine;Application Web;E-commerce;Portail client;Autre"],["domain","Nom de domaine (ex. exemple.com)","text"],["url","Adresse publique HTTPS","url"],["hostingProvider","Hébergeur (Vercel, Hostinger, OVH, etc.)","text"],["hostingPlan","Formule / offre d’hébergement","text"],["hostingPanelUrl","URL du panneau de gestion HTTPS","url"],["hostingAccountEmail","Email du compte hébergeur","email"],["hostingUsername","Identifiant / nom de connexion","text"],["hostingRenewalDate","Date de renouvellement / expiration","date"],["hostingBillingCycle","Cycle de facturation","select:Mensuel;Trimestriel;Annuel;Pluriannuel;Gratuit;À préciser"],["hostingCost","Coût du renouvellement","number"],["hostingCurrency","Devise","select:GNF;USD;EUR;XOF"],["dnsProvider","Fournisseur DNS","text"],["sslExpiry","Expiration du certificat SSL (si connue)","date"],["supportContact","Contact support hébergeur","text"],["vaultReference","Référence du mot de passe dans le coffre sécurisé","text"],["repository","URL du dépôt GitHub (HTTPS)","url"],["deployProvider","Plateforme de déploiement principale","select:Firebase Hosting;Vercel;Netlify;Autre / non défini"],["firebaseProjectId","Firebase — Project ID","text"],["firebaseConsoleUrl","Firebase — URL de la console HTTPS","url"],["firebaseAccountEmail","Firebase — Email du compte propriétaire","email"],["firebaseVaultReference","Firebase — Référence du secret dans le coffre (aucun mot de passe ici)","text"],["githubOrganization","GitHub — Organisation / propriétaire","text"],["githubRepository","GitHub — Nom du dépôt","text"],["githubAccountEmail","GitHub — Email du compte associé","email"],["githubVaultReference","GitHub — Référence du secret dans le coffre","text"],["vercelProjectId","Vercel — Project ID","text"],["vercelTeam","Vercel — Équipe / Team","text"],["vercelDashboardUrl","Vercel — URL du projet HTTPS","url"],["vercelAccountEmail","Vercel — Email du compte associé","email"],["vercelVaultReference","Vercel — Référence du secret dans le coffre","text"],["netlifySiteId","Netlify — Site ID","text"],["netlifyTeam","Netlify — Équipe / Team","text"],["netlifyDashboardUrl","Netlify — URL du site HTTPS","url"],["netlifyAccountEmail","Netlify — Email du compte associé","email"],["netlifyVaultReference","Netlify — Référence du secret dans le coffre","text"]]},
       user:{title:"Créer un compte client / technicien",fields:[["name","Nom complet","text"],["email","Adresse email","email"],["phone","Téléphone WhatsApp","tel"],["role","Type de compte","select:client;technician"],["clientName","Entreprise / client (facultatif)","text"],["temporaryPassword","Mot de passe initial (8 caractères minimum)","password"]]},
       ticketManage:{title:"Gérer le ticket",fields:[["status","État","select:Ouvert;En cours;En attente;Résolu;Fermé"],["assignedTo","Technicien affecté","users:technician"],["resolution","Résolution / note","text"]]},
-      ticket:{title:"Créer un ticket d'assistance",fields:[["subject","Objet de la demande","text"],["assetType","Équipement concerné","select:Caméra;Starlink;Réseau;Application;Autre"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["description","Description du problème","text"]]}
+      ticket:{title:"Créer un ticket d'assistance",fields:[["subject","Objet de la demande","text"],["assetType","Équipement concerné","select:Caméra;Starlink;Réseau;Application;Autre"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["description","Description du problème","text"]]},
+      invoice:{title:"Créer une facture",fields:[["clientName","Nom du client","text"],["clientPhone","Téléphone client","tel"],["description","Prestation / désignation","text"],["amount","Montant total (GNF)","number"],["paidAmount","Montant déjà payé (GNF)","number"],["dueDate","Date d'échéance","date"],["status","État","select:Brouillon;En attente;Partiellement payée;Payée;En retard"]]},
+      intervention:{title:"Planifier une intervention",fields:[["title","Objet de l'intervention","text"],["site","Site / Client","text"],["technicianName","Nom du technicien","text"],["scheduledAt","Date et heure prévues","datetime-local"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["status","État","select:Planifiée;Confirmée;En cours;Terminée;Reportée"],["details","Détails / matériel nécessaire","text"]]}
     };
     const d=defs[type];
     if(type==="ticket" && currentRole==="admin") d.fields=[["ownerUid","Client concerné","users:client"],...d.fields,["assignedTo","Technicien affecté (facultatif)","users:technician"]];
     if(type==="ticketManage" && currentRole!=="admin") d.fields=d.fields.filter(f=>f[0]!=="assignedTo");
-    $("modalTitle").textContent=d.title;
-    $("formFields").innerHTML=d.fields.map(([name,label,inputType])=>{if(inputType.startsWith("users:")){const r=inputType.slice(6);const list=usersCache.filter(u=>u.role===r);const req=name==="ownerUid";const ph=req?(list.length?"— Choisir un client —":"Aucun client : créez d'abord un compte"):"— Aucun —";return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}" ${req?"required":""}><option value="">${ph}</option>${list.map(u=>`<option value="${safe(u.uid||u.id)}">${safe(u.name||u.email)} (${safe(u.email||"")})</option>`).join("")}</select></div>`;}if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${name==="url" && activeType!=="application"?"required":""} placeholder="${label}"></div>`;}).join("");
-    if(type==="ticketManage"&&ticket){for(const k of ["status","assignedTo","resolution"]){const el=$("f_"+k);if(el&&ticket[k]!==undefined)el.value=ticket[k];}}
+    $("modalTitle").textContent=(ticket && type!=="ticketManage"?"Modifier — ":"")+d.title;
+    $("formFields").innerHTML=d.fields.map(([name,label,inputType])=>{if(inputType.startsWith("users:")){const r=inputType.slice(6);const list=usersCache.filter(u=>u.role===r);const req=name==="ownerUid" && !["camera","starlink"].includes(activeType);const ph=req?(list.length?"— Choisir un client —":"Aucun client : créez d'abord un compte"):"— Aucun —";return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}" ${req?"required":""}><option value="">${ph}</option>${list.map(u=>`<option value="${safe(u.uid||u.id)}">${safe(u.name||u.email)} (${safe(u.email||"")})</option>`).join("")}</select></div>`;}if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${name==="url" && activeType!=="application"?"required":""} placeholder="${label}"></div>`;}).join("");
+    if(type==="camera"){
+      const custom=document.createElement("div");
+      custom.className="field"; custom.id="customManufacturerField"; custom.style.display="none";
+      custom.innerHTML='<label for="f_manufacturerCustom">Nom de la marque</label><input id="f_manufacturerCustom" name="manufacturerCustom" type="text" placeholder="Ex. Imou, TP-Link, Bosch…">';
+      const manufacturerField=$("f_manufacturer");
+      const manufacturerContainer=manufacturerField?.closest(".field");
+      if(manufacturerContainer) manufacturerContainer.insertAdjacentElement("afterend",custom); else $("formFields").appendChild(custom);
+      const toggleCustom=()=>{custom.style.display=manufacturerField?.value==="Autre"?"block":"none";};
+      manufacturerField?.addEventListener("change",toggleCustom); toggleCustom();
+    }
+    if(type==="application"){
+      const note=document.createElement("div");note.className="notice";note.style.gridColumn="1/-1";note.textContent="Comptes associés : Firebase, GitHub, Vercel et Netlify. Renseignez Project ID, dépôt, Site ID, équipe, email et liens de console. Ne collez jamais de mot de passe, clé API, token GitHub, secret Firebase ou clé privée ici : stockez-les dans un coffre sécurisé et indiquez uniquement sa référence. Ces champs documentent les comptes liés ; ils ne créent pas encore de connexion OAuth automatique.";$("formFields").appendChild(note);
+    }
+    if(type==="camera" || type==="starlink"){
+      const note=document.createElement("div");note.className="notice";note.style.gridColumn="1/-1";
+      note.textContent=type==="camera"?"Sécurité : ne saisissez pas le mot de passe de la caméra ici. Configurez les identifiants sur le connecteur sécurisé du site. L'équipement restera « À connecter » jusqu'à la première télémétrie authentifiée.":"Sécurité : ne saisissez jamais le mot de passe du compte Starlink. L'API officielle exige des autorisations adaptées ; sinon utilisez un connecteur local sécurisé. L'antenne restera « À connecter » jusqu'à réception d'une mesure réelle.";
+      $("formFields").appendChild(note);
+    }
+    if(ticket){
+      const keys=d.fields.map(f=>f[0]);
+      keys.forEach(k=>{const el=$("f_"+k);if(el&&ticket[k]!==undefined)el.value=ticket[k];});
+    }
   }
   function closeModal(){ $("modal").style.display="none"; $("modal").classList.add("hidden"); $("assetForm").reset(); }
   document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.add)));
   $("closeModal").addEventListener("click",closeModal); $("cancelModal").addEventListener("click",closeModal);
   $("assetForm").addEventListener("submit",async e=>{
-    e.preventDefault(); if(!db||!currentUser||!activeType)return;
+    e.preventDefault(); if(!currentUser||!activeType)return;
     const data=Object.fromEntries(new FormData(e.target).entries());
+    if(activeType==="camera" && data.manufacturer==="Autre"){
+      if(!String(data.manufacturerCustom||"").trim()) { alert("Indiquez le nom de la nouvelle marque."); $("f_manufacturerCustom")?.focus(); return; }
+      data.manufacturer=String(data.manufacturerCustom).trim();
+    }
+    delete data.manufacturerCustom;
     Object.keys(data).forEach(k=>{if(data[k]==="")delete data[k];});
     try {
+      if(localMode){
+        const now=new Date().toISOString();
+        if(activeType==="ticketManage"){
+          const t=localData.tickets.find(x=>x.id===editingTicketId); if(!t)return;
+          Object.assign(t,{status:data.status||t.status,resolution:data.resolution||"",updatedAt:now});
+          if(data.assignedTo)t.assignedTo=data.assignedTo;
+          localEvent("Mise à jour du ticket "+(t.reference||t.id)); saveLocalData(); closeModal(); await refreshData(); return;
+        }
+        if(activeType==="user"){
+          if(!["client","technician"].includes(data.role))throw new Error("Rôle non autorisé.");
+          if(localData.users.some(u=>u.email===String(data.email||"").toLowerCase()))throw new Error("Cette adresse existe déjà en local.");
+          localData.users.push({id:"local-user-"+Date.now(),uid:"local-user-"+Date.now(),name:data.name,email:String(data.email||"").toLowerCase(),phone:data.phone||"",role:data.role,clientName:data.clientName||"",status:"Actif",localOnly:true,createdAt:now});
+          localEvent("Création d'un profil local : "+data.email); saveLocalData(); closeModal(); await refreshData(); return;
+        }
+        if(activeType==="invoice" || activeType==="intervention"){
+          const coll=activeType==="invoice"?"invoices":"interventions";
+          if(activeType==="invoice"){
+            data.amount=Number(data.amount||0);data.paidAmount=Number(data.paidAmount||0);
+            if(data.amount<=0 || data.paidAmount<0 || data.paidAmount>data.amount)throw new Error("Vérifiez les montants de la facture et du paiement.");
+            if(!data.status)data.status=data.paidAmount>=data.amount?"Payée":data.paidAmount>0?"Partiellement payée":"En attente";
+            data.reference="HT-F-"+Date.now().toString(36).toUpperCase();
+          }
+          data.createdAt=now;data.createdBy=currentUser.uid;
+          localData[coll].unshift({id:"local-"+Date.now(),...data});
+          localEvent((activeType==="invoice"?"Facture créée : ":"Intervention planifiée : ")+(data.reference||data.title));
+          saveLocalData();closeModal();await refreshData();return;
+        }
+        const coll={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets"}[activeType];
+        if(!coll)throw new Error("Type de formulaire non pris en charge.");
+        if(activeType==="application"){for(const k of ["url","repository","hostingPanelUrl","firebaseConsoleUrl","vercelDashboardUrl","netlifyDashboardUrl"])if(data[k]&&!/^https:\/\//i.test(data[k]))throw new Error("Les liens du site, du dépôt et du panneau doivent commencer par https://");if(data.hostingCost!==undefined){data.hostingCost=Number(data.hostingCost);if(!Number.isFinite(data.hostingCost)||data.hostingCost<0)throw new Error("Le coût d’hébergement doit être positif ou nul.");}}
+        if(activeType==="ticket"){
+          data.status="Ouvert";data.reference="HT-LOCAL-"+Date.now().toString(36).toUpperCase();data.ownerUid=currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;
+        }else{
+          data.status=data.status||"pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;
+        }
+        if(editingTicketId){
+          const idx=localData[coll].findIndex(x=>x.id===editingTicketId);
+          if(idx>=0)localData[coll][idx]={...localData[coll][idx],...data,updatedAt:now};
+        }else localData[coll].unshift({id:"local-"+Date.now()+"-"+Math.random().toString(36).slice(2,7),...data});
+        localEvent((editingTicketId?"Modification":"Création")+" : "+activeType);saveLocalData();closeModal();await refreshData();return;
+      }
+      if(!db)return;
       if(activeType==="ticketManage"){
         if(!editingTicketId||!["admin","technician"].includes(currentRole)){alert("Action non autorisée.");return;}
         const upd={status:data.status,updatedAt:serverTimestamp()};
@@ -329,15 +767,24 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         await updateDoc(doc(db,"tickets",editingTicketId),upd);
         closeModal(); await refreshData(); return;
       }
-      const collectionName={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets",user:"users"}[activeType];
+      const collectionName={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets",user:"users",invoice:"invoices",intervention:"interventions"}[activeType];
       if(activeType==="ticket"){
         data.status="Ouvert";
         data.reference="HT-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
         data.ownerUid=currentRole==="admin"?(data.ownerUid||currentUser.uid):currentUser.uid;
         data.createdBy=currentUser.uid; data.createdAt=serverTimestamp();
       } else if(currentRole!=="admin"){alert("Action réservée à l'administration.");return;}
+      if(activeType==="camera" && data.connectionPort) data.connectionPort=Number(data.connectionPort);
+      if(activeType==="invoice"){
+        data.amount=Number(data.amount||0);data.paidAmount=Number(data.paidAmount||0);
+        if(data.amount<=0 || data.paidAmount<0 || data.paidAmount>data.amount)throw new Error("Vérifiez les montants de la facture et du paiement.");
+        if(!data.status)data.status=data.paidAmount>=data.amount?"Payée":data.paidAmount>0?"Partiellement payée":"En attente";
+        data.reference="HT-F-"+Date.now().toString(36).toUpperCase();
+      }
+      if(activeType==="intervention" && !data.status)data.status="Planifiée";
       if(activeType==="application"){
-        for(const k of ["url","repository"]){ if(data[k]&&!/^https:\/\//i.test(data[k])){alert("L'adresse doit commencer par https://");return;} }
+        for(const k of ["url","repository","hostingPanelUrl","firebaseConsoleUrl","vercelDashboardUrl","netlifyDashboardUrl"]){ if(data[k]&&!/^https:\/\//i.test(data[k])){alert("Les liens doivent commencer par https://");return;} }
+        if(data.hostingCost!==undefined){data.hostingCost=Number(data.hostingCost);if(!Number.isFinite(data.hostingCost)||data.hostingCost<0)throw new Error("Le coût d’hébergement doit être positif ou nul.");}
       }
       if(activeType==="user"){
         const secondary=getApps().find(a=>a.name==="secondary")||initializeApp(firebaseConfig,"secondary");
@@ -356,11 +803,52 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
           throw err;
         } finally { await signOut(sAuth).catch(()=>{}); }
       } else {
-        if(activeType!=="ticket"){data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;}
-        await addDoc(collection(db,collectionName),data);
+        if(activeType==="invoice" || activeType==="intervention"){
+          // Conserver les statuts métier validés plus haut ; ne pas les remplacer par "pending".
+          data.createdAt=serverTimestamp(); data.createdBy=currentUser.uid;
+        } else if(activeType!=="ticket"){
+          data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;
+        }
+        if(editingTicketId && activeType!=="user" && activeType!=="ticket"){
+          await updateDoc(doc(db,collectionName,editingTicketId),{...data,updatedAt:serverTimestamp()});
+          try{await addDoc(collection(db,"events"),{source:"Administration",level:"info",message:`Modification ${activeType}: ${editingTicketId}`,actorUid:currentUser.uid,createdAt:serverTimestamp()});}catch(_){}
+        } else {
+          await addDoc(collection(db,collectionName),data);
+        }
       }
       closeModal(); await refreshData();
     } catch(err){ alert("Création/enregistrement impossible : "+(err.message||"vérifiez Firebase et les droits")); console.error(err); }
+  });
+
+  $("exportInvoices").addEventListener("click",()=>csvDownload("habatech-factures.csv",activeRecords("invoices")));
+  $("exportInterventions").addEventListener("click",()=>csvDownload("habatech-interventions.csv",activeRecords("interventions")));
+  $("exportTickets").addEventListener("click",()=>csvDownload("habatech-tickets.csv",activeRecords("tickets")));
+  $("printReport").addEventListener("click",()=>{
+    const invoices=activeRecords("invoices"), interventions=activeRecords("interventions"), tickets=activeRecords("tickets");
+    const total=invoices.reduce((n,x)=>n+Number(x.amount||0),0), paid=invoices.reduce((n,x)=>n+Number(x.paidAmount||0),0), due=Math.max(0,total-paid);
+    const today=new Date(); const overdue=invoices.filter(x=>x.dueDate && new Date(x.dueDate+"T23:59:59")<today && Number(x.amount||0)>Number(x.paidAmount||0));
+    const openTickets=tickets.filter(x=>!/[fF]erm|résolu|clos/i.test(String(x.status||"")));
+    const completed=interventions.filter(x=>String(x.status||"").toLowerCase()==="terminée");
+    const rate=total>0?Math.round(paid/total*100):0;
+    const avg=invoices.length?total/invoices.length:0;
+    const countBy=(rows,key)=>rows.reduce((a,x)=>{const k=String(x[key]||"Non renseigné");a[k]=(a[k]||0)+1;return a;},{});
+    const bars=(obj)=>Object.entries(obj).map(([k,v])=>`<div class="barrow"><span>${safe(k)}</span><div class="bartrack"><i style="width:${Math.max(4,Math.round(v/Math.max(1,...Object.values(obj))*100))}%"></i></div><b>${v}</b></div>`).join("")||'<p class="muted">Aucune donnée disponible.</p>';
+    const w=window.open("","_blank");
+    if(!w){alert("Autorisez les fenêtres contextuelles pour générer le rapport.");return;}
+    const generated=new Date().toLocaleString("fr-FR");
+    w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HABATECH · Rapport de gestion</title><style>
+      @page{size:A4;margin:15mm}*{box-sizing:border-box}body{font:11px/1.5 Inter,Arial,sans-serif;color:#18283b;margin:0;background:#fff}.cover{background:#0b2037;color:#fff;padding:28px 30px;border-radius:14px;position:relative;overflow:hidden}.brand{font-size:11px;letter-spacing:2px;color:#54d9ef;font-weight:800}.cover h1{font-size:27px;line-height:1.15;margin:18px 0 8px}.cover p{color:#c2d2e1;margin:0}.meta{display:flex;justify-content:space-between;margin-top:24px;color:#b8cadb;font-size:10px}.section{margin-top:25px;page-break-inside:avoid}.section h2{font-size:15px;margin:0 0 10px;color:#102c49;border-bottom:2px solid #12b9d3;padding-bottom:7px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.kpi{padding:12px;border:1px solid #dce5ee;border-radius:10px;background:#f7fafc}.kpi small{display:block;color:#687b8f;font-size:9px;text-transform:uppercase;letter-spacing:.5px}.kpi strong{display:block;font-size:16px;color:#102c49;margin-top:5px}.kpi em{font-style:normal;color:#138b9d;font-size:9px}.twins{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{border:1px solid #dce5ee;border-radius:10px;padding:13px}.panel h3{font-size:12px;margin:0 0 10px;color:#163b5e}.barrow{display:grid;grid-template-columns:95px 1fr 20px;gap:8px;align-items:center;margin:8px 0;font-size:9px}.bartrack{height:7px;background:#e8eef4;border-radius:9px;overflow:hidden}.bartrack i{display:block;height:100%;background:linear-gradient(90deg,#08a9c4,#287ce0);border-radius:9px}table{width:100%;border-collapse:collapse;margin-top:9px}th{background:#102c49;color:#fff;text-align:left;font-size:9px;padding:8px 7px}td{padding:7px;border-bottom:1px solid #e4ebf1;font-size:9px;vertical-align:top}tr:nth-child(even) td{background:#f7fafc}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#e7f6f8;color:#087d91;font-size:8px;font-weight:bold}.alertbox{padding:11px 13px;background:#fff7e9;border:1px solid #f1d8a9;border-radius:9px;color:#76531d}.foot{border-top:1px solid #dce5ee;margin-top:25px;padding-top:9px;color:#75879a;font-size:8px;display:flex;justify-content:space-between}.muted{color:#738397}.nowrap{white-space:nowrap}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover,.kpi,th,.bartrack i{print-color-adjust:exact;-webkit-print-color-adjust:exact}.section{break-inside:avoid}table{break-inside:auto}tr{break-inside:avoid}}
+      </style></head><body>
+      <header class="cover"><div class="brand">HABATECH CONTROL</div><h1>Rapport de gestion<br>et de performance</h1><p>Synthèse financière, suivi des opérations et assistance technique</p><div class="meta"><span>Document de gestion · Confidentiel</span><span>Édité le ${safe(generated)}</span></div></header>
+      <section class="section"><h2>01 · Synthèse exécutive</h2><div class="kpis"><div class="kpi"><small>Total facturé</small><strong>${moneyGNF(total)}</strong><em>${invoices.length} facture(s)</em></div><div class="kpi"><small>Total encaissé</small><strong>${moneyGNF(paid)}</strong><em>Taux d'encaissement : ${rate}%</em></div><div class="kpi"><small>Reste à encaisser</small><strong>${moneyGNF(due)}</strong><em>${overdue.length} facture(s) en retard</em></div><div class="kpi"><small>Activité opérationnelle</small><strong>${interventions.length+ tickets.length}</strong><em>${interventions.length} intervention(s) · ${tickets.length} ticket(s)</em></div></div></section>
+      <section class="section twins"><div class="panel"><h3>Analyse financière</h3><p>Montant moyen par facture : <b>${moneyGNF(avg)}</b></p><p>Part encaissée : <b>${rate}%</b></p><p>Part restant due : <b>${total?Math.round(due/total*100):0}%</b></p></div><div class="panel"><h3>État des opérations</h3><p>Interventions terminées : <b>${completed.length} / ${interventions.length}</b></p><p>Tickets encore ouverts : <b>${openTickets.length}</b></p><p>Factures échues impayées : <b>${overdue.length}</b></p></div></section>
+      <section class="section twins"><div class="panel"><h3>Répartition des factures par état</h3>${bars(countBy(invoices,"status"))}</div><div class="panel"><h3>Interventions par état</h3>${bars(countBy(interventions,"status"))}</div></section>
+      <section class="section"><h2>02 · Détail des factures (${invoices.length})</h2>${invoices.length?`<table><thead><tr><th>Référence</th><th>Client</th><th>Objet</th><th>Montant</th><th>Payé</th><th>Solde</th><th>Échéance</th><th>État</th></tr></thead><tbody>${invoices.map(x=>`<tr><td>${safe(x.reference||"—")}</td><td>${safe(x.clientName||"—")}</td><td>${safe(x.description||"—")}</td><td class="nowrap">${moneyGNF(x.amount)}</td><td class="nowrap">${moneyGNF(x.paidAmount)}</td><td class="nowrap">${moneyGNF(Math.max(0,Number(x.amount||0)-Number(x.paidAmount||0)))}</td><td>${safe(x.dueDate||"—")}</td><td><span class="pill">${safe(x.status||"Non renseigné")}</span></td></tr>`).join("")}</tbody></table>`:'<p class="muted">Aucune facture enregistrée.</p>'}</section>
+      <section class="section"><h2>03 · Planning des interventions (${interventions.length})</h2>${interventions.length?`<table><thead><tr><th>Date prévue</th><th>Intervention</th><th>Site / Client</th><th>Technicien</th><th>Priorité</th><th>État</th></tr></thead><tbody>${interventions.map(x=>`<tr><td>${safe(x.scheduledAt||"—")}</td><td>${safe(x.title||"—")}</td><td>${safe(x.site||"—")}</td><td>${safe(x.technicianName||"—")}</td><td>${safe(x.priority||"Normale")}</td><td><span class="pill">${safe(x.status||"Planifiée")}</span></td></tr>`).join("")}</tbody></table>`:'<p class="muted">Aucune intervention planifiée.</p>'}</section>
+      <section class="section"><h2>04 · Assistance et tickets (${tickets.length})</h2>${tickets.length?`<table><thead><tr><th>Référence</th><th>Sujet</th><th>Équipement</th><th>Priorité</th><th>État</th><th>Créé le</th></tr></thead><tbody>${tickets.map(x=>`<tr><td>${safe(x.reference||x.id||"—")}</td><td>${safe(x.subject||"—")}</td><td>${safe(x.assetType||"—")}</td><td>${safe(x.priority||"Normale")}</td><td>${safe(x.status||"Ouvert")}</td><td>${safe(dateLabel(x.createdAt)||"—")}</td></tr>`).join("")}</tbody></table>`:'<p class="muted">Aucun ticket enregistré.</p>'}</section>
+      <section class="section"><h2>05 · Points de vigilance</h2>${overdue.length||openTickets.length?`<div class="alertbox">${overdue.length?`<b>${overdue.length} facture(s) en retard</b> : vérifier les échéances et relancer les clients concernés.<br>`:""}${openTickets.length?`<b>${openTickets.length} ticket(s) à traiter</b> : contrôler les affectations et les délais de résolution.`:""}</div>`:'<p class="pill">Aucune alerte calculée à partir des données disponibles.</p>'}</section>
+      <footer class="foot"><span>HABATECH CONTROL · Rapport généré automatiquement</span><span>Document interne · GNF</span></footer><script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
   });
 
   $("passwordChangeForm").addEventListener("submit",async e=>{
@@ -381,10 +869,33 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     } finally { $("passwordChangeBtn").disabled=false; }
   });
 
+  let localMode=false;
+  const refreshButton=$("refreshDataBtn");
+  refreshButton?.addEventListener("click",async()=>{
+    if(!currentUser)return;
+    refreshButton.disabled=true; refreshButton.textContent="↻ Actualisation…";
+    try{await refreshData();}catch(err){alert("Actualisation impossible. Vérifiez la connexion et les droits Firebase.");}
+    finally{refreshButton.disabled=false;refreshButton.textContent="↻ Actualiser";}
+  });
+  window.addEventListener("online",()=>{if(currentUser)refreshData().catch(()=>{});});
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&currentUser)refreshData().catch(()=>{});});
   $("loginForm").addEventListener("submit",async e=>{
     e.preventDefault();
-    if(!configured){$("loginError").textContent="Firebase n'est pas encore configuré. Consultez README-CONTROL.md.";return;}
     $("loginBtn").disabled=true; $("loginError").textContent="";
+    const localId="admin@habatech.local", localPassword="Admin2081@";
+    if(ENABLE_LOCAL_DEMO && $("email").value.trim().toLowerCase()===localId && $("password").value===localPassword){
+      localMode=true;
+      const localUser={uid:"habatech-local-admin",email:localId};
+      $("connectionLabel").textContent="Mode local — hors ligne";
+      $("setupNotice").textContent="MODE LOCAL : consultation de démonstration. Les écritures et données Firebase sont désactivées dans cette session.";
+      showApp(localUser,"admin");
+      $("loginBtn").disabled=false;
+      return;
+    }
+    if(!configured || !firebaseSdkReady || !auth){
+      $("loginError").textContent=ENABLE_LOCAL_DEMO?"Identifiants locaux incorrects. Pour un compte cloud, vérifiez la connexion et la configuration Firebase.":"Le mode local de démonstration est désactivé. Connectez-vous avec votre compte Firebase HABATECH.";
+      $("loginBtn").disabled=false; return;
+    }
     try { await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value); }
     catch(err){
       console.error("HABATECH CONTROL — Firebase Auth:", err.code, err.message);
@@ -409,7 +920,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     finally{$("loginBtn").disabled=false;}
   });
 
-  if(configured){
+  if(configured && firebaseSdkReady){
     try{
       const app=initializeApp(firebaseConfig); auth=getAuth(app); db=getFirestore(app);
       $("firebaseStatus").textContent="Configuration chargée. En attente de l'authentification administrateur.";
@@ -437,6 +948,42 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   }else{
     $("firebaseStatus").textContent="Configuration manquante : renseignez firebaseConfig dans control/index.html.";
   }
+
+  // V3.13 : compression locale des images, aucun envoi réseau.
+  (function(){
+    const filesEl=document.getElementById("imageFiles"),runBtn=document.getElementById("compressImages"),qualityEl=document.getElementById("imageQuality"),qualityLabel=document.getElementById("imageQualityValue"),statusEl=document.getElementById("compressStatus"),resultsEl=document.getElementById("imageResults"),summaryEl=document.getElementById("imageResultSummary"),downloadBtn=document.getElementById("downloadAllImages");
+    if(!filesEl||!runBtn)return;let outputs=[];
+    const fmt=n=>{if(!Number.isFinite(n))return "—";const u=["o","Ko","Mo","Go"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+" "+u[i];};
+    qualityEl.addEventListener("input",()=>qualityLabel.textContent=qualityEl.value+" %");
+    filesEl.addEventListener("change",()=>{runBtn.disabled=!filesEl.files.length;statusEl.textContent=filesEl.files.length?filesEl.files.length+" fichier(s) sélectionné(s).":"Sélectionnez des images pour commencer.";});
+    function loadImage(file){return new Promise((resolve,reject)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Image illisible : "+file.name));};img.src=url;});}
+    async function compress(file){if(!file.type.startsWith("image/"))throw new Error("Format non pris en charge : "+file.name);let bitmap=null,canvas=null;
+      if("createImageBitmap" in window){try{bitmap=await createImageBitmap(file);}catch(_){}}
+      const img=bitmap||await loadImage(file),w=bitmap?bitmap.width:img.naturalWidth,h=bitmap?bitmap.height:img.naturalHeight;if(!w||!h)throw new Error("Dimensions invalides : "+file.name);
+      const max=Number(document.getElementById("imageMaxWidth").value)||Math.max(w,h),scale=Math.min(1,max/w),ow=Math.max(1,Math.round(w*scale)),oh=Math.max(1,Math.round(h*scale));canvas=document.createElement("canvas");canvas.width=ow;canvas.height=oh;const ctx=canvas.getContext("2d");if(!ctx)throw new Error("Canvas indisponible.");const mime=document.getElementById("imageFormat").value;if(mime==="image/jpeg"){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,ow,oh);}ctx.drawImage(img,0,0,ow,oh);if(bitmap)bitmap.close();
+      const blob=await new Promise(resolve=>canvas.toBlob(resolve,mime,Number(qualityEl.value)/100));if(!blob)throw new Error("Compression impossible : "+file.name);const ext=blob.type==="image/png"?"png":blob.type==="image/jpeg"?"jpg":"webp",base=file.name.replace(/\.[^.]+$/,""),url=URL.createObjectURL(blob);return {name:base+"-optimise."+ext,originalName:file.name,originalSize:file.size,size:blob.size,width:ow,height:oh,blob,url,mime:blob.type};
+    }
+    function render(){if(!outputs.length){resultsEl.innerHTML='<div class="empty"><b>Aucun résultat</b>Les aperçus apparaîtront ici.</div>';summaryEl.textContent="Aucune image compressée.";downloadBtn.disabled=true;return;}resultsEl.innerHTML=outputs.map((o,i)=>`<article class="card image-result"><img src="${o.url}" alt="Aperçu ${safe(o.name)}"><h3>${safe(o.name)}</h3><div class="muted">${o.width} × ${o.height} px</div><div class="muted">Avant : ${fmt(o.originalSize)} · Après : ${fmt(o.size)}</div><strong style="color:${o.size<o.originalSize?'var(--green)':'var(--amber)'}">${o.size<o.originalSize?"Réduction de "+Math.round((1-o.size/o.originalSize)*100)+" %":"Pas de gain de poids"}</strong><div class="image-result-actions"><button class="btn primary" type="button" data-image-download="${i}">Télécharger</button></div></article>`).join("");const before=outputs.reduce((n,x)=>n+x.originalSize,0),after=outputs.reduce((n,x)=>n+x.size,0);summaryEl.textContent=outputs.length+" image(s) · "+fmt(before)+" avant · "+fmt(after)+" après · "+(before>after?fmt(before-after)+" économisés":"aucune économie globale");downloadBtn.disabled=false;}
+    resultsEl.addEventListener("click",e=>{const b=e.target.closest("[data-image-download]");if(!b)return;const o=outputs[Number(b.dataset.imageDownload)];if(!o)return;const a=document.createElement("a");a.href=o.url;a.download=o.name;a.click();});
+    downloadBtn.addEventListener("click",()=>{outputs.forEach((o,i)=>setTimeout(()=>{const a=document.createElement("a");a.href=o.url;a.download=o.name;a.click();},i*250));});
+    runBtn.addEventListener("click",async()=>{const selected=[...filesEl.files];if(!selected.length)return;runBtn.disabled=true;outputs.forEach(o=>URL.revokeObjectURL(o.url));outputs=[];resultsEl.innerHTML="";let done=0;for(const f of selected){try{outputs.push(await compress(f));}catch(err){console.warn(err);statusEl.textContent=err.message;}done++;statusEl.textContent="Traitement : "+done+" / "+selected.length;}render();statusEl.textContent="Terminé : "+outputs.length+" image(s) compressée(s). Téléchargez les fichiers pour les utiliser.";runBtn.disabled=false;});
+    window.addEventListener("beforeunload",()=>outputs.forEach(o=>URL.revokeObjectURL(o.url)));
+  })();
+
+  // V3.10 : démonstrations limitées à Starlink et caméras ; équipements multi-marques et paramètres d’enrôlement distant.
+  // V3.7 : simulations locales uniquement. Aucun accès Firebase ni commande matérielle.
+  (function(){
+    const toggle=document.getElementById("demoToggle"); if(!toggle) return;
+    let running=false, timer=null, tick=0;
+    const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+    const state=(id,label,kind)=>{const el=document.getElementById(id);if(el){el.textContent=label;el.className="demo-state"+(kind?" "+kind:"");}};
+    function update(){tick++;
+      const down=85+Math.round(24*Math.sin(tick/3))+Math.floor(Math.random()*8), up=12+Math.floor(Math.random()*9), ping=28+Math.floor(Math.random()*22);
+      put("demoStarDown",down+" Mb/s");put("demoStarUp",up+" Mb/s");put("demoStarPing",ping+" ms");state("demoStarState",ping>45?"Qualité variable":"En ligne",ping>45?"paused":"");put("demoStarLog",ping>45?"Variation simulée de latence détectée.":"Liaison satellite simulée stable · disponibilité fictive 99,8 %.");
+      const cams=Math.random()>.16?"4 / 4":"3 / 4", ev=Math.floor(Math.random()*3);put("demoCamOnline",cams);put("demoCamStorage",(68+Math.floor(Math.random()*8))+" %");put("demoCamEvents",String(ev));state("demoCamState",cams==="4 / 4"?"En ligne":"Alerte caméra",""+(cams==="4 / 4"?"":"alert"));put("demoCamLog",ev?"Événement simulé : mouvement détecté dans une zone." : "Enregistrement NVR simulé · aucune vidéo réelle affichée.");
+    }
+    toggle.addEventListener("click",()=>{running=!running;if(running){update();timer=setInterval(update,2200);toggle.textContent="Ⅱ Mettre en pause";}else{clearInterval(timer);timer=null;toggle.textContent="▶ Reprendre les démonstrations";["demoStarState","demoCamState"].forEach(id=>state(id,"En pause","paused"));}});
+  })();
 </script>
 </body>
 </html>

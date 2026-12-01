@@ -1,0 +1,8 @@
+HABATECH CONTROL V3.2 — ACCES LOCAL
+
+Identifiant : admin@habatech.local
+Mot de passe : Admin2081@
+
+Le mode local est volontairement en lecture seule. Il ouvre l'interface et le tableau de bord, sans lire ni modifier Firestore. L'authentification Firebase reste inchangée pour le mode connecté.
+
+SECURITE : identifiants de demonstration visibles dans le code client. Ne pas publier ce mode sur un site public. A remplacer ou supprimer avant toute mise en production.

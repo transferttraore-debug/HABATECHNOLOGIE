@@ -1,0 +1,9 @@
+HABATECH CONTROL V3.20 — AJOUT DE CAMÉRA PERSONNALISÉE
+
+- Le formulaire « + Ajouter une caméra » accepte maintenant une marque non listée : choisir « Autre », puis saisir le nom exact du fabricant (ex. Imou, TP-Link, Bosch).
+- L'administrateur peut enregistrer une caméra ou un NVR sans devoir sélectionner immédiatement un client. L'affectation peut être complétée ultérieurement.
+- Les champs de modèle, numéro de série/QR, identifiant P2P/cloud, emplacement, type, méthode de connexion, hôte, port et passerelle restent disponibles.
+- La caméra est ajoutée au registre local en mode démonstration, ou à Firestore après authentification administrateur en mode cloud.
+- L'enregistrement d'une fiche ne connecte pas automatiquement le flux vidéo. La télémétrie et la vidéo réelle nécessitent toujours une passerelle/connexion constructeur configurée et authentifiée.
+
+Vérifications : syntaxe JavaScript Node et intégrité ZIP.

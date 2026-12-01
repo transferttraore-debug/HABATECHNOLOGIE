@@ -1,0 +1,13 @@
+HABATECH CONTROL — V3.15 GESTION DES COOKIES
+
+Ajouts :
+- Bandeau de consentement au premier accès : Accepter, Refuser ou Personnaliser.
+- Panneau de préférences accessible à tout moment via le bouton « Préférences cookies ».
+- Stockage nécessaire toujours actif ; choix facultatif de mesure d'audience.
+- Mémorisation locale du choix (catégories, date et version) dans le navigateur.
+- Ajout d'informations sur les cookies et le stockage local dans la politique de confidentialité.
+
+Précision : aucun outil publicitaire ou de mesure d'audience tiers n'est actuellement activé par cette version. Le choix facultatif est enregistré mais n'active aucun traceur à lui seul. Les stockages nécessaires au fonctionnement de l'application restent actifs.
+Le responsable doit confirmer les cookies réellement déposés par l'hébergement, Firebase et les autres services avant la mise en production et adapter la politique en conséquence.
+
+Contrôles : syntaxe JavaScript vérifiée avec node --check ; intégrité ZIP vérifiée après création.

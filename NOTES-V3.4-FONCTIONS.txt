@@ -1,0 +1,5 @@
+HABATECH CONTROL V3.4
+
+Ajouts : facturation GNF et suivi des paiements, planning d'interventions, exports CSV, rapport imprimable/PDF.
+Collections Firestore ajoutees : invoices et interventions (administrateurs seulement).
+IMPORTANT : publier firestore.rules mis a jour avant utilisation cloud. Les notifications externes, paiements en ligne et supervision materielle necessitent des fournisseurs/connecteurs autorises non configures dans cette archive.

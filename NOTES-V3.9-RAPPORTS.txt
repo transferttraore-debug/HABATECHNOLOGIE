@@ -1,0 +1,14 @@
+HABATECH CONTROL V3.9 — RAPPORTS PROFESSIONNELS
+
+Améliorations :
+- Refonte de l'espace Rapports & analyses avec présentation premium adaptée au mobile.
+- Rapport imprimable A4 avec couverture, date de génération et sections hiérarchisées.
+- Indicateurs : total facturé, encaissé, solde restant, taux d'encaissement, montant moyen, factures échues impayées, interventions terminées et tickets ouverts.
+- Répartitions par état pour les factures et interventions.
+- Tableaux détaillés des factures, interventions et tickets.
+- Bloc de points de vigilance calculé à partir des données disponibles.
+- Exports CSV conservés.
+
+Utilisation : ouvrir Rapports & analyses, puis « Générer le rapport PDF ». Dans la fenêtre d'impression, choisir « Enregistrer au format PDF ».
+
+Limites : le rapport reflète les données présentes dans la session au moment de sa génération. Les indicateurs ne sont pas des comptes certifiés et les montants sont calculés à partir des champs saisis. Aucun nouvel envoi ou stockage dans Firebase n'est déclenché par la génération du rapport.

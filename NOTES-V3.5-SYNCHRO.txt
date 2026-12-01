@@ -1,0 +1,6 @@
+HABATECH CONTROL V3.5
+Synchronisation locale vers Firebase.
+Authentification Firebase admin obligatoire. Le mode local de demonstration ne peut pas synchroniser.
+Transfert unidirectionnel, documents existants ignores, profils locaux exclus.
+Publier les regles Firestore V3.4 deja incluses dans l'archive.
+Tester sur une copie avant import massif.

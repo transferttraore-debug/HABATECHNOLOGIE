@@ -1,0 +1,23 @@
+HABATECH CONTROL V3.13 — COMPRESSEUR D’IMAGES
+
+Nouveauté
+- Nouvelle rubrique « Compresseur d’images » dans le menu d’administration.
+- Sélection de plusieurs images JPEG, PNG, WebP ou BMP.
+- Conversion de sortie en WebP, JPEG ou PNG.
+- Réduction facultative de la largeur (1920, 1600, 1200, 800 px ou taille originale).
+- Réglage de qualité pour les formats JPEG et WebP.
+- Aperçu, dimensions, poids avant/après et estimation du gain.
+- Téléchargement individuel ou lancement du téléchargement des fichiers sélectionnés.
+
+Confidentialité et limites
+- Tout le traitement s’effectue dans le navigateur via Canvas.
+- Aucune image n’est envoyée à Firebase ni à un serveur.
+- Les fichiers originaux ne sont pas modifiés.
+- Le compresseur ne crée pas d’archive ZIP ; le téléchargement multiple dépend des autorisations du navigateur.
+- Le format PNG conserve la transparence, mais le réglage de qualité ne s’applique pas au PNG.
+- En sortie JPEG, les zones transparentes sont remplacées par un fond blanc.
+- Les GIF animés et les SVG ne sont pas pris en charge par ce module.
+- Les très grandes images peuvent nécessiter davantage de mémoire sur les téléphones.
+
+Installation
+Remplacer les fichiers de la version précédente par ceux de cette archive. Aucune nouvelle collection Firestore ni modification des règles Firestore n’est nécessaire.

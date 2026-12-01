@@ -1,0 +1,10 @@
+HABATECH CONTROL V3.21 — ACCES CONFIDENTIALITE ET COOKIES
+
+- Lien Politique de confidentialité visible sur l'écran de connexion.
+- Lien Préférences cookies visible sur l'écran de connexion.
+- Après connexion, accès aux deux fonctions depuis le pied de la barre latérale.
+- La rubrique Confidentialité reste également dans la navigation principale.
+- Le bouton flottant Préférences cookies est repositionné à droite sur mobile,
+  avec prise en compte de la zone de sécurité basse Android/iOS et largeur limitée.
+- Les boutons ouvrent les panneaux déjà existants : aucun consentement n'est
+  présélectionné et l'utilisateur peut modifier son choix à tout moment.

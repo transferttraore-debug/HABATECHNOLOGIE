@@ -1,0 +1,24 @@
+HABATECH CONTROL V3.11 — DOSSIERS SITES & HÉBERGEMENTS
+
+NOUVEAUTÉS
+- Le registre « Applications & activités » devient « Sites Web & hébergements ».
+- Fiche par site : nom, type, domaine, URL publique, hébergeur, formule, URL du panneau de gestion, email de compte, identifiant de connexion, renouvellement, cycle de facturation, coût et devise, DNS, expiration SSL, support et dépôt Git.
+- Référence du coffre de mots de passe pour retrouver le secret dans un gestionnaire externe.
+- Tableau récapitulatif avec hébergeur, compte d’accès et date de renouvellement.
+- Modification et suppression des fiches restent réservées à l'administrateur.
+- Synchronisation locale vers Firebase étendue aux nouveaux champs non secrets.
+
+SÉCURITÉ
+- Aucun champ de mot de passe n'est présent dans le formulaire.
+- Ne pas stocker les mots de passe, clés API, codes 2FA ou clés privées dans Firestore, les notes ou les champs libres.
+- Le champ « Référence du coffre » sert uniquement à retrouver un secret dans un gestionnaire de mots de passe externe.
+- Les règles Firestore limitent les champs autorisés, vérifient les URL HTTPS et le coût non négatif.
+
+INSTALLATION
+1. Remplacer le dossier control par la version incluse.
+2. Publier firestore.rules dans Firebase.
+3. Ajouter ou modifier une fiche depuis « Sites Web & hébergements ».
+4. Les fiches existantes restent compatibles ; les champs non renseignés apparaissent comme « Non renseigné ».
+
+LIMITE
+Cette version est un registre de gestion. Elle ne se connecte pas automatiquement aux comptes Vercel, Hostinger, OVH ou autres hébergeurs et ne vérifie pas encore les dates d'expiration auprès de leurs API.

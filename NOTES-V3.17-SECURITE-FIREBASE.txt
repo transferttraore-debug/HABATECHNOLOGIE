@@ -1,0 +1,29 @@
+HABATECH CONTROL — V3.17 AUDIT ET RENFORCEMENT FIREBASE
+
+Base : V3.16 RAFRAICHISSEMENT
+
+Modifications
+1. Le mode local de démonstration et son identifiant codé en dur sont désactivés par défaut dans l'application. Pour une copie de démonstration strictement locale, le développeur peut activer ENABLE_LOCAL_DEMO dans control/index.html. Ce mode local ne doit jamais être présenté comme une authentification Firebase.
+2. Règles Firestore renforcées pour invoices : liste blanche de champs, contrôle des types, longueurs, montants, statut, horodatage et auteur.
+3. Règles Firestore renforcées pour interventions : liste blanche de champs, contrôles des longueurs, priorités, statuts, horodatage et auteur.
+4. Règles Firestore renforcées pour events : champs obligatoires, niveaux autorisés, limites de longueur et interdiction de modification/suppression conservée.
+5. Tests automatisés ajoutés pour les factures, interventions et événements, y compris les tentatives d'ajout de champs secrets.
+6. Les règles de promotion admin restent fermées : un document admins/{uid} doit être provisionné par un administrateur du projet dans la console Firebase. Aucun utilisateur ne peut s'accorder le rôle admin depuis l'application.
+
+PROCEDURE ADMINISTRATEUR
+- Dans Firebase Authentication, créer le compte administrateur avec e-mail/mot de passe.
+- Copier son UID exact.
+- Dans Firestore, créer admins/{UID} (document dont l'identifiant est exactement l'UID). Ne pas créer ce document depuis l'application.
+- Déployer les règles avec : firebase deploy --only firestore:rules
+
+TESTS
+- Dans tests/ : npm install puis npm test.
+- Les tests utilisent l'émulateur Firestore local (port 8080) et Java.
+- L'installation des dépendances a expiré dans l'environnement de préparation ; les tests d'émulateur n'ont donc pas pu être exécutés ici.
+- La syntaxe du JavaScript de l'application a été vérifiée avec node --check.
+
+LIMITES / ACTIONS RESTANTES
+- Les règles ne sont pas déployées automatiquement sur le projet Firebase : le déploiement nécessite l'accès du propriétaire/administrateur du projet.
+- L'authentification Firebase réelle, les règles déployées et les scénarios multi-comptes doivent être testés sur le projet HABATECH.
+- La suppression d'un profil Firestore ne supprime toujours pas le compte Firebase Authentication. Prévoir une Cloud Function/Admin SDK sécurisée pour cette opération.
+- Aucun secret de compte ne doit être stocké dans Firestore ou dans le navigateur. Utiliser un coffre-fort côté serveur et ne conserver qu'une référence.

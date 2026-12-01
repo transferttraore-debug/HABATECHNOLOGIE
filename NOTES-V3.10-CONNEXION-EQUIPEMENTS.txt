@@ -1,0 +1,30 @@
+HABATECH CONTROL V3.10 — ENRÔLEMENT DES ÉQUIPEMENTS À DISTANCE
+
+PÉRIMÈTRE
+- Le système se concentre sur les antennes Starlink et les caméras/NVR multi-marques.
+- Les démonstrations MikroTik et Wi-Fi ont été retirées de l'interface.
+
+CAMÉRAS
+- Formulaire multi-marques : Dahua, Hikvision, Uniview, Ezviz, Reolink, Axis, ONVIF générique et Autre.
+- Identification par numéro de série/QR code et identifiant P2P/cloud constructeur.
+- Paramètres de raccordement : méthode, IP/DNS, port ONVIF et identifiant de connecteur distant.
+- Méthodes prévues : connecteur distant sécurisé, P2P/cloud constructeur, ONVIF via connecteur, RTSP via connecteur.
+
+STARLINK
+- Identification par identifiant interne, numéro de série du kit et Terminal ID/UTID.
+- Méthodes de supervision : connecteur distant sécurisé, API officielle Starlink ou identification uniquement.
+
+SÉCURITÉ
+- Aucun mot de passe de caméra ou de compte Starlink n'est demandé ni stocké dans Firestore.
+- Les secrets d'accès doivent être configurés sur le connecteur du site ou dans un coffre de secrets côté serveur.
+- Les documents sont créés avec l'état « pending » : un enregistrement ne prouve pas que l'appareil est en ligne.
+- Les règles Firestore ont été mises à jour pour autoriser uniquement les nouveaux champs d'identification et de raccordement sur création par administrateur.
+
+LIMITE FONCTIONNELLE IMPORTANTE
+Cette version prépare l'enrôlement et le stockage des paramètres non secrets. Elle n'installe pas encore le connecteur distant, ne valide pas les identifiants P2P et ne reçoit pas de télémétrie réelle. Pour une vraie connexion depuis un site derrière NAT, il faudra déployer un agent local qui ouvre une connexion sortante HTTPS/WSS vers un backend sécurisé. Pour Starlink API, un compte de service éligible et ses secrets devront être configurés côté serveur. Le statut ne doit passer à « en ligne » qu'après réception et validation d'un heartbeat authentifié.
+
+INSTALLATION
+1. Remplacer le dossier control par la version incluse.
+2. Publier le fichier firestore.rules dans Firebase.
+3. Vérifier les droits admin et tester la création d'un équipement.
+4. Ne pas saisir de mots de passe d'équipement dans les champs de notes ou d'identification.

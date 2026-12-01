@@ -1,0 +1,9 @@
+HABATECH CONTROL V3.19 — ACCÈS LOCAL CORRIGÉ
+
+- Le mode démonstration local est activé uniquement lorsque l’application est ouverte depuis localhost, 127.0.0.1 ou ::1.
+- Sur un domaine public (par exemple Vercel), le mode local reste désactivé : l’authentification Firebase est obligatoire.
+- Le mode local utilise des données de démonstration stockées dans le navigateur et ne synchronise pas avec Firebase.
+- Les données locales ne sont pas partagées entre appareils ou navigateurs.
+- Pour utiliser les données cloud, se connecter avec un compte Firebase réel.
+
+Important : ne pas déployer un serveur de démonstration sur un domaine public en pensant qu’il est sécurisé par le mode local. La restriction est basée sur le nom d’hôte du navigateur.
