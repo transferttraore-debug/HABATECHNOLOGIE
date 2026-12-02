@@ -30,6 +30,13 @@
     .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed rgba(118,174,220,.22);border-radius:13px;font-size:12px}.empty b{display:block;color:#d8e8f7;font-size:14px;margin-bottom:5px}
     .view{display:none}.view.active{display:block}.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:580px}.table th,.table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:#7892ac;font-size:10px;text-transform:uppercase;letter-spacing:1px}.table td{color:#d7e6f5}
     .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#9bb2c9;font-size:11px;margin:0 0 6px}.field input,.field select{width:100%;background:#071525;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.formactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+    /* V3.33 — fiche hébergement allégée avec champs avancés repliables */
+    .form-section{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .form-advanced{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;background:rgba(4,14,26,.28);overflow:hidden}
+    .form-advanced summary{cursor:pointer;list-style:none;padding:13px 15px;color:#ccefff;font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .form-advanced summary::-webkit-details-marker{display:none}.form-advanced summary:after{content:'＋';color:var(--cyan);font-size:16px}.form-advanced[open] summary:after{content:'−'}
+    .form-advanced .advanced-content{padding:0 13px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    @media(max-width:720px){.form-section,.form-advanced .advanced-content{grid-template-columns:1fr}.form-advanced summary{padding:12px}}
     .notice{padding:13px 15px;border-radius:12px;background:#ffbf4710;border:1px solid #ffbf4730;color:#f5d69b;font-size:12px;margin-bottom:16px}.muted{color:var(--muted)}.hidden{display:none!important}.rowactions{white-space:nowrap}.btn.danger{border-color:#ef6474;color:#ff9aaa}
     .loginwrap{max-width:430px;margin:9vh auto;padding:18px}.loginbox{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#10243a,#091726);box-shadow:var(--shadow)}.loginbox h1{font-size:25px;margin:15px 0 5px}.loginbox p{font-size:12px;color:var(--muted);margin:0 0 22px}.loginbox .field{margin:13px 0}.loginbox .btn{width:100%;margin-top:8px;padding:13px}.loginerr{color:#ff9aaa;font-size:12px;margin-top:10px;min-height:18px}
     .mobilehead{display:none}.tagline{font-size:11px;color:#7e9ab5;margin-top:3px}
@@ -303,7 +310,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         <h3>1. Responsable et contact</h3><p>Le service est exploité sous le nom HABATECH. Pour toute question relative à vos données, demande de consultation, correction ou suppression, contactez l'administrateur HABATECH par le canal de support qui vous a été communiqué. Les coordonnées officielles de contact doivent être ajoutées par l'exploitant avant la mise en production.</p>
         <h3>2. Données susceptibles d'être traitées</h3><ul><li>Informations de compte : nom, adresse e-mail, téléphone, rôle et état du compte.</li><li>Informations de service : client ou site associé, tickets, demandes d'assistance, interventions, factures et paiements saisis dans l'application.</li><li>Informations techniques : marque, modèle, numéro de série ou identifiant d'équipement, emplacement déclaré, état et données de diagnostic transmises par un connecteur configuré.</li><li>Informations relatives aux sites web : domaines, liens, hébergeurs, identifiants de compte non secrets et références vers un coffre sécurisé.</li><li>Événements d'administration et journaux nécessaires à la sécurité et au suivi des opérations.</li></ul>
         <h3>3. Finalités</h3><p>Ces données servent à créer et gérer les comptes, associer les clients à leurs équipements, traiter les tickets, organiser les interventions, établir le suivi de facturation, superviser les équipements lorsque les connecteurs sont réellement activés, sécuriser les accès et produire des rapports de gestion.</p>
-        <h3>4. Hébergement et prestataires</h3><p>Selon la configuration déployée, les comptes et données cloud peuvent être traités par Firebase / Google Cloud. Le site peut également être publié via un hébergeur ou une plateforme de déploiement telle que Vercel ou Netlify. Ces fournisseurs peuvent traiter certaines données techniques nécessaires à leurs services, selon leurs propres conditions et politiques. La configuration exacte doit être vérifiée par l'administrateur avant publication.</p>
+        <h3>4. Hébergement et prestataires</h3><p>Selon la configuration déployée, les comptes et données cloud peuvent être traités par Firebase / Google Cloud. Le site et le panneau de contrôle sont destinés à être publiés sur Firebase Hosting. Google peut traiter certaines données techniques nécessaires à ses services, selon les conditions et politiques de Firebase. La configuration exacte doit être vérifiée par l'administrateur avant publication.</p>
         <h3>5. Images et fichiers</h3><p>Le module Compresseur d'images traite les fichiers sélectionnés directement dans le navigateur. Dans cette fonction, les images ne sont pas envoyées à Firebase ni à un serveur par le module. Si vous téléversez séparément des fichiers dans une autre fonction ou un service connecté, leur traitement dépend de cette fonction et de sa configuration.</p>
         <h3>6. Sécurité</h3><p>HABATECH doit limiter les accès selon les rôles, appliquer des règles Firestore adaptées, protéger les secrets dans un coffre ou un service côté serveur et utiliser des connexions chiffrées. Ne communiquez jamais votre mot de passe, clé privée, jeton API ou code de connexion à un technicien. Aucun mot de passe de compte tiers ne doit être saisi dans les fiches de sites.</p>
         <h3>7. Conservation</h3><p>Les données sont conservées pendant la durée nécessaire à la fourniture du service, au suivi des interventions, à la gestion administrative et au respect des obligations applicables. Les durées précises doivent être définies par HABATECH selon les catégories de données et les exigences légales locales. Les sauvegardes peuvent subsister temporairement après une suppression.</p>
@@ -319,7 +326,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       <div class="grid twocol">
         <div class="card"><h2 style="font-size:16px;margin-top:0">État Firebase</h2><p class="muted" id="firebaseStatus" style="font-size:12px">Configuration à renseigner.</p><div class="notice">Les clés de configuration Firebase destinées au client identifient le projet mais ne remplacent jamais les règles Firestore. Les autorisations sont imposées côté serveur par les règles et les rôles.</div></div>
         <div class="card"><h2 style="font-size:16px;margin-top:0">Sécurité recommandée</h2><ul class="muted" style="font-size:12px;padding-left:18px;line-height:2"><li>Compte administrateur créé dans Firebase Authentication.</li><li>Rôle administrateur attribué par document admins/{uid}.</li><li>Règles Firestore deny-by-default.</li><li>Secrets Dahua et Starlink conservés côté passerelle.</li><li>Journal d'audit append-only.</li><li>HTTPS obligatoire pour les flux et API.</li></ul></div>
-        <div class="card" style="grid-column:1/-1"><h2 style="font-size:16px;margin-top:0">Synchronisation des données locales vers Firebase</h2><p class="muted" style="font-size:12px">Transfère les caméras, sites Starlink, applications, tickets, factures et interventions enregistrés sur cet appareil vers le compte Firebase administrateur actuellement connecté. Les comptes locaux de démonstration ne sont jamais transférés.</p><div class="notice">Sécurité : connectez-vous avec un véritable compte administrateur Firebase. Les éléments déjà présents dans le cloud sont ignorés, jamais écrasés. Cette opération est une synchronisation à sens unique (appareil → Firebase).</div><div class="formactions"><button class="btn primary" id="syncLocalToCloud">Synchroniser vers Firebase</button><span class="muted" id="syncStatus" aria-live="polite">En attente d'une connexion administrateur.</span></div></div>
+        <div class="card" style="grid-column:1/-1"><h2 style="font-size:16px;margin-top:0">Synchronisation des données locales vers Firebase</h2><p class="muted" style="font-size:12px">Transfère les caméras, sites Starlink, applications, tickets, factures et interventions enregistrés sur cet appareil vers le compte Firebase administrateur actuellement connecté. Les comptes locaux de démonstration ne sont jamais transférés.</p><div class="notice">Sécurité : connectez-vous avec un véritable compte administrateur Firebase. Les éléments déjà présents dans le cloud sont ignorés, jamais écrasés. Cette opération est une synchronisation à sens unique (appareil → Firebase).</div><div class="formactions"><button class="btn" type="button" id="downloadLocalBackup">Télécharger une sauvegarde locale</button><button class="btn primary" id="syncLocalToCloud">Synchroniser vers Firebase</button><span class="muted" id="syncStatus" aria-live="polite">En attente d'une connexion administrateur.</span></div></div>
       </div>
     </section>
     <footer class="legal-footer" aria-label="Informations légales">
@@ -378,7 +385,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 
 <script type="module">
   let initializeApp, getApps, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, createUserWithEmailAndPassword, deleteUser;
-  let getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteDoc, deleteField, setDoc, Timestamp, onSnapshot, writeBatch, collectionGroup;
+  let getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteDoc, deleteField, setDoc, Timestamp, onSnapshot, writeBatch, collectionGroup, runTransaction;
   let firebaseSdkReady=false;
   try {
     const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
@@ -386,7 +393,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const dbSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
     ({initializeApp,getApps}=appSdk);
     ({getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,updatePassword,createUserWithEmailAndPassword,deleteUser}=authSdk);
-    ({getFirestore,collection,addDoc,getDocs,getDoc,doc,query,orderBy,limit,where,serverTimestamp,updateDoc,deleteDoc,deleteField,setDoc,Timestamp,onSnapshot,writeBatch,collectionGroup}=dbSdk);
+    ({getFirestore,collection,addDoc,getDocs,getDoc,doc,query,orderBy,limit,where,serverTimestamp,updateDoc,deleteDoc,deleteField,setDoc,Timestamp,onSnapshot,writeBatch,collectionGroup,runTransaction}=dbSdk);
     firebaseSdkReady=true;
   } catch(e) { console.warn("Firebase SDK indisponible : mode local uniquement.",e); }
 
@@ -781,45 +788,73 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     return refreshPromise;
   }
   const moneyGNF=n=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(Number(n)||0)+" GNF";
+  let localBackupDownloaded=false;
+  function downloadLocalBackup(){
+    try{
+      const payload={format:"HABATECH-CONTROL-LOCAL-BACKUP",version:1,exportedAt:new Date().toISOString(),data:localData};
+      const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json;charset=utf-8"});
+      const url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download="HABATECH_CONTROL_SAUVEGARDE_"+new Date().toISOString().slice(0,10)+".json";
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+      localBackupDownloaded=true;
+      $("syncStatus").textContent="Sauvegarde locale préparée. Conservez ce fichier en lieu sûr avant la synchronisation.";
+    }catch(e){$("syncStatus").textContent="Impossible de créer la sauvegarde : "+(e.message||"erreur");}
+  }
+  $("downloadLocalBackup")?.addEventListener("click",downloadLocalBackup);
   async function syncLocalDataToFirebase(){
     const status=$("syncStatus"), button=$("syncLocalToCloud");
     if(localMode || !auth?.currentUser || !db || currentRole!=="admin"){
       status.textContent="Connexion requise : utilisez un vrai compte administrateur Firebase."; return;
     }
-    if(!confirm("Envoyer les données locales de cet appareil vers Firebase ? Les documents déjà présents seront conservés.")) return;
-    button.disabled=true; status.textContent="Synchronisation en cours…";
+    const collectionsToSync=["cameras","starlink_sites","applications","tickets","invoices","interventions"];
+    const localCount=collectionsToSync.reduce((n,k)=>n+(Array.isArray(localData[k])?localData[k].length:0),0);
+    if(!localCount){status.textContent="Aucune donnée locale à synchroniser sur cet appareil.";return;}
+    if(!localBackupDownloaded){status.textContent="Étape obligatoire : téléchargez d’abord une sauvegarde locale, puis relancez la synchronisation.";return;}
+    if(!confirm(`Éléments locaux détectés : ${localCount}. Téléchargez une sauvegarde avant de continuer. Les documents déjà présents dans Firebase seront ignorés, jamais écrasés. Continuer ?`)) return;
+    button.disabled=true; status.textContent=`Préparation de ${localCount} élément(s)…`;
     const uid=auth.currentUser.uid;
     const jobs=[
-      ["cameras",x=>({name:String(x.name||"Caméra locale"),site:String(x.site||"Site local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.cloudDeviceId?{cloudDeviceId:String(x.cloudDeviceId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.cameraType?{cameraType:String(x.cameraType)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.connectionHost?{connectionHost:String(x.connectionHost)}:{}),...(x.connectionPort?{connectionPort:Number(x.connectionPort)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.powerSource?{powerSource:String(x.powerSource)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
-      ["starlink_sites",x=>({site:String(x.site||"Site Starlink local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.deviceId?{deviceId:String(x.deviceId)}:{}),...(x.kitSerial?{kitSerial:String(x.kitSerial)}:{}),...(x.terminalId?{terminalId:String(x.terminalId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.plan?{plan:String(x.plan)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.starlinkAccountName?{starlinkAccountName:String(x.starlinkAccountName)}:{}),...(x.starlinkAccountEmail?{starlinkAccountEmail:String(x.starlinkAccountEmail)}:{}),...(x.accessMode?{accessMode:String(x.accessMode)}:{}),...(x.credentialVaultRef?{credentialVaultRef:String(x.credentialVaultRef)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
-      ["applications",x=>({name:String(x.name||"Application locale"),url:String(x.url||""),domain:String(x.domain||""),repository:String(x.repository||""),hosting:String(x.hosting||""),hostingProvider:String(x.hostingProvider||x.hosting||""),hostingPlan:String(x.hostingPlan||""),hostingPanelUrl:String(x.hostingPanelUrl||""),hostingAccountEmail:String(x.hostingAccountEmail||""),hostingUsername:String(x.hostingUsername||""),hostingRenewalDate:String(x.hostingRenewalDate||""),hostingBillingCycle:String(x.hostingBillingCycle||""),hostingCost:Number(x.hostingCost||0),hostingCurrency:String(x.hostingCurrency||"GNF"),dnsProvider:String(x.dnsProvider||""),sslExpiry:String(x.sslExpiry||""),supportContact:String(x.supportContact||""),vaultReference:String(x.vaultReference||""),deployProvider:String(x.deployProvider||""),firebaseProjectId:String(x.firebaseProjectId||""),firebaseConsoleUrl:String(x.firebaseConsoleUrl||""),firebaseAccountEmail:String(x.firebaseAccountEmail||""),firebaseVaultReference:String(x.firebaseVaultReference||""),githubOrganization:String(x.githubOrganization||""),githubRepository:String(x.githubRepository||""),githubAccountEmail:String(x.githubAccountEmail||""),githubVaultReference:String(x.githubVaultReference||""),vercelProjectId:String(x.vercelProjectId||""),vercelTeam:String(x.vercelTeam||""),vercelDashboardUrl:String(x.vercelDashboardUrl||""),vercelAccountEmail:String(x.vercelAccountEmail||""),vercelVaultReference:String(x.vercelVaultReference||""),netlifySiteId:String(x.netlifySiteId||""),netlifyTeam:String(x.netlifyTeam||""),netlifyDashboardUrl:String(x.netlifyDashboardUrl||""),netlifyAccountEmail:String(x.netlifyAccountEmail||""),netlifyVaultReference:String(x.netlifyVaultReference||""),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
-      ["tickets",x=>({ownerUid:String(x.ownerUid||"local-unassigned"),createdBy:uid,subject:String(x.subject||"Ticket importé"),description:String(x.description||"Ticket créé en mode local"),status:String(x.status||"Ouvert"),reference:String(x.reference||("HT-IMPORT-"+Date.now().toString(36))),...(x.assetType?{assetType:String(x.assetType)}:{}),...(x.priority?{priority:String(x.priority)}:{}),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{})})],
+      ["cameras",x=>({name:String(x.name||"Caméra locale"),site:String(x.site||"Site local"),ownerUid:uid,...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.cloudDeviceId?{cloudDeviceId:String(x.cloudDeviceId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.cameraType?{cameraType:String(x.cameraType)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.connectionHost?{connectionHost:String(x.connectionHost)}:{}),...(x.connectionPort?{connectionPort:Number(x.connectionPort)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.powerSource?{powerSource:String(x.powerSource)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
+      ["starlink_sites",x=>({site:String(x.site||"Site Starlink local"),ownerUid:uid,...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.deviceId?{deviceId:String(x.deviceId)}:{}),...(x.kitSerial?{kitSerial:String(x.kitSerial)}:{}),...(x.terminalId?{terminalId:String(x.terminalId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.plan?{plan:String(x.plan)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.starlinkAccountName?{starlinkAccountName:String(x.starlinkAccountName)}:{}),...(x.starlinkAccountEmail?{starlinkAccountEmail:String(x.starlinkAccountEmail)}:{}),...(x.accessMode?{accessMode:String(x.accessMode)}:{}),...(x.credentialVaultRef?{credentialVaultRef:String(x.credentialVaultRef)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
+      ["applications",x=>({ownerUid:uid,category:String(x.category||""),name:String(x.name||"Application locale"),url:String(x.url||""),domain:String(x.domain||""),repository:String(x.repository||""),hosting:String(x.hosting||""),hostingProvider:String(x.hostingProvider||x.hosting||""),hostingPlan:String(x.hostingPlan||""),hostingPanelUrl:String(x.hostingPanelUrl||""),hostingAccountEmail:String(x.hostingAccountEmail||""),hostingUsername:String(x.hostingUsername||""),hostingRenewalDate:String(x.hostingRenewalDate||""),hostingBillingCycle:String(x.hostingBillingCycle||""),hostingCost:Number(x.hostingCost||0),hostingCurrency:String(x.hostingCurrency||"GNF"),dnsProvider:String(x.dnsProvider||""),sslExpiry:String(x.sslExpiry||""),supportContact:String(x.supportContact||""),vaultReference:String(x.vaultReference||""),deployProvider:String(x.deployProvider||""),firebaseProjectId:String(x.firebaseProjectId||""),firebaseConsoleUrl:String(x.firebaseConsoleUrl||""),firebaseAccountEmail:String(x.firebaseAccountEmail||""),firebaseVaultReference:String(x.firebaseVaultReference||""),githubOrganization:String(x.githubOrganization||""),githubRepository:String(x.githubRepository||""),githubAccountEmail:String(x.githubAccountEmail||""),githubVaultReference:String(x.githubVaultReference||""),vercelProjectId:String(x.vercelProjectId||""),vercelTeam:String(x.vercelTeam||""),vercelDashboardUrl:String(x.vercelDashboardUrl||""),vercelAccountEmail:String(x.vercelAccountEmail||""),vercelVaultReference:String(x.vercelVaultReference||""),netlifySiteId:String(x.netlifySiteId||""),netlifyTeam:String(x.netlifyTeam||""),netlifyDashboardUrl:String(x.netlifyDashboardUrl||""),netlifyAccountEmail:String(x.netlifyAccountEmail||""),netlifyVaultReference:String(x.netlifyVaultReference||""),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
+      ["tickets",x=>({ownerUid:uid,createdBy:uid,createdAt:serverTimestamp(),subject:String(x.subject||"Ticket importé"),description:String(x.description||"Ticket créé en mode local"),status:String(x.status||"Ouvert"),reference:String(x.reference||("HT-IMPORT-"+Date.now().toString(36))),...(x.assetType?{assetType:String(x.assetType)}:{}),...(x.priority?{priority:String(x.priority)}:{}),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{})})],
       ["invoices",x=>({reference:String(x.reference||"HT-IMPORT-"+Date.now().toString(36)),clientName:String(x.clientName||"Client local"),description:String(x.description||"Facture importée"),amount:Number(x.amount||0),paidAmount:Number(x.paidAmount||0),status:String(x.status||"En attente"),createdAt:serverTimestamp(),createdBy:uid,...(x.dueDate?{dueDate:String(x.dueDate)}:{})})],
       ["interventions",x=>({title:String(x.title||"Intervention importée"),site:String(x.site||"Site local"),scheduledAt:String(x.scheduledAt||new Date().toISOString()),priority:["Basse","Normale","Haute","Urgente"].includes(x.priority)?x.priority:"Normale",status:["Planifiée","Confirmée","En cours","Terminée","Reportée"].includes(x.status)?x.status:"Planifiée",createdAt:serverTimestamp(),createdBy:uid,...(x.details?{details:String(x.details)}:{})})]
     ];
     let added=0, skipped=0, failed=0; const errors=[];
     try{
       for(const [name,normalize] of jobs){
+        status.textContent=`Synchronisation : ${name}… (${added} ajouté(s), ${skipped} ignoré(s))`;
         for(const row of (Array.isArray(localData[name])?localData[name]:[])){
           const id=String(row.id||"");
           if(!/^local-[A-Za-z0-9_-]{3,100}$/.test(id)){skipped++;continue;}
           try{
-            const ref=doc(db,name,id); const existing=await getDoc(ref);
-            if(existing.exists()){skipped++;continue;}
+            const ref=doc(db,name,id);
             const data=normalize(row);
             if(name==="cameras" && (!data.name.trim()||!data.site.trim())) throw new Error("nom ou site manquant");
             if(name==="starlink_sites" && !data.site.trim()) throw new Error("site manquant");
             if(name==="applications" && ((data.url&&!/^https:\/\//i.test(data.url))||(data.repository&&!/^https:\/\//i.test(data.repository)))) throw new Error("URL non sécurisée");
             if(name==="tickets" && (!data.subject.trim()||!data.description.trim())) throw new Error("sujet ou description manquant");
             if(name==="invoices" && (!(data.amount>0)||data.paidAmount<0||data.paidAmount>data.amount||!['Brouillon','En attente','Partiellement payée','Payée','En retard'].includes(data.status))) throw new Error("données de facture invalides");
-            if(name==="cameras"||name==="starlink_sites"){
-              const kind=name==="cameras"?"camera":"starlink"; const {pub,priv}=splitAsset(kind,data);
-              const b=writeBatch(db); b.set(ref,pub);
-              if(Object.keys(priv).length) b.set(doc(db,name,id,"private","config"),{...priv,updatedAt:serverTimestamp()});
-              b.set(doc(db,"device_status",kind+"_"+id),{assetType:kind,ownerUid:pub.ownerUid,...(pub.assignedTo?{assignedTo:pub.assignedTo}:{}),accessUpdatedAt:serverTimestamp()});
-              await b.commit();
-            } else await setDoc(ref,data);
-            added++;
+            const created=await runTransaction(db,async tx=>{
+              const existing=await tx.get(ref);
+              if(existing.exists()) return false;
+              if(name==="cameras"||name==="starlink_sites"){
+                const kind=name==="cameras"?"camera":"starlink";
+                const {pub,priv}=splitAsset(kind,data);
+                const privateRef=doc(db,name,id,"private","config");
+                const statusRef=doc(db,"device_status",kind+"_"+id);
+                const [privateSnap,statusSnap]=await Promise.all([tx.get(privateRef),tx.get(statusRef)]);
+                tx.set(ref,pub);
+                if(Object.keys(priv).length){
+                  const privateData=privateSnap.exists()?{...priv,...privateSnap.data()}:{...priv,updatedAt:serverTimestamp()};
+                  tx.set(privateRef,privateData,{merge:true});
+                }
+                if(!statusSnap.exists()) tx.set(statusRef,{assetType:kind,ownerUid:pub.ownerUid,...(pub.assignedTo?{assignedTo:pub.assignedTo}:{}),accessUpdatedAt:serverTimestamp()});
+              } else tx.set(ref,data);
+              return true;
+            });
+            if(created) added++; else skipped++;
           }catch(err){failed++;errors.push(name+"/"+id+": "+(err.message||"erreur"));}
         }
       }
@@ -896,7 +931,23 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     if(type==="ticket" && currentRole==="admin") d.fields=[["ownerUid","Client concerné","users:client"],...d.fields,["assignedTo","Technicien affecté (facultatif)","users:technician"]];
     if(type==="ticketManage" && currentRole!=="admin") d.fields=d.fields.filter(f=>f[0]!=="assignedTo");
     $("modalTitle").textContent=(ticket && type!=="ticketManage"?"Modifier — ":"")+d.title;
-    $("formFields").innerHTML=d.fields.map(([name,label,inputType])=>{if(inputType.startsWith("users:")){const r=inputType.slice(6);const list=usersCache.filter(u=>u.role===r);const req=name==="ownerUid" && !["camera","starlink"].includes(activeType);const ph=req?(list.length?"— Choisir un client —":"Aucun client : créez d'abord un compte"):"— Aucun —";return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}" ${req?"required":""}><option value="">${ph}</option>${list.map(u=>`<option value="${safe(u.uid||u.id)}">${safe(u.name||u.email)} (${safe(u.email||"")})</option>`).join("")}</select></div>`;}if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${(name==="url" && activeType!=="application") || (activeType==="starlink" && ["site","kitSerial"].includes(name))?"required":""} placeholder="${label}"></div>`;}).join("");
+    const renderField=([name,label,inputType])=>{if(inputType.startsWith("users:")){const r=inputType.slice(6);const list=usersCache.filter(u=>u.role===r);const req=name==="ownerUid" && !["camera","starlink"].includes(activeType);const ph=req?(list.length?"— Choisir un client —":"Aucun client : créez d'abord un compte"):"— Aucun —";return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}" ${req?"required":""}><option value="">${ph}</option>${list.map(u=>`<option value="${safe(u.uid||u.id)}">${safe(u.name||u.email)} (${safe(u.email||"")})</option>`).join("")}</select></div>`;}if(inputType.startsWith("select:")){const opts=inputType.slice(7).split(";");return `<div class="field"><label for="f_${name}">${label}</label><select id="f_${name}" name="${name}">${opts.map(v=>`<option>${safe(v)}</option>`).join("")}</select></div>`;}return `<div class="field"><label for="f_${name}">${label}</label><input id="f_${name}" name="${name}" type="${inputType}" ${(name==="url" && activeType!=="application") || (activeType==="starlink" && ["site","kitSerial"].includes(name))?"required":""} placeholder="${label}"></div>`;};
+    if(type==="application"){
+      const byName=Object.fromEntries(d.fields.map(f=>[f[0],f]));
+      const main=["name","category","domain","url","hostingProvider","hostingPlan","hostingRenewalDate","hostingCost","hostingCurrency"].map(k=>byName[k]).filter(Boolean);
+      const groups=[
+        {title:"Hébergement et contacts",keys:["hostingPanelUrl","hostingAccountEmail","hostingUsername","hostingBillingCycle","dnsProvider","sslExpiry","supportContact","vaultReference"]},
+        {title:"Dépôt et déploiement",keys:["repository","deployProvider"]},
+        {title:"Compte Firebase",keys:["firebaseProjectId","firebaseConsoleUrl","firebaseAccountEmail","firebaseVaultReference"]},
+        {title:"Compte GitHub",keys:["githubOrganization","githubRepository","githubAccountEmail","githubVaultReference"]},
+        {title:"Compte Vercel",keys:["vercelProjectId","vercelTeam","vercelDashboardUrl","vercelAccountEmail","vercelVaultReference"]},
+        {title:"Compte Netlify",keys:["netlifySiteId","netlifyTeam","netlifyDashboardUrl","netlifyAccountEmail","netlifyVaultReference"]}
+      ];
+      const used=new Set(main.map(f=>f[0]));
+      const advanced=groups.map(g=>{const fields=g.keys.map(k=>byName[k]).filter(Boolean);fields.forEach(f=>used.add(f[0]));return fields.length?`<details class="form-advanced"><summary>${g.title}</summary><div class="advanced-content">${fields.map(renderField).join("")}</div></details>`:"";}).join("");
+      const remaining=d.fields.filter(f=>!used.has(f[0]));
+      $("formFields").innerHTML=`<div class="form-section">${main.map(renderField).join("")}</div>${advanced}${remaining.length?`<details class="form-advanced"><summary>Autres informations</summary><div class="advanced-content">${remaining.map(renderField).join("")}</div></details>`:""}`;
+    }else $("formFields").innerHTML=d.fields.map(renderField).join("");
     if(type==="starlink"){
       const note=document.createElement("div");note.className="notice";note.style.gridColumn="1/-1";note.textContent="Formulaire simplifié : indiquez seulement le site, le numéro de série et, si utile, l’e-mail du compte. La connexion réelle et le voyant vert/rouge seront activés après association d’une passerelle sécurisée. N’indiquez jamais votre mot de passe Starlink.";$("formFields").appendChild(note);
     }
@@ -911,7 +962,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       manufacturerField?.addEventListener("change",toggleCustom); toggleCustom();
     }
     if(type==="application"){
-      const note=document.createElement("div");note.className="notice";note.style.gridColumn="1/-1";note.textContent="Comptes associés : Firebase, GitHub, Vercel et Netlify. Renseignez Project ID, dépôt, Site ID, équipe, email et liens de console. Ne collez jamais de mot de passe, clé API, token GitHub, secret Firebase ou clé privée ici : stockez-les dans un coffre sécurisé et indiquez uniquement sa référence. Ces champs documentent les comptes liés ; ils ne créent pas encore de connexion OAuth automatique.";$("formFields").appendChild(note);
+      const note=document.createElement("div");note.className="notice";note.style.gridColumn="1/-1";note.textContent="Comptes associés : Firebase, GitHub, Vercel et Netlify. Ne collez jamais de mot de passe, clé API, token ou clé privée ici : utilisez un coffre sécurisé et indiquez uniquement sa référence. Ces champs documentent les comptes liés ; ils ne créent pas encore de connexion OAuth automatique.";const advancedNote=document.createElement("details");advancedNote.className="form-advanced";advancedNote.innerHTML='<summary>Consignes de sécurité</summary><div class="advanced-content" style="display:block"></div>';advancedNote.querySelector(".advanced-content").appendChild(note);$("formFields").appendChild(advancedNote);
     }
     if(type==="camera" || type==="starlink"){
       const note=document.createElement("div");note.className="notice";note.style.gridColumn="1/-1";
