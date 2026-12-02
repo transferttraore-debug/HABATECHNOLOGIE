@@ -1868,6 +1868,65 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   }
 }
 
+
+/* HABATECH V3.38 — Système graphique modernisé, cohérent et responsive */
+:root{
+ --hbt-radius-xs:9px;--hbt-radius:14px;--hbt-radius-lg:20px;
+ --hbt-surface:rgba(14,29,48,.88);--hbt-border:rgba(148,190,224,.16);
+ --hbt-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scrollbar-color:rgba(0,215,245,.48) rgba(7,17,31,.25);scrollbar-width:thin}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+/* Relief excessif remplacé par une élévation discrète */
+button:not(.hero-dot):not(.hero-carousel-arrow),.btn-cyan,.btn-ghost,.btn-submit,.promo-gif-cta,.nav a,a.button,[role="button"]{
+ border-radius:12px!important;box-shadow:0 2px 8px rgba(0,0,0,.16)!important;
+ text-shadow:none!important;transition:transform .18s var(--hbt-ease),box-shadow .18s var(--hbt-ease),background .18s ease,border-color .18s ease!important;
+}
+button:not(.hero-dot):not(.hero-carousel-arrow):hover,.btn-cyan:hover,.btn-ghost:hover,.btn-submit:hover,.promo-gif-cta:hover,.nav a:hover,a.button:hover,[role="button"]:hover{
+ transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.22)!important;filter:brightness(1.04)
+}
+button:active,.btn-cyan:active,.btn-ghost:active,.btn-submit:active{transform:translateY(0) scale(.99)!important}
+:focus-visible{outline:2px solid var(--cyan,#00d7f5)!important;outline-offset:3px}
+/* Cartes, panneaux et conteneurs */
+.card,.loginbox,.privacy-dialog,.modal,.modal-content,.panel,.stat-card,.dashboard-card{
+ border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.18);border-color:var(--hbt-border)
+}
+.card{backdrop-filter:blur(10px)}
+/* Champs homogènes et lisibles */
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+ border-radius:11px!important;min-height:42px;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(0,215,245,.12)!important}
+label{font-weight:650;letter-spacing:.01em}
+/* Tableaux plus modernes */
+table{border-collapse:separate;border-spacing:0;width:100%}
+thead th{font-weight:750;letter-spacing:.07em}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:rgba(0,215,245,.045)}
+th:first-child{border-top-left-radius:9px}th:last-child{border-top-right-radius:9px}
+/* Badges et états */
+.badge,.state,.status,.pill{border-radius:999px;font-weight:750;letter-spacing:.01em}
+/* Navigation */
+.nav button,.nav a{border-radius:12px!important;min-height:42px}
+/* Fenêtres et formulaires */
+.form-advanced{border-radius:14px;background:rgba(4,14,26,.34)}
+.form-advanced summary{min-height:46px}
+/* Visuels et médias */
+img,video,canvas{max-width:100%}
+img{height:auto}
+/* Scrollbars des panneaux */
+.tablewrap,.modal,.modal-content,.content-scroll{scrollbar-width:thin;scrollbar-color:rgba(0,215,245,.42) transparent}
+/* Mise en page mobile */
+@media(max-width:720px){
+ .card,.loginbox{border-radius:15px}
+ button:not(.hero-dot):not(.hero-carousel-arrow){min-height:40px}
+ .sectionhead{gap:10px;flex-wrap:wrap}
+ .tablewrap{-webkit-overflow-scrolling:touch}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>

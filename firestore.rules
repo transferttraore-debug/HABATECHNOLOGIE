@@ -145,6 +145,38 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Inventaire informatique et réseau : accès administrateur uniquement.
+    // Aucun secret d'accès réseau ou mot de passe ne doit être stocké dans ces fiches.
+    match /it_assets/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasAll(['name','category','status','quantity','createdBy','createdAt'])
+        && request.resource.data.keys().hasOnly(['name','category','manufacturer','model','assetTag','serial','site','location','assignedTo','quantity','condition','status','purchaseDate','purchaseCost','warrantyExpiry','notes','createdBy','createdAt','updatedAt'])
+        && validText(request.resource.data.name, 160)
+        && validText(request.resource.data.category, 100)
+        && request.resource.data.status in ['En stock','En service','En maintenance','Réformé']
+        && request.resource.data.quantity is number && request.resource.data.quantity >= 1 && request.resource.data.quantity <= 100000
+        && (!('manufacturer' in request.resource.data) || request.resource.data.manufacturer is string && request.resource.data.manufacturer.size() <= 120)
+        && (!('model' in request.resource.data) || request.resource.data.model is string && request.resource.data.model.size() <= 120)
+        && (!('assetTag' in request.resource.data) || request.resource.data.assetTag is string && request.resource.data.assetTag.size() <= 80)
+        && (!('serial' in request.resource.data) || request.resource.data.serial is string && request.resource.data.serial.size() <= 120)
+        && (!('site' in request.resource.data) || request.resource.data.site is string && request.resource.data.site.size() <= 160)
+        && (!('location' in request.resource.data) || request.resource.data.location is string && request.resource.data.location.size() <= 160)
+        && (!('assignedTo' in request.resource.data) || request.resource.data.assignedTo is string)
+        && (!('condition' in request.resource.data) || request.resource.data.condition in ['Neuf','Bon','Usagé','À réparer','Hors service'])
+        && (!('purchaseCost' in request.resource.data) || request.resource.data.purchaseCost is number && request.resource.data.purchaseCost >= 0)
+        && (!('notes' in request.resource.data) || request.resource.data.notes is string && request.resource.data.notes.size() <= 1000)
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name','category','manufacturer','model','assetTag','serial','site','location','assignedTo','quantity','condition','status','purchaseDate','purchaseCost','warrantyExpiry','notes','updatedAt'])
+        && validText(request.resource.data.name, 160)
+        && validText(request.resource.data.category, 100)
+        && request.resource.data.status in ['En stock','En service','En maintenance','Réformé']
+        && request.resource.data.quantity is number && request.resource.data.quantity >= 1 && request.resource.data.quantity <= 100000
+        && (!('purchaseCost' in request.resource.data) || request.resource.data.purchaseCost is number && request.resource.data.purchaseCost >= 0)
+        && (!('notes' in request.resource.data) || request.resource.data.notes is string && request.resource.data.notes.size() <= 1000);
+    }
+
     match /applications/{id} {
       allow read, delete: if isAdmin();
       allow create, update: if isAdmin()

@@ -122,6 +122,65 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 @media(max-width:650px){.cookie-banner{left:10px;right:10px;bottom:10px;display:none;flex-direction:column;align-items:stretch;padding:15px}.cookie-banner.show{display:flex}.cookie-actions{display:grid;grid-template-columns:1fr 1fr}.cookie-actions button{width:100%}.cookie-settings{right:12px;left:auto;bottom:calc(12px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px);font-size:10px;padding:8px 11px}.public-legal-links{gap:8px;flex-wrap:wrap}}
 .legal-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 2px 12px;padding:14px 4px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.legal-footer-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.legal-footer-links button{background:none;border:0;color:#8ceeff;text-decoration:underline;font-size:11px;padding:4px 0;cursor:pointer}.legal-footer-links button:hover{color:#fff}.public-legal-links .privacy-link{margin-top:8px}
 
+
+/* HABATECH V3.38 — Système graphique modernisé, cohérent et responsive */
+:root{
+ --hbt-radius-xs:9px;--hbt-radius:14px;--hbt-radius-lg:20px;
+ --hbt-surface:rgba(14,29,48,.88);--hbt-border:rgba(148,190,224,.16);
+ --hbt-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scrollbar-color:rgba(0,215,245,.48) rgba(7,17,31,.25);scrollbar-width:thin}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit}
+button{touch-action:manipulation}
+/* Relief excessif remplacé par une élévation discrète */
+button:not(.hero-dot):not(.hero-carousel-arrow),.btn-cyan,.btn-ghost,.btn-submit,.promo-gif-cta,.nav a,a.button,[role="button"]{
+ border-radius:12px!important;box-shadow:0 2px 8px rgba(0,0,0,.16)!important;
+ text-shadow:none!important;transition:transform .18s var(--hbt-ease),box-shadow .18s var(--hbt-ease),background .18s ease,border-color .18s ease!important;
+}
+button:not(.hero-dot):not(.hero-carousel-arrow):hover,.btn-cyan:hover,.btn-ghost:hover,.btn-submit:hover,.promo-gif-cta:hover,.nav a:hover,a.button:hover,[role="button"]:hover{
+ transform:translateY(-1px);box-shadow:0 7px 18px rgba(0,0,0,.22)!important;filter:brightness(1.04)
+}
+button:active,.btn-cyan:active,.btn-ghost:active,.btn-submit:active{transform:translateY(0) scale(.99)!important}
+:focus-visible{outline:2px solid var(--cyan,#00d7f5)!important;outline-offset:3px}
+/* Cartes, panneaux et conteneurs */
+.card,.loginbox,.privacy-dialog,.modal,.modal-content,.panel,.stat-card,.dashboard-card{
+ border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.18);border-color:var(--hbt-border)
+}
+.card{backdrop-filter:blur(10px)}
+/* Champs homogènes et lisibles */
+input:not([type=checkbox]):not([type=radio]),select,textarea{
+ border-radius:11px!important;min-height:42px;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease
+}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(0,215,245,.12)!important}
+label{font-weight:650;letter-spacing:.01em}
+/* Tableaux plus modernes */
+table{border-collapse:separate;border-spacing:0;width:100%}
+thead th{font-weight:750;letter-spacing:.07em}
+tbody tr{transition:background .15s ease}
+tbody tr:hover{background:rgba(0,215,245,.045)}
+th:first-child{border-top-left-radius:9px}th:last-child{border-top-right-radius:9px}
+/* Badges et états */
+.badge,.state,.status,.pill{border-radius:999px;font-weight:750;letter-spacing:.01em}
+/* Navigation */
+.nav button,.nav a{border-radius:12px!important;min-height:42px}
+/* Fenêtres et formulaires */
+.form-advanced{border-radius:14px;background:rgba(4,14,26,.34)}
+.form-advanced summary{min-height:46px}
+/* Visuels et médias */
+img,video,canvas{max-width:100%}
+img{height:auto}
+/* Scrollbars des panneaux */
+.tablewrap,.modal,.modal-content,.content-scroll{scrollbar-width:thin;scrollbar-color:rgba(0,215,245,.42) transparent}
+/* Mise en page mobile */
+@media(max-width:720px){
+ .card,.loginbox{border-radius:15px}
+ button:not(.hero-dot):not(.hero-carousel-arrow){min-height:40px}
+ .sectionhead{gap:10px;flex-wrap:wrap}
+ .tablewrap{-webkit-overflow-scrolling:touch}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -167,6 +226,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       <button class="active" data-view="dashboard"><span class="ico">▦</span>Vue générale</button>
       <button data-view="cameras"><span class="ico">◉</span>Caméras multi-marques</button>
       <button data-view="starlink"><span class="ico">◌</span>Antennes Starlink</button>
+      <button data-view="it-assets" class="admin-only"><span class="ico">▣</span>Parc informatique & réseau</button>
       <button data-view="demos"><span class="ico">▶</span>Démonstrations</button>
       <button data-view="image-compressor" class="admin-only"><span class="ico">▧</span>Compresseur d’images</button>
       <button data-view="applications" class="admin-only"><span class="ico">▣</span>Applications & activités</button>
@@ -218,6 +278,13 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       <div class="equipment-visual-note">Statut simplifié : vert = en ligne, rouge = hors ligne, gris = non vérifié. L’administrateur peut déclarer manuellement l’état de chaque antenne ; le badge indique alors « MANUEL ». Les états automatiques restent réservés aux mesures authentifiées.</div>
       <div class="notice"><strong>Gestion des états :</strong> un administrateur peut choisir En ligne, Hors ligne ou Non vérifié dans la colonne Actions. Une déclaration manuelle est clairement marquée « MANUEL » et ne constitue pas une mesure automatique Starlink. Les états automatiques nécessitent toujours une télémétrie authentifiée. Ne saisissez jamais de mot de passe, jeton ou clé privée dans HABATECH.</div>
       <div class="card tablewrap"><table class="table"><thead><tr><th>Site / Client</th><th>Compte Starlink</th><th>Identifiant</th><th>Localisation</th><th>État</th><th>Dernière mesure</th></tr></thead><tbody id="starlinkRows"><tr><td colspan="6" class="muted">Aucune antenne enregistrée.</td></tr></tbody></table></div>
+    </section>
+
+    <section class="view" id="view-it-assets">
+      <div class="sectionhead"><div><h2>Parc informatique, matériel réseau & accessoires</h2><p>Inventaire des ordinateurs, serveurs, routeurs, switches, Wi-Fi, périphériques et consommables.</p></div><button class="btn primary" data-add="itAsset">+ Ajouter un matériel</button></div>
+      <div class="grid stats"><div class="card"><div class="stathead">Matériels référencés</div><div class="statnum" id="itAssetCount">0</div><div class="statnote">Ordinateurs, réseau et accessoires</div></div><div class="card"><div class="stathead">En service</div><div class="statnum" id="itAssetActive">0</div><div class="statnote">Matériels opérationnels</div></div><div class="card"><div class="stathead">En maintenance</div><div class="statnum" id="itAssetMaintenance">0</div><div class="statnote">À réparer ou contrôler</div></div><div class="card"><div class="stathead">Valeur d'achat (GNF)</div><div class="statnum" id="itAssetValue">0</div><div class="statnote">Selon les coûts renseignés</div></div></div>
+      <div class="card tablewrap"><table class="table"><thead><tr><th>Désignation</th><th>Catégorie</th><th>Marque / modèle</th><th>Code / N° série</th><th>Site / affectation</th><th>Quantité</th><th>État</th><th>Gestion</th></tr></thead><tbody id="itAssetRows"><tr><td colspan="8" class="muted">Aucun matériel enregistré.</td></tr></tbody></table></div>
+      <div class="notice">Conseil de sécurité : ne stockez aucun mot de passe, clé Wi-Fi, clé API ou identifiant d'administration dans les fiches matériel. Les fiches servent à l'inventaire et au suivi de maintenance.</div>
     </section>
 
     <section class="view" id="view-demos">
@@ -412,7 +479,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   const ENABLE_LOCAL_DEMO = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
   let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client", usersCache=[], ticketsCache=[], editingTicketId=null;
   const LOCAL_KEY="habatech_control_local_v33";
-  const emptyLocalData=()=>({cameras:[],starlink_sites:[],applications:[],tickets:[],users:[],events:[],invoices:[],interventions:[]});
+  const emptyLocalData=()=>({cameras:[],starlink_sites:[],it_assets:[],applications:[],tickets:[],users:[],events:[],invoices:[],interventions:[]});
   function readLocalData(){
     try { const saved=JSON.parse(localStorage.getItem(LOCAL_KEY)||"null"); return saved&&typeof saved==="object"?{...emptyLocalData(),...saved}:emptyLocalData(); }
     catch(_){ return emptyLocalData(); }
@@ -526,7 +593,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     currentUser=user; currentRole=role; $("loginScreen").classList.add("hidden"); $("appShell").classList.remove("hidden");
     $("userLabel").textContent=(user.email || "Compte") + " · " + (role==="admin"?"Administrateur":role==="technician"?"Technicien":"Client");
     document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",role!=="admin"));
-    document.querySelectorAll('[data-add="camera"],[data-add="starlink"],[data-add="application"]').forEach(el=>el.classList.toggle("hidden",role!=="admin"));
+    document.querySelectorAll('[data-add="camera"],[data-add="starlink"],[data-add="application"],[data-add="itAsset"]').forEach(el=>el.classList.toggle("hidden",role!=="admin"));
     document.querySelectorAll('[data-add="ticket"]').forEach(el=>el.classList.toggle("hidden",role==="technician"));
     if(role!=="admin"){
       document.querySelectorAll('[data-view="cameras"],[data-view="starlink"],[data-view="tickets"]').forEach(el=>el.classList.remove("hidden"));
@@ -575,6 +642,16 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       return `<tr><td><strong>${safe(x.name||"Site Web")}</strong><small style="display:block;color:var(--muted)">${safe(x.category||"Projet Web")}</small></td><td>${safe(x.domain||x.url||"—")}${x.url?`<small style="display:block"><a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le site</a></small>`:""}</td><td>${safe(x.hostingProvider||x.hosting||"Non précisé")}<small style="display:block;color:var(--muted)">${safe(x.hostingPlan||"Formule non précisée")}</small></td><td>${safe(x.hostingAccountEmail||x.hostingUsername||"Non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.hostingUsername&&x.hostingAccountEmail?x.hostingUsername:"")}</small><small style="display:block;color:var(--muted)">${safe([x.firebaseProjectId?"Firebase":"",x.githubRepository?"GitHub":"",x.vercelProjectId?"Vercel":"",x.netlifySiteId?"Netlify":""].filter(Boolean).join(" · ")||"Aucun compte associé renseigné")}</small></td><td>${safe(x.hostingRenewalDate||"Non renseigné")}</td><td>${statusBadge(x.status)}</td>${actions}</tr>`;
     }).join("");
   }
+  function renderItAssets(rows){
+    const body=$("itAssetRows"); if(!body)return;
+    const money=n=>new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(Number(n)||0);
+    $("itAssetCount").textContent=rows.length;
+    $("itAssetActive").textContent=rows.filter(x=>(x.status||"")==="En service").length;
+    $("itAssetMaintenance").textContent=rows.filter(x=>(x.status||"")==="En maintenance" || (x.condition||"")==="À réparer").length;
+    $("itAssetValue").textContent=money(rows.reduce((n,x)=>n+(Number(x.quantity)||1)*(Number(x.purchaseCost)||0),0));
+    if(!rows.length){body.innerHTML='<tr><td colspan="8" class="muted">Aucun matériel enregistré.</td></tr>';return;}
+    body.innerHTML=rows.map(x=>`<tr><td><strong>${safe(x.name||"Matériel")}</strong><small style="display:block;color:var(--muted)">${safe(x.condition||"État non précisé")}</small></td><td>${safe(x.category||"Autre")}</td><td>${safe([x.manufacturer,x.model].filter(Boolean).join(" · ")||"—")}</td><td>${safe(x.assetTag||"—")}<small style="display:block;color:var(--muted)">${safe(x.serial||"")}</small></td><td>${safe(x.site||"—")}<small style="display:block;color:var(--muted)">${safe(x.location||"")}</small></td><td>${safe(x.quantity??1)}</td><td>${safe(x.status||"En stock")}</td><td><button class="btn" data-edit-kind="itAsset" data-edit-id="${safe(x.id)}">Modifier</button> <button class="btn danger" data-delete-kind="itAsset" data-delete-id="${safe(x.id)}">Supprimer</button></td></tr>`).join("");
+  }
   function bindRowActions(){
     document.querySelectorAll("[data-starlink-status-save]").forEach(b=>b.addEventListener("click",async()=>{
       if(currentRole!=="admin") return;
@@ -611,13 +688,13 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     }));
     document.querySelectorAll("[data-edit-kind]").forEach(b=>b.addEventListener("click",()=>{
       const kind=b.dataset.editKind, id=b.dataset.editId;
-      const coll={camera:"cameras",starlink:"starlink_sites",application:"applications"}[kind];
+      const coll={camera:"cameras",starlink:"starlink_sites",application:"applications",itAsset:"it_assets"}[kind];
       const record=(localMode?localData[coll]:window.__habatechRows?.[coll]||[]).find(x=>x.id===id);
       if(record) openModal(kind,record);
     }));
     document.querySelectorAll("[data-delete-kind]").forEach(b=>b.addEventListener("click",async()=>{
       const kind=b.dataset.deleteKind,id=b.dataset.deleteId;
-      const coll={camera:"cameras",starlink:"starlink_sites",application:"applications"}[kind];
+      const coll={camera:"cameras",starlink:"starlink_sites",application:"applications",itAsset:"it_assets"}[kind];
       if(!confirm("Supprimer définitivement cet élément ?"))return;
       try{
         if(localMode){localData[coll]=localData[coll].filter(x=>x.id!==id);localEvent("Suppression : "+kind+" "+id,"warning");saveLocalData();}
@@ -723,13 +800,13 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
   }
   async function refreshDataCore() {
     if(localMode && currentUser){
-      const cams=localData.cameras, sats=localData.starlink_sites, apps=localData.applications, events=localData.events, tickets=localData.tickets, users=localData.users, invoices=localData.invoices, interventions=localData.interventions;
+      const cams=localData.cameras, sats=localData.starlink_sites, itAssets=localData.it_assets||[], apps=localData.applications, events=localData.events, tickets=localData.tickets, users=localData.users, invoices=localData.invoices, interventions=localData.interventions;
       usersCache=users; ticketsCache=tickets;
       $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
       $("alertCount").textContent=events.filter(e=>["warning","critical"].includes(e.level)).length;
       renderUserRows(users);
-      window.__habatechRows={cameras:cams,starlink_sites:sats,applications:apps,invoices,interventions,tickets};
-      tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
+      window.__habatechRows={cameras:cams,starlink_sites:sats,it_assets:itAssets,applications:apps,invoices,interventions,tickets};
+      renderItAssets(itAssets); tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
       $("recentAssets").innerHTML=[...cams.map(x=>({...x,kind:"Caméra",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5).map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||x.location||"")}</small></div>${assetConnectionBadge(x.kind==="Site Starlink"?"starlink":"camera",x)}</div>`).join("")||`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hostingProvider||x.hosting||"Hébergement à renseigner")}</small></div>${statusBadge(x.status)}</div>`).join("")||`<div class="empty"><b>Aucune application</b>Ajoutez vos activités HABATECH.</div>`;
       $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`; 
@@ -743,8 +820,9 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     }
     if(!db || !currentUser) return;
     try {
-      let [cams, sats, apps, events, tickets, users, invoices, interventions]=await Promise.all([
+      let [cams, sats, itAssets, apps, events, tickets, users, invoices, interventions]=await Promise.all([
         loadCollection("cameras"),loadCollection("starlink_sites"),
+        currentRole === "admin" ? loadCollection("it_assets") : Promise.resolve([]),
         currentRole === "admin" ? loadCollection("applications") : Promise.resolve([]),
         currentRole === "admin" ? loadCollection("events") : Promise.resolve([]),
         loadCollection("tickets"),
@@ -769,8 +847,8 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       usersCache=users; ticketsCache=tickets; $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
       $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
       renderUserRows(users);
-      window.__habatechRows={cameras:cams,starlink_sites:sats,applications:apps,invoices,interventions,tickets};
-      tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
+      window.__habatechRows={cameras:cams,starlink_sites:sats,it_assets:itAssets,applications:apps,invoices,interventions,tickets};
+      renderItAssets(itAssets); tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
       const recent=[...cams.map(x=>({...x,kind:"Caméra"+(x.manufacturer&&x.manufacturer!=="Inconnue"?" "+x.manufacturer:""),icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
       $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${assetConnectionBadge(x.kind==="Site Starlink"?"starlink":"camera",x)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hostingProvider||x.hosting||"Hébergement à renseigner")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
@@ -806,7 +884,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     if(localMode || !auth?.currentUser || !db || currentRole!=="admin"){
       status.textContent="Connexion requise : utilisez un vrai compte administrateur Firebase."; return;
     }
-    const collectionsToSync=["cameras","starlink_sites","applications","tickets","invoices","interventions"];
+    const collectionsToSync=["cameras","starlink_sites","it_assets","applications","tickets","invoices","interventions"];
     const localCount=collectionsToSync.reduce((n,k)=>n+(Array.isArray(localData[k])?localData[k].length:0),0);
     if(!localCount){status.textContent="Aucune donnée locale à synchroniser sur cet appareil.";return;}
     if(!localBackupDownloaded){status.textContent="Étape obligatoire : téléchargez d’abord une sauvegarde locale, puis relancez la synchronisation.";return;}
@@ -816,6 +894,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const jobs=[
       ["cameras",x=>({name:String(x.name||"Caméra locale"),site:String(x.site||"Site local"),ownerUid:uid,...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.cloudDeviceId?{cloudDeviceId:String(x.cloudDeviceId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.cameraType?{cameraType:String(x.cameraType)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.connectionHost?{connectionHost:String(x.connectionHost)}:{}),...(x.connectionPort?{connectionPort:Number(x.connectionPort)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.powerSource?{powerSource:String(x.powerSource)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
       ["starlink_sites",x=>({site:String(x.site||"Site Starlink local"),ownerUid:uid,...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.deviceId?{deviceId:String(x.deviceId)}:{}),...(x.kitSerial?{kitSerial:String(x.kitSerial)}:{}),...(x.terminalId?{terminalId:String(x.terminalId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.plan?{plan:String(x.plan)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.starlinkAccountName?{starlinkAccountName:String(x.starlinkAccountName)}:{}),...(x.starlinkAccountEmail?{starlinkAccountEmail:String(x.starlinkAccountEmail)}:{}),...(x.accessMode?{accessMode:String(x.accessMode)}:{}),...(x.credentialVaultRef?{credentialVaultRef:String(x.credentialVaultRef)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
+      ["it_assets",x=>({name:String(x.name||"Matériel importé"),category:String(x.category||"Autre"),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.assetTag?{assetTag:String(x.assetTag)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.site?{site:String(x.site)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),quantity:Math.max(1,Number(x.quantity||1)),...(x.condition?{condition:String(x.condition)}:{}),status:["En stock","En service","En maintenance","Réformé"].includes(x.status)?x.status:"En stock",...(x.purchaseDate?{purchaseDate:String(x.purchaseDate)}:{}),purchaseCost:Math.max(0,Number(x.purchaseCost||0)),...(x.warrantyExpiry?{warrantyExpiry:String(x.warrantyExpiry)}:{}),...(x.notes?{notes:String(x.notes).slice(0,1000)}:{}),createdBy:uid,createdAt:serverTimestamp()})],
       ["applications",x=>({ownerUid:uid,category:String(x.category||""),name:String(x.name||"Application locale"),url:String(x.url||""),domain:String(x.domain||""),repository:String(x.repository||""),hosting:String(x.hosting||""),hostingProvider:String(x.hostingProvider||x.hosting||""),hostingPlan:String(x.hostingPlan||""),hostingPanelUrl:String(x.hostingPanelUrl||""),hostingAccountEmail:String(x.hostingAccountEmail||""),hostingUsername:String(x.hostingUsername||""),hostingRenewalDate:String(x.hostingRenewalDate||""),hostingBillingCycle:String(x.hostingBillingCycle||""),hostingCost:Number(x.hostingCost||0),hostingCurrency:String(x.hostingCurrency||"GNF"),dnsProvider:String(x.dnsProvider||""),sslExpiry:String(x.sslExpiry||""),supportContact:String(x.supportContact||""),vaultReference:String(x.vaultReference||""),deployProvider:String(x.deployProvider||""),firebaseProjectId:String(x.firebaseProjectId||""),firebaseConsoleUrl:String(x.firebaseConsoleUrl||""),firebaseAccountEmail:String(x.firebaseAccountEmail||""),firebaseVaultReference:String(x.firebaseVaultReference||""),githubOrganization:String(x.githubOrganization||""),githubRepository:String(x.githubRepository||""),githubAccountEmail:String(x.githubAccountEmail||""),githubVaultReference:String(x.githubVaultReference||""),vercelProjectId:String(x.vercelProjectId||""),vercelTeam:String(x.vercelTeam||""),vercelDashboardUrl:String(x.vercelDashboardUrl||""),vercelAccountEmail:String(x.vercelAccountEmail||""),vercelVaultReference:String(x.vercelVaultReference||""),netlifySiteId:String(x.netlifySiteId||""),netlifyTeam:String(x.netlifyTeam||""),netlifyDashboardUrl:String(x.netlifyDashboardUrl||""),netlifyAccountEmail:String(x.netlifyAccountEmail||""),netlifyVaultReference:String(x.netlifyVaultReference||""),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
       ["tickets",x=>({ownerUid:uid,createdBy:uid,createdAt:serverTimestamp(),subject:String(x.subject||"Ticket importé"),description:String(x.description||"Ticket créé en mode local"),status:String(x.status||"Ouvert"),reference:String(x.reference||("HT-IMPORT-"+Date.now().toString(36))),...(x.assetType?{assetType:String(x.assetType)}:{}),...(x.priority?{priority:String(x.priority)}:{}),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{})})],
       ["invoices",x=>({reference:String(x.reference||"HT-IMPORT-"+Date.now().toString(36)),clientName:String(x.clientName||"Client local"),description:String(x.description||"Facture importée"),amount:Number(x.amount||0),paidAmount:Number(x.paidAmount||0),status:String(x.status||"En attente"),createdAt:serverTimestamp(),createdBy:uid,...(x.dueDate?{dueDate:String(x.dueDate)}:{})})],
@@ -832,6 +911,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
             const ref=doc(db,name,id);
             const data=normalize(row);
             if(name==="cameras" && (!data.name.trim()||!data.site.trim())) throw new Error("nom ou site manquant");
+            if(name==="it_assets" && (!data.name.trim()||!data.category.trim()||data.quantity<1||data.purchaseCost<0)) throw new Error("fiche matériel invalide");
             if(name==="starlink_sites" && !data.site.trim()) throw new Error("site manquant");
             if(name==="applications" && ((data.url&&!/^https:\/\//i.test(data.url))||(data.repository&&!/^https:\/\//i.test(data.repository)))) throw new Error("URL non sécurisée");
             if(name==="tickets" && (!data.subject.trim()||!data.description.trim())) throw new Error("sujet ou description manquant");
@@ -925,6 +1005,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       ticketManage:{title:"Gérer le ticket",fields:[["status","État","select:Ouvert;En cours;En attente;Résolu;Fermé"],["assignedTo","Technicien affecté","users:technician"],["resolution","Résolution / note","text"]]},
       ticket:{title:"Créer un ticket d'assistance",fields:[["subject","Objet de la demande","text"],["assetType","Équipement concerné","select:Caméra;Starlink;Réseau;Application;Autre"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["description","Description du problème","text"]]},
       invoice:{title:"Créer une facture",fields:[["clientName","Nom du client","text"],["clientPhone","Téléphone client","tel"],["description","Prestation / désignation","text"],["amount","Montant total (GNF)","number"],["paidAmount","Montant déjà payé (GNF)","number"],["dueDate","Date d'échéance","date"],["status","État","select:Brouillon;En attente;Partiellement payée;Payée;En retard"]]},
+      itAsset:{title:"Ajouter un ordinateur / matériel informatique ou réseau",fields:[["name","Désignation du matériel","text"],["category","Catégorie","select:Ordinateur fixe;Ordinateur portable;Station de travail;Serveur;Routeur;Switch réseau;Point d'accès Wi-Fi;Pare-feu;Modem / ONT;Baie réseau;Câblage / connectique;Imprimante / scanner;Onduleur / stabilisateur;Écran / moniteur;Clavier / souris;Stockage / disque;Accessoire informatique;Autre"],["manufacturer","Marque / fabricant","text"],["model","Modèle / référence","text"],["assetTag","Code inventaire","text"],["serial","Numéro de série","text"],["site","Site / client","text"],["location","Emplacement précis","text"],["assignedTo","Technicien responsable (facultatif)","users:technician"],["quantity","Quantité","number"],["condition","État physique","select:Neuf;Bon;Usagé;À réparer;Hors service"],["status","Statut","select:En stock;En service;En maintenance;Réformé"],["purchaseDate","Date d'achat","date"],["purchaseCost","Coût unitaire (GNF)","number"],["warrantyExpiry","Fin de garantie","date"],["notes","Observations / configuration non sensible","text"]]},
       intervention:{title:"Planifier une intervention",fields:[["title","Objet de l'intervention","text"],["site","Site / Client","text"],["technicianName","Nom du technicien","text"],["scheduledAt","Date et heure prévues","datetime-local"],["priority","Priorité","select:Basse;Normale;Haute;Urgente"],["status","État","select:Planifiée;Confirmée;En cours;Terminée;Reportée"],["details","Détails / matériel nécessaire","text"]]}
     };
     const d=defs[type];
@@ -1014,12 +1095,15 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
           localEvent((activeType==="invoice"?"Facture créée : ":"Intervention planifiée : ")+(data.reference||data.title));
           saveLocalData();closeModal();await refreshData();return;
         }
-        const coll={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets"}[activeType];
+        const coll={camera:"cameras",starlink:"starlink_sites",application:"applications",itAsset:"it_assets",ticket:"tickets"}[activeType];
         if(!coll)throw new Error("Type de formulaire non pris en charge.");
         if(activeType==="application"){for(const k of ["url","repository","hostingPanelUrl","firebaseConsoleUrl","vercelDashboardUrl","netlifyDashboardUrl"])if(data[k]&&!/^https:\/\//i.test(data[k]))throw new Error("Les liens du site, du dépôt et du panneau doivent commencer par https://");if(data.hostingCost!==undefined){data.hostingCost=Number(data.hostingCost);if(!Number.isFinite(data.hostingCost)||data.hostingCost<0)throw new Error("Le coût d’hébergement doit être positif ou nul.");}}
-        if(activeType==="ticket"){
+        if(activeType==="itAsset"){
+          data.quantity=Math.max(1,Number(data.quantity||1));data.purchaseCost=Math.max(0,Number(data.purchaseCost||0));data.status=data.status||"En stock";
+          if(!editingTicketId){data.createdBy=currentUser.uid;data.createdAt=now;}else{delete data.createdBy;delete data.createdAt;}
+        } else if(activeType==="ticket"){
           data.status="Ouvert";data.reference="HT-LOCAL-"+Date.now().toString(36).toUpperCase();data.ownerUid=currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;
-        }else{
+        }else if(activeType!=="itAsset"){
           if(!editingTicketId){data.status=data.status||"pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;}
           else{delete data.status;delete data.createdAt;delete data.createdBy;}
         }
@@ -1038,13 +1122,18 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         await updateDoc(doc(db,"tickets",editingTicketId),upd);
         closeModal(); await refreshData(); return;
       }
-      const collectionName={camera:"cameras",starlink:"starlink_sites",application:"applications",ticket:"tickets",user:"users",invoice:"invoices",intervention:"interventions"}[activeType];
+      const collectionName={camera:"cameras",starlink:"starlink_sites",itAsset:"it_assets",application:"applications",ticket:"tickets",user:"users",invoice:"invoices",intervention:"interventions"}[activeType];
       if(activeType==="ticket"){
         data.status="Ouvert";
         data.reference="HT-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();
         data.ownerUid=currentRole==="admin"?(data.ownerUid||currentUser.uid):currentUser.uid;
         data.createdBy=currentUser.uid; data.createdAt=serverTimestamp();
       } else if(currentRole!=="admin"){alert("Action réservée à l'administration.");return;}
+      if(activeType==="itAsset"){
+        data.quantity=Math.max(1,Number(data.quantity||1));data.purchaseCost=Math.max(0,Number(data.purchaseCost||0));
+        if(!editingTicketId){data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;}
+        else {delete data.createdAt;delete data.createdBy;}
+      }
       if(activeType==="camera" && data.connectionPort) data.connectionPort=Number(data.connectionPort);
       if(activeType==="invoice"){
         data.amount=Number(data.amount||0);data.paidAmount=Number(data.paidAmount||0);
@@ -1077,7 +1166,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         if(activeType==="invoice" || activeType==="intervention"){
           // Conserver les statuts métier validés plus haut ; ne pas les remplacer par "pending".
           data.createdAt=serverTimestamp(); data.createdBy=currentUser.uid;
-        } else if(activeType!=="ticket"){
+        } else if(activeType!=="ticket" && activeType!=="itAsset"){
           if(!editingTicketId){
             data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;
           } else {

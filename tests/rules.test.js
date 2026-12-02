@@ -347,3 +347,18 @@ test("gateways : métadonnées lisibles par l'admin, jamais modifiables ; secret
   await assertFails(getDoc(doc(admin(), "gateway_secrets/gw1")));
   await assertFails(setDoc(doc(admin(), "gateway_secrets/gw2"), { keyHash: "x" }));
 });
+
+test("inventaire informatique et réseau : admin uniquement, champs contrôlés", async () => {
+  const validAsset = {
+    name: "Routeur principal", category: "Routeur", manufacturer: "MikroTik",
+    model: "RB5009", assetTag: "HT-IT-001", serial: "SN-001",
+    site: "Agence principale", quantity: 1, condition: "Bon", status: "En service",
+    purchaseCost: 2500000, notes: "Équipement du cœur réseau",
+    createdBy: "adminUid", createdAt: ts()
+  };
+  await assertSucceeds(addDoc(collection(admin(), "it_assets"), validAsset));
+  await assertFails(addDoc(collection(clientA(), "it_assets"), validAsset));
+  await assertFails(getDocs(collection(clientA(), "it_assets")));
+  await assertFails(addDoc(collection(admin(), "it_assets"), { ...validAsset, wifiPassword: "secret" }));
+  await assertFails(addDoc(collection(admin(), "it_assets"), { ...validAsset, quantity: 0 }));
+});
