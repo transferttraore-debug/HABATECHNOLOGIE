@@ -4,7 +4,7 @@ const { test, before, after, beforeEach } = require("node:test");
 const fs = require("node:fs");
 const path = require("node:path");
 const { initializeTestEnvironment, assertSucceeds, assertFails } = require("@firebase/rules-unit-testing");
-const { doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, where, serverTimestamp } = require("firebase/firestore");
+const { doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, collection, query, where, serverTimestamp, Timestamp, deleteField, collectionGroup, writeBatch } = require("firebase/firestore");
 
 let env;
 const ts = () => serverTimestamp();
@@ -167,4 +167,183 @@ test("journal : événements typés, non modifiables et non supprimables", async
   await assertFails(addDoc(collection(admin(), "events"), { source: "Admin", level: "danger", message: "x", createdAt: ts() }));
   await assertFails(addDoc(collection(admin(), "events"), { source: "Admin", level: "info", message: "x", createdAt: ts(), secret: "no" }));
   await assertFails(deleteDoc(doc(admin(), "events/e1")));
+});
+
+
+// ---- V3.30 : statut des équipements ----
+const validStarlink = { site: "Site S", ownerUid: "clientA", kitSerial: "KIT1", status: "pending", createdBy: "adminUid", createdAt: ts() };
+const seedStarlink = async (extra = {}) => env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), "starlink_sites/sl1"), { site: "Site S", ownerUid: "clientA", assignedTo: "techUid", kitSerial: "KIT1", status: "pending", createdBy: "adminUid", ...extra });
+});
+const override = (over = {}) => ({ state: "online", reason: "Confirmé par téléphone", setBy: "adminUid", setAt: serverTimestamp(), expiresAt: Timestamp.fromMillis(Date.now() + 3600 * 1000), ...over });
+
+test("statut : création d'équipement uniquement en état pending", async () => {
+  await assertSucceeds(addDoc(collection(admin(), "starlink_sites"), validStarlink));
+  await assertFails(addDoc(collection(admin(), "starlink_sites"), { ...validStarlink, status: "online" }));
+  await assertFails(addDoc(collection(admin(), "cameras"), { ...validCamera, status: "online" }));
+});
+
+test("statut : l'admin ne peut pas écrire les champs de télémétrie", async () => {
+  await seedStarlink();
+  for (const patch of [
+    { status: "online" },
+    { telemetryVerified: true },
+    { statusSource: "trusted_gateway" },
+    { lastHeartbeatAt: serverTimestamp() },
+    { reportedState: "online" },
+    { metrics: { latencyMs: 20 } },
+  ]) await assertFails(updateDoc(doc(admin(), "starlink_sites/sl1"), { ...patch, updatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(admin(), "cameras/camA"), { status: "online", updatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(admin(), "cameras/camA"), { telemetryVerified: true }));
+});
+
+test("statut : l'admin peut modifier les champs descriptifs d'un document propre", async () => {
+  await seedStarlink();
+  await assertSucceeds(updateDoc(doc(admin(), "starlink_sites/sl1"), { site: "Nouveau nom", updatedAt: serverTimestamp() }));
+  await assertSucceeds(updateDoc(doc(admin(), "cameras/camA"), { location: "Conakry", updatedAt: serverTimestamp() }));
+});
+
+test("statut : déclaration manuelle valide, avec motif et durée bornée", async () => {
+  await seedStarlink();
+  const ref = () => doc(admin(), "starlink_sites/sl1");
+  await assertSucceeds(updateDoc(ref(), { manualOverride: override(), updatedAt: serverTimestamp() }));
+  await assertSucceeds(updateDoc(ref(), { manualOverride: deleteField(), updatedAt: serverTimestamp() }));
+});
+
+test("statut : déclaration manuelle invalide refusée", async () => {
+  await seedStarlink();
+  const ref = () => doc(admin(), "starlink_sites/sl1");
+  const bad = (o) => assertFails(updateDoc(ref(), { manualOverride: o, updatedAt: serverTimestamp() }));
+  await bad(override({ reason: "" }));
+  await bad(override({ reason: "ab" }));
+  await bad(override({ state: "unknown" }));
+  await bad(override({ setBy: "autreUid" }));
+  await bad(override({ setAt: Timestamp.fromMillis(Date.now() - 86400000) }));
+  await bad(override({ expiresAt: Timestamp.fromMillis(Date.now() - 1000) }));
+  await bad(override({ expiresAt: Timestamp.fromMillis(Date.now() + 72 * 3600 * 1000) }));
+  await bad({ ...override(), extra: true });
+});
+
+test("statut : client, technicien et inconnu ne peuvent rien écrire sur les équipements", async () => {
+  await seedStarlink();
+  for (const db of [clientA(), tech(), stranger(), anon()]) {
+    await assertFails(updateDoc(doc(db, "starlink_sites/sl1"), { manualOverride: override({ setBy: "x" }) }));
+    await assertFails(updateDoc(doc(db, "starlink_sites/sl1"), { status: "online" }));
+  }
+});
+
+test("statut : une déclaration expirée n'empêche pas une modification ultérieure", async () => {
+  await seedStarlink({ manualOverride: { state: "online", reason: "ancien", setBy: "adminUid", setAt: Timestamp.fromMillis(Date.now() - 7200000), expiresAt: Timestamp.fromMillis(Date.now() - 3600000) } });
+  await assertSucceeds(updateDoc(doc(admin(), "starlink_sites/sl1"), { location: "Kindia", updatedAt: serverTimestamp() }));
+});
+
+
+// ---- V3.31 : champs internes, device_status, gateways ----
+const seedStatus = async (id, extra = {}) => env.withSecurityRulesDisabled(async (ctx) => {
+  await setDoc(doc(ctx.firestore(), "device_status/" + id), { assetType: "starlink", ownerUid: "clientA", assignedTo: "techUid", reportedState: "online", source: "trusted_gateway", receivedAt: Timestamp.now(), gatewayId: "gw1", ...extra });
+});
+const routing = (o = {}) => ({ assetType: "starlink", ownerUid: "clientA", accessUpdatedAt: serverTimestamp(), ...o });
+
+test("champs internes : création d'équipement refusée si un champ interne est dans le document principal", async () => {
+  await assertFails(addDoc(collection(admin(), "cameras"), { ...validCamera, connectionHost: "10.0.0.5" }));
+  await assertFails(addDoc(collection(admin(), "cameras"), { ...validCamera, gatewayId: "gw1" }));
+  await assertFails(addDoc(collection(admin(), "starlink_sites"), { ...validStarlink, credentialVaultRef: "vault://x" }));
+  await assertFails(addDoc(collection(admin(), "starlink_sites"), { ...validStarlink, starlinkAccountEmail: "a@b.c" }));
+});
+
+test("champs internes : private/config lisible et écrivable par l'admin seulement", async () => {
+  await seedStarlink();
+  const ref = (db) => doc(db, "starlink_sites/sl1/private/config");
+  await assertSucceeds(setDoc(ref(admin()), { starlinkAccountEmail: "a@b.c", credentialVaultRef: "vault://x", updatedAt: serverTimestamp() }));
+  await assertSucceeds(getDoc(ref(admin())));
+  for (const db of [clientA(), tech(), stranger(), anon()]) {
+    await assertFails(getDoc(ref(db)));
+    await assertFails(setDoc(ref(db), { credentialVaultRef: "x" }));
+  }
+  await assertSucceeds(setDoc(doc(admin(), "cameras/camA/private/config"), { connectionHost: "cam.example.com", connectionPort: 8000, connectionMethod: "ONVIF via connecteur", updatedAt: serverTimestamp() }));
+});
+
+test("champs internes : private/config valide ses champs", async () => {
+  await seedStarlink();
+  const ref = () => doc(admin(), "starlink_sites/sl1/private/config");
+  await assertFails(setDoc(ref(), { password: "secret" }));
+  await assertFails(setDoc(ref(), { accessMode: "Inconnu" }));
+  await assertFails(setDoc(ref(), { credentialVaultRef: "x".repeat(201) }));
+  await assertFails(setDoc(doc(admin(), "starlink_sites/sl1/private/autre"), { gatewayId: "gw1" }));
+  await assertFails(setDoc(doc(admin(), "cameras/camA/private/config"), { connectionPort: 99999 }));
+  await assertFails(setDoc(doc(admin(), "cameras/camA/private/config"), { password: "secret" }));
+});
+
+test("champs internes : lecture groupée réservée à l'admin", async () => {
+  await seedStarlink();
+  await env.withSecurityRulesDisabled(async (ctx) => { await setDoc(doc(ctx.firestore(), "starlink_sites/sl1/private/config"), { gatewayId: "gw1" }); });
+  await assertSucceeds(getDocs(collectionGroup(admin(), "private")));
+  await assertFails(getDocs(collectionGroup(clientA(), "private")));
+  await assertFails(getDocs(collectionGroup(tech(), "private")));
+});
+
+test("champs internes : un champ interne ne peut pas être (ré)écrit dans le document principal", async () => {
+  await seedStarlink();
+  await assertFails(updateDoc(doc(admin(), "starlink_sites/sl1"), { credentialVaultRef: "vault://x", updatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(admin(), "cameras/camA"), { connectionHost: "10.0.0.5", updatedAt: serverTimestamp() }));
+});
+
+test("migration : un document ancien doit être nettoyé ; le lot de migration est accepté", async () => {
+  await seedStarlink({ credentialVaultRef: "vault://x", starlinkAccountEmail: "a@b.c", statusSource: "trusted_gateway", telemetryVerified: true, lastHeartbeatAt: Timestamp.now() });
+  await assertFails(updateDoc(doc(admin(), "starlink_sites/sl1"), { site: "Autre", updatedAt: serverTimestamp() }));
+  const batch = writeBatch(admin());
+  batch.set(doc(admin(), "starlink_sites/sl1/private/config"), { credentialVaultRef: "vault://x", starlinkAccountEmail: "a@b.c", updatedAt: serverTimestamp(), migratedAt: serverTimestamp() }, { merge: true });
+  batch.update(doc(admin(), "starlink_sites/sl1"), { credentialVaultRef: deleteField(), starlinkAccountEmail: deleteField(), statusSource: deleteField(), telemetryVerified: deleteField(), lastHeartbeatAt: deleteField(), updatedAt: serverTimestamp() });
+  batch.set(doc(admin(), "device_status/starlink_sl1"), routing({ assignedTo: "techUid" }), { merge: true });
+  await assertSucceeds(batch.commit());
+  await assertSucceeds(updateDoc(doc(admin(), "starlink_sites/sl1"), { site: "Autre", updatedAt: serverTimestamp() }));
+});
+
+test("device_status : lecture selon propriétaire, technicien affecté et admin", async () => {
+  await seedStatus("starlink_sl1");
+  await assertSucceeds(getDoc(doc(admin(), "device_status/starlink_sl1")));
+  await assertSucceeds(getDoc(doc(clientA(), "device_status/starlink_sl1")));
+  await assertSucceeds(getDoc(doc(tech(), "device_status/starlink_sl1")));
+  await assertFails(getDoc(doc(clientB(), "device_status/starlink_sl1")));
+  await assertFails(getDoc(doc(stranger(), "device_status/starlink_sl1")));
+  await assertFails(getDoc(doc(anon(), "device_status/starlink_sl1")));
+  await assertSucceeds(getDocs(query(collection(clientA(), "device_status"), where("ownerUid", "==", "clientA"))));
+  await assertFails(getDocs(collection(clientA(), "device_status")));
+  await assertSucceeds(getDocs(query(collection(tech(), "device_status"), where("assignedTo", "==", "techUid"))));
+});
+
+test("device_status : aucun client ne peut écrire un état mesuré, pas même l'admin", async () => {
+  const forged = { reportedState: "online", source: "trusted_gateway", receivedAt: serverTimestamp(), metrics: { latencyMs: 1 } };
+  for (const db of [admin(), clientA(), tech(), stranger(), anon()]) {
+    await assertFails(setDoc(doc(db, "device_status/starlink_forge"), { ...routing(), ...forged }));
+    await assertFails(setDoc(doc(db, "device_status/starlink_forge2"), { ...forged }));
+  }
+  await seedStatus("starlink_sl1", { reportedState: "offline" });
+  await assertFails(updateDoc(doc(admin(), "device_status/starlink_sl1"), { reportedState: "online", accessUpdatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(admin(), "device_status/starlink_sl1"), { receivedAt: serverTimestamp(), accessUpdatedAt: serverTimestamp() }));
+  await assertFails(updateDoc(doc(clientA(), "device_status/starlink_sl1"), { ownerUid: "clientA" }));
+});
+
+test("device_status : l'admin gère uniquement le routage d'accès (souche sans état)", async () => {
+  await assertSucceeds(setDoc(doc(admin(), "device_status/starlink_new"), routing(), { merge: true }));
+  await assertSucceeds(setDoc(doc(admin(), "device_status/camera_new"), routing({ assetType: "camera", assignedTo: "techUid" }), { merge: true }));
+  await assertFails(setDoc(doc(admin(), "device_status/autre_new"), routing()));
+  await assertFails(setDoc(doc(admin(), "device_status/starlink_bad"), routing({ assetType: "router" })));
+  await assertFails(setDoc(doc(admin(), "device_status/starlink_bad2"), routing({ ownerUid: 42 })));
+  await seedStatus("starlink_sl1");
+  await assertSucceeds(setDoc(doc(admin(), "device_status/starlink_sl1"), { assetType: "starlink", ownerUid: "clientB", accessUpdatedAt: serverTimestamp() }, { merge: true }));
+  await assertSucceeds(deleteDoc(doc(admin(), "device_status/starlink_sl1")));
+});
+
+test("gateways : métadonnées lisibles par l'admin, jamais modifiables ; secrets inaccessibles", async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    await setDoc(doc(ctx.firestore(), "gateways/gw1"), { siteIds: ["sl1"], label: "Site S" });
+    await setDoc(doc(ctx.firestore(), "gateway_secrets/gw1"), { keyHash: "abc" });
+  });
+  await assertSucceeds(getDoc(doc(admin(), "gateways/gw1")));
+  await assertFails(getDoc(doc(clientA(), "gateways/gw1")));
+  await assertFails(setDoc(doc(admin(), "gateways/gw2"), { siteIds: [] }));
+  await assertFails(updateDoc(doc(admin(), "gateways/gw1"), { label: "x" }));
+  await assertFails(getDoc(doc(admin(), "gateway_secrets/gw1")));
+  await assertFails(setDoc(doc(admin(), "gateway_secrets/gw2"), { keyHash: "x" }));
 });

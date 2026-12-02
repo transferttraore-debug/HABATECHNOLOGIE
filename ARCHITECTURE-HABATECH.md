@@ -34,5 +34,18 @@ Les droits de connexion sont contrôlés par custom claims Firebase posés côt�
 Configurer `firebaseConfig` dans `control/index.html`, activer Email/Mot de passe dans Authentication, publier `firestore.rules`, puis créer les claims depuis un environnement de confiance. Tester avec trois comptes distincts avant ouverture aux clients.
 
 
-## V2 — Gestion des comptes multi-accès
+## V2 — Gestion des comptes multi-accès (CIBLE — NON IMPLÉMENTÉE)
 La création des comptes client/technicien est confiée à une Cloud Function callable protégée par le custom claim `admin`. La fonction crée l'utilisateur Authentication, pose le rôle personnalisé, crée `users/{uid}` et journalise l'opération. Les profils ne sont jamais modifiables depuis le client web. Le premier administrateur est provisionné hors navigateur via Firebase Admin SDK.
+
+
+## État réel du code (V3.30) — à lire avant le reste
+- Le rôle administrateur est un document `admins/{uid}` créé à la main dans Firestore. Il n'y a **pas** de custom claims.
+- Il n'y a **pas** de Cloud Functions dans ce dépôt. La création des comptes client/technicien se fait dans le navigateur (seconde instance Firebase, mot de passe temporaire). La section « V2 » ci-dessus décrit la cible, pas le code.
+- Aucun connecteur, agent ou passerelle n'existe encore : aucune télémétrie réelle n'est reçue.
+- L'état mesuré vit dans `device_status/{kind}_{assetId}` (V3.31), lisible par l'admin, le client propriétaire et le technicien affecté, écrit uniquement par un backend utilisant l'Admin SDK. Le navigateur de l'admin ne peut créer qu'une souche de routage (`ownerUid`, `assignedTo`). Les anciens champs portés par les équipements sont ignorés puis supprimés par la migration automatique.
+- Les champs internes (compte Starlink, référence coffre, passerelle, hôte, port) sont dans `{cameras|starlink_sites}/{id}/private/config`, lisibles par l'admin seulement.
+- Le registre `gateways/{id}` est lisible par l'admin ; les clés hachées sont dans `gateway_secrets/{id}`, inaccessible à tout client.
+- Une déclaration manuelle (`manualOverride`) est possible pour les antennes : motif obligatoire, 1 à 24 h, expiration automatique, affichée « MANUEL jusqu'à HH:MM ».
+
+## Cible du statut des API
+Voir le document d'audit : agent local ou Telemetry API → Cloud Function `ingestHeartbeat` → collection `device_status` (écriture serveur seule) → fonction planifiée `evaluateStatus` → interface en lecture seule. Phases 1 à 5 non réalisées.

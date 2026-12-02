@@ -1,0 +1,25 @@
+HABATECH CONTROL V3.30 - PHASE 0 : CORRECTIONS (audit de V3.29)
+
+CORRECTIONS
+1. Bug d'edition : modifier une camera, une antenne ou une application ne remet plus le statut a "pending" et n'ecrase plus createdAt / createdBy / ownerUid (mode Firebase et mode local).
+2. Regles Firestore (cameras, starlink_sites) :
+   - creation uniquement avec status == "pending" ;
+   - mise a jour restreinte par liste blanche de champs (affectedKeys) ; les champs d'etat mesure (status, telemetryVerified, statusSource, lastHeartbeatAt, reportedState, metrics) ne sont plus ecrivables depuis le navigateur, meme par un administrateur ;
+   - validation des champs identique a la creation (longueurs, listes de valeurs).
+3. Statut manuel Starlink : stocke dans manualOverride {state, reason, setBy, setAt, expiresAt}. Motif obligatoire (3-200 car.), duree 1/4/12/24 h, auteur et heure imposes par les regles. Expiration automatique : retour a "NON VERIFIE". Ancien statut manuel (statusSource "manual") ignore et affiche NON VERIFIE ; reappliquer avec motif et duree.
+4. Priorite d'affichage : telemetrie authentifiee fraiche > declaration manuelle non expiree > SIGNAL ABSENT / NON VERIFIE.
+5. Fraicheur : les badges Starlink sont reevalues toutes les 15 s sans lecture Firestore supplementaire.
+6. vercel.json : blob: ajoute a img-src du portail (apercus du compresseur d'images) ; en-tetes de securite (CSP, nosniff, referrer, frame) ajoutes au site vitrine.
+7. ARCHITECTURE-HABATECH.md : section "Etat reel du code" ajoutee ; la section V2 est marquee comme cible non implementee.
+8. Tests : 7 tests ajoutes dans tests/rules.test.js (champs de telemetrie refuses, creation pending, declaration manuelle valide/invalide, roles non admin, declaration expiree).
+
+NON VERIFIE (a faire avant mise en production)
+- Les tests de regles n'ont PAS ete executes ici : l'emulateur Firestore n'a pas pu etre telecharge. Lancer : cd tests && npm install --legacy-peer-deps && npm test (Java requis). Corriger tout echec avant de deployer les regles.
+- La syntaxe JavaScript du portail est verifiee (node --check) ; aucun test dans un navigateur ni sur Vercel.
+- La CSP du site vitrine est nouvelle : verifier polices, images, formulaire WhatsApp et animations apres deploiement.
+
+DEPLOIEMENT (ordre)
+1. Executer les tests de regles. 2. firebase deploy --only firestore:rules. 3. Deployer le site sur Vercel (le portail et les regles doivent etre en phase : l'ancien portail ne pourra plus ecrire d'etat). 4. Se connecter en administrateur, reappliquer si besoin le statut manuel de l'antenne Hotel Manden avec motif et duree.
+
+LIMITES RESTANTES (phases 1 a 5)
+Aucun connecteur ni telemetrie reelle ; evenements (events) encore ecrits depuis le navigateur ; creation de comptes dans le navigateur ; clients lisant encore tout le document d'un equipement ; identifiants de demo codes en dur (localhost uniquement) ; statut des cameras sans logique de heartbeat.

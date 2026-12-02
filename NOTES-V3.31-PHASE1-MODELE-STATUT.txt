@@ -1,0 +1,26 @@
+HABATECH CONTROL V3.31 - PHASE 1 : MODELE DU STATUT, CHAMPS INTERNES, REGLES
+
+NOUVEAUTES
+1. device_status/{kind}_{id} : etat mesure, lisible par admin / client proprietaire / technicien affecte, ecriture reservee a un backend (Admin SDK). L'admin ne peut creer qu'une souche de routage (ownerUid, assignedTo). Voir MODELE-DONNEES-STATUT.md.
+2. L'interface lit l'etat uniquement dans device_status (ecoute temps reel onSnapshot, reevaluation de la fraicheur toutes les 15 s). Les anciens champs d'etat des equipements sont ignores. Cameras et antennes utilisent la meme logique ; "degrade" (orange) ajoute.
+3. Champs internes deplaces vers {cameras|starlink_sites}/{id}/private/config (admin seulement) : compte Starlink, e-mail, mode d'acces, reference coffre, passerelle, hote/port camera, ID cloud. Les clients ne les voient plus ; la colonne "Compte" Starlink affiche "-" pour eux.
+4. Migration automatique a la premiere connexion admin de la session : champs internes deplaces, anciens champs d'etat supprimes, souches device_status creees, evenement ajoute au journal.
+5. Registre gateways/{id} (lecture admin) ; cles hachees dans gateway_secrets/{id} (aucun acces client).
+6. Suppression d'un equipement : supprime aussi private/config et device_status. Edition d'une camera : un technicien vide est maintenant bien retire.
+7. Synchronisation locale -> Firebase : separe les champs internes, force status "pending", cree la souche device_status.
+8. Tests : 11 tests ajoutes (champs internes, lecture groupee, migration, matrice de lecture device_status, tentatives de forge d'etat, souche de routage, gateways).
+
+ORDRE DE DEPLOIEMENT (important)
+1. Executer les tests : cd tests && npm install --legacy-peer-deps && npm test (Java requis). Les corriger avant toute chose.
+2. firebase deploy --only firestore:rules  (AVANT le site : le nouveau portail a besoin des nouvelles regles).
+3. Deployer le site sur Vercel.
+4. Se connecter en administrateur : la migration s'execute seule. Verifier dans le journal "Migration V3.31" et dans la console Firestore (private/config, device_status).
+5. Tant que les regles ne sont pas deployees, l'ancien portail ne peut plus creer d'equipement avec champs internes ; tant que le nouveau portail n'est pas deploye, l'ancien ne verra pas les champs migres.
+
+NON VERIFIE
+- Aucun test de regles execute (emulateur non telechargeable ici) : les regles V3.31 sont NOUVELLES et n'ont jamais tourne. Le point le plus incertain : les requetes de liste sur device_status par client (where ownerUid) et technicien (where assignedTo), et la lecture groupee "private" par l'admin.
+- Aucun test navigateur. Syntaxe JavaScript verifiee (node --check).
+- Aucune mesure reelle n'arrive encore dans device_status : tous les equipements restent "NON VERIFIE" / "A CONNECTER" (ou MANUEL) jusqu'a la phase 2.
+
+RESTE A FAIRE
+Phase 2 : Cloud Function ingestHeartbeat + agent pilote. Phase 3 : evaluateStatus, journal serveur, alertes. Phase 4 : cameras / Telemetry API. Phase 5 : comptes et claims cote serveur.

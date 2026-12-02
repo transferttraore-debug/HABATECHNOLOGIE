@@ -378,7 +378,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
 
 <script type="module">
   let initializeApp, getApps, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, createUserWithEmailAndPassword, deleteUser;
-  let getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteDoc, deleteField, setDoc;
+  let getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteDoc, deleteField, setDoc, Timestamp, onSnapshot, writeBatch, collectionGroup;
   let firebaseSdkReady=false;
   try {
     const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
@@ -386,7 +386,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const dbSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
     ({initializeApp,getApps}=appSdk);
     ({getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,updatePassword,createUserWithEmailAndPassword,deleteUser}=authSdk);
-    ({getFirestore,collection,addDoc,getDocs,getDoc,doc,query,orderBy,limit,where,serverTimestamp,updateDoc,deleteDoc,deleteField,setDoc}=dbSdk);
+    ({getFirestore,collection,addDoc,getDocs,getDoc,doc,query,orderBy,limit,where,serverTimestamp,updateDoc,deleteDoc,deleteField,setDoc,Timestamp,onSnapshot,writeBatch,collectionGroup}=dbSdk);
     firebaseSdkReady=true;
   } catch(e) { console.warn("Firebase SDK indisponible : mode local uniquement.",e); }
 
@@ -427,23 +427,90 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const label = value === "online" ? "EN LIGNE" : value === "offline" ? "HORS LIGNE" : "À CONNECTER";
     return `<span class="state ${cls}">${label}</span>`;
   }
-  // Statut Starlink : manuel (déclaratif) ou télémétrie authentifiée (automatique).
-  function starlinkConnectionBadge(site) {
-    const status=String(site?.status||"").toLowerCase();
-    if(site?.statusSource==="manual") {
-      if(!["online","offline"].includes(status)) return `<span class="state unknown" title="État non vérifié, défini manuellement">● NON VÉRIFIÉ · MANUEL</span>`;
-      const online=status==="online";
-      return `<span class="state ${online?"online":"offline"}" title="État déclaré manuellement">● ${online?"EN LIGNE":"HORS LIGNE"} · MANUEL</span>`;
+  // Statut Starlink (V3.30) — priorité : télémétrie authentifiée fraîche > déclaration manuelle non expirée > inconnu.
+  // Les champs de télémétrie (status, telemetryVerified, statusSource, lastHeartbeatAt) ne sont plus modifiables
+  // depuis le navigateur (voir firestore.rules). La déclaration manuelle est stockée dans `manualOverride`.
+  const tsMs=v=>v?.toDate?v.toDate().getTime():(typeof v==="number"?v:(v?Date.parse(v):NaN));
+  const timeLabel=ms=>new Date(ms).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  function activeManualOverride(site){
+    const m=site?.manualOverride;
+    if(!m||typeof m!=="object"||!["online","offline"].includes(m.state)) return null;
+    const exp=tsMs(m.expiresAt), left=exp-Date.now();
+    if(!Number.isFinite(exp)||left<=0||left>26*3600*1000) return null;
+    return {...m,expMs:exp};
+  }
+  // ---- V3.31 : l'état mesuré vient UNIQUEMENT de device_status/{kind}_{id}, écrit par un backend de confiance (Admin SDK). ----
+  // Les anciens champs portés par le document d'équipement (status, telemetryVerified, statusSource, lastHeartbeatAt) sont ignorés.
+  const FRESH_MS=180000;
+  let deviceStatus={};
+  const statusFor=(kind,id)=>deviceStatus[kind+"_"+id];
+  const agoLabel=ms=>{const s=Math.max(0,Math.round((Date.now()-ms)/1000));return s<90?s+" s":s<5400?Math.round(s/60)+" min":Math.round(s/3600)+" h";};
+  const PRIVATE_FIELDS={
+    starlink:["starlinkAccountName","starlinkAccountEmail","accessMode","connectionMethod","credentialVaultRef","gatewayId"],
+    camera:["connectionMethod","connectionHost","connectionPort","cloudDeviceId","gatewayId"]
+  };
+  const LEGACY_STATUS_FIELDS=["telemetryVerified","statusSource","lastHeartbeatAt","statusUpdatedAt","statusUpdatedBy"];
+  const COLL_OF={camera:"cameras",starlink:"starlink_sites"};
+  function splitAsset(kind,data){const pub={},priv={};for(const [k,v] of Object.entries(data))(PRIVATE_FIELDS[kind].includes(k)?priv:pub)[k]=v;return {pub,priv};}
+  function assetConnectionBadge(kind,row) {
+    const attrs=row?.id?` data-asset-kind="${kind}" data-asset-id="${safe(row.id)}"`:"";
+    const badge=(cls,text,title)=>`<span class="state ${cls}"${attrs} title="${safe(title)}">● ${text}</span>`;
+    const ds=statusFor(kind,row?.id);
+    const rs=String(ds?.reportedState||"").toLowerCase();
+    const valid=!!ds && ["online","offline","degraded"].includes(rs) && ["trusted_gateway","starlink_api"].includes(ds.source);
+    let stale=false, lastMs=NaN;
+    if(valid){
+      lastMs=tsMs(ds.receivedAt);
+      if(Number.isFinite(lastMs) && Date.now()-lastMs<=FRESH_MS){
+        const origin=`Mesuré par ${ds.gatewayId||ds.source} · il y a ${agoLabel(lastMs)}`;
+        if(rs==="online") return badge("online","EN LIGNE",origin);
+        if(rs==="offline") return badge("offline","HORS LIGNE",origin);
+        return badge("","DÉGRADÉ",origin);
+      }
+      stale=true;
     }
-    const trusted=site?.telemetryVerified===true && site?.statusSource==="trusted_gateway";
-    if(!trusted || !["online","offline"].includes(status))
-      return `<span class="state unknown" title="Aucune confirmation réelle reçue">● NON VÉRIFIÉ</span>`;
-    const hb=site.lastHeartbeatAt;
-    const hbMs=hb?.toDate?hb.toDate().getTime():(typeof hb==="number"?hb:(hb?Date.parse(hb):NaN));
-    if(!Number.isFinite(hbMs) || Date.now()-hbMs>180000)
-      return `<span class="state unknown" title="Dernier signal trop ancien">● SIGNAL ABSENT</span>`;
-    const online=status==="online";
-    return `<span class="state ${online?"online":"offline"}">● ${online?"EN LIGNE":"HORS LIGNE"}</span>`;
+    const m=activeManualOverride(row);
+    if(m){
+      const online=m.state==="online";
+      return badge(online?"online":"offline",`${online?"EN LIGNE":"HORS LIGNE"} · MANUEL jusqu'à ${timeLabel(m.expMs)}`,`Déclaré manuellement : ${m.reason||"sans motif"}. Information non mesurée.`);
+    }
+    if(stale) return badge("unknown","SIGNAL ABSENT",Number.isFinite(lastMs)?`Dernier signal il y a ${agoLabel(lastMs)}`:"Dernier signal trop ancien");
+    return kind==="camera"?badge("","À CONNECTER","Aucune mesure authentifiée reçue"):badge("unknown","NON VÉRIFIÉ","Aucune mesure authentifiée reçue");
+  }
+  const starlinkConnectionBadge=site=>assetConnectionBadge("starlink",site);
+  function signalCell(kind,row){
+    const ms=tsMs(statusFor(kind,row.id)?.receivedAt);
+    return `<span data-sig-kind="${kind}" data-sig-id="${safe(row.id)}">${Number.isFinite(ms)?safe(dateLabel(statusFor(kind,row.id).receivedAt)):"—"}</span>`;
+  }
+  // Réévalue badges et horodatages à partir des données en mémoire (aucune lecture Firestore).
+  function refreshBadges(){
+    const rows=window.__habatechRows||{};
+    const byKind={camera:rows.cameras||[],starlink:rows.starlink_sites||[]};
+    document.querySelectorAll("[data-asset-id]").forEach(el=>{
+      const r=(byKind[el.dataset.assetKind]||[]).find(x=>x.id===el.dataset.assetId);
+      if(r) el.outerHTML=assetConnectionBadge(el.dataset.assetKind,r);
+    });
+    document.querySelectorAll("[data-sig-id]").forEach(el=>{
+      const ds=statusFor(el.dataset.sigKind,el.dataset.sigId);
+      el.textContent=ds?.receivedAt?dateLabel(ds.receivedAt):"—";
+    });
+  }
+  let statusUnsub=null;
+  function startStatusListener(){
+    if(statusUnsub||!db||!currentUser||localMode) return;
+    const c=currentRole==="admin"?[limit(500)]:currentRole==="technician"?[where("assignedTo","==",currentUser.uid),limit(500)]:[where("ownerUid","==",currentUser.uid),limit(500)];
+    try{
+      statusUnsub=onSnapshot(query(collection(db,"device_status"),...c),snap=>{
+        const m={}; snap.forEach(d=>{m[d.id]=d.data();}); deviceStatus=m; refreshBadges();
+      },err=>{console.warn("device_status indisponible :",err?.code||err);});
+    }catch(e){console.warn(e);}
+  }
+  function stopStatusListener(){ if(statusUnsub){statusUnsub();statusUnsub=null;} deviceStatus={}; }
+  function starlinkManualControls(x){
+    const mo=activeManualOverride(x);
+    const sel=v=>mo?.state===v?"selected":"";
+    const id=safe(x.id);
+    return `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><select class="input" aria-label="État manuel" data-starlink-status-select="${id}" style="min-width:110px"><option value="online" ${sel("online")}>En ligne</option><option value="offline" ${sel("offline")}>Hors ligne</option><option value="unknown" ${mo?"":"selected"}>Non vérifié</option></select><select class="input" aria-label="Durée de validité" data-starlink-ttl="${id}" style="min-width:70px"><option value="1">1 h</option><option value="4">4 h</option><option value="12">12 h</option><option value="24">24 h</option></select><button class="btn primary" data-starlink-status-save="${id}">Appliquer</button></div>`;
   }
   function showLogin(message="") {
     $("loginScreen").classList.remove("hidden"); $("appShell").classList.add("hidden"); $("loginError").textContent=message;
@@ -495,9 +562,9 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     const body=$(id);
     if(!rows.length){body.innerHTML=`<tr><td colspan="${kind==="application"?7:6}" class="muted">Aucune donnée enregistrée.</td></tr>`;return;}
     body.innerHTML=rows.map(x=>{
-      const actions=currentRole==="admin"?`<td class="rowactions">${kind==="starlink"?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><select class="input" aria-label="État manuel" data-starlink-status-select="${safe(x.id)}" style="min-width:125px"><option value="online" ${x.status==="online"?"selected":""}>En ligne</option><option value="offline" ${x.status==="offline"?"selected":""}>Hors ligne</option><option value="unknown" ${!["online","offline"].includes(x.status)?"selected":""}>Non vérifié</option></select><button class="btn primary" data-starlink-status-save="${safe(x.id)}">Appliquer</button></div>`:""}<button class="btn" data-edit-kind="${kind}" data-edit-id="${safe(x.id)}">Modifier</button> <button class="btn danger" data-delete-kind="${kind}" data-delete-id="${safe(x.id)}">Supprimer</button></td>`:"";
-      if(kind==="camera") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif de caméra" loading="lazy" decoding="async"><strong>${safe(x.name||"Caméra")}</strong></div></td><td>${safe(x.site||"—")}</td><td>${safe([x.manufacturer,x.model||x.cameraType||"Caméra"].filter(Boolean).join(" · "))}</td><td>${statusBadge(x.status)}</td><td>${safe(dateLabel(x.lastSeen))}${x.connectionMethod?`<small style="display:block;color:var(--muted)">${safe(x.connectionMethod)}</small>`:""}</td>${actions}</tr>`;
-      if(kind==="starlink") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif antenne Starlink" loading="lazy" decoding="async"><strong>${safe(x.site||"Site Starlink")}</strong></div></td><td>${safe(x.starlinkAccountName||"Compte non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.starlinkAccountEmail||"")}</small><small style="display:block;color:var(--muted)">${safe(x.accessMode||x.connectionMethod||"Mode à définir")}</small></td><td>${safe(x.deviceId||x.terminalId||x.kitSerial||"—")}</td><td>${safe(x.location||"Non précisée")}</td><td>${starlinkConnectionBadge(x)}</td><td>${safe(dateLabel(x.lastHeartbeatAt||x.lastSeen))}${x.gatewayId?`<small style="display:block;color:var(--muted)">Passerelle : ${safe(x.gatewayId)}</small>`:""}</td>${actions}</tr>`;
+      const actions=currentRole==="admin"?`<td class="rowactions">${kind==="starlink"?starlinkManualControls(x):""}<button class="btn" data-edit-kind="${kind}" data-edit-id="${safe(x.id)}">Modifier</button> <button class="btn danger" data-delete-kind="${kind}" data-delete-id="${safe(x.id)}">Supprimer</button></td>`:"";
+      if(kind==="camera") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif de caméra" loading="lazy" decoding="async"><strong>${safe(x.name||"Caméra")}</strong></div></td><td>${safe(x.site||"—")}</td><td>${safe([x.manufacturer,x.model||x.cameraType||"Caméra"].filter(Boolean).join(" · "))}</td><td>${assetConnectionBadge("camera",x)}</td><td>${signalCell("camera",x)}${x.connectionMethod?`<small style="display:block;color:var(--muted)">${safe(x.connectionMethod)}</small>`:""}</td>${actions}</tr>`;
+      if(kind==="starlink") return `<tr><td><div class="equipment-namecell"><img class="equipment-thumb" src="${equipmentImage(kind,x)}" alt="Visuel indicatif antenne Starlink" loading="lazy" decoding="async"><strong>${safe(x.site||"Site Starlink")}</strong></div></td><td>${currentRole==="admin"?`${safe(x.starlinkAccountName||"Compte non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.starlinkAccountEmail||"")}</small><small style="display:block;color:var(--muted)">${safe(x.accessMode||x.connectionMethod||"Mode à définir")}</small>`:"—"}</td><td>${safe(x.deviceId||x.terminalId||x.kitSerial||"—")}</td><td>${safe(x.location||"Non précisée")}</td><td>${starlinkConnectionBadge(x)}</td><td>${signalCell("starlink",x)}${x.gatewayId?`<small style="display:block;color:var(--muted)">Passerelle : ${safe(x.gatewayId)}</small>`:""}</td>${actions}</tr>`;
       return `<tr><td><strong>${safe(x.name||"Site Web")}</strong><small style="display:block;color:var(--muted)">${safe(x.category||"Projet Web")}</small></td><td>${safe(x.domain||x.url||"—")}${x.url?`<small style="display:block"><a style="color:#52dff5" href="${safe(x.url)}" target="_blank" rel="noopener noreferrer">Ouvrir le site</a></small>`:""}</td><td>${safe(x.hostingProvider||x.hosting||"Non précisé")}<small style="display:block;color:var(--muted)">${safe(x.hostingPlan||"Formule non précisée")}</small></td><td>${safe(x.hostingAccountEmail||x.hostingUsername||"Non renseigné")}<small style="display:block;color:var(--muted)">${safe(x.hostingUsername&&x.hostingAccountEmail?x.hostingUsername:"")}</small><small style="display:block;color:var(--muted)">${safe([x.firebaseProjectId?"Firebase":"",x.githubRepository?"GitHub":"",x.vercelProjectId?"Vercel":"",x.netlifySiteId?"Netlify":""].filter(Boolean).join(" · ")||"Aucun compte associé renseigné")}</small></td><td>${safe(x.hostingRenewalDate||"Non renseigné")}</td><td>${statusBadge(x.status)}</td>${actions}</tr>`;
     }).join("");
   }
@@ -505,14 +572,32 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     document.querySelectorAll("[data-starlink-status-save]").forEach(b=>b.addEventListener("click",async()=>{
       if(currentRole!=="admin") return;
       const id=b.dataset.starlinkStatusSave;
-      const select=document.querySelector(`[data-starlink-status-select="${CSS.escape(id)}"]`);
-      const next=select?.value;
-      if(!["online","offline","unknown"].includes(next)) return;
+      const next=document.querySelector(`[data-starlink-status-select="${CSS.escape(id)}"]`)?.value;
+      const hours=Number(document.querySelector(`[data-starlink-ttl="${CSS.escape(id)}"]`)?.value||1);
+      if(!["online","offline","unknown"].includes(next)||![1,4,12,24].includes(hours)) return;
+      let reason="";
+      if(next!=="unknown"){
+        reason=(prompt("Motif de ce statut manuel (obligatoire, 3 à 200 caractères).\nExemple : confirmé par téléphone avec le client.\nCe statut est déclaratif, non mesuré, et expirera automatiquement.")||"").trim();
+        if(reason.length<3||reason.length>200){alert("Motif obligatoire (3 à 200 caractères). Aucun changement effectué.");return;}
+      }
       b.disabled=true;
       try{
-        const patch={status:next,statusSource:"manual",telemetryVerified:false,statusUpdatedAt:localMode?new Date().toISOString():serverTimestamp(),statusUpdatedBy:currentUser?.uid||"local-admin",updatedAt:localMode?new Date().toISOString():serverTimestamp()};
-        if(localMode){const item=localData.starlink_sites.find(x=>x.id===id);if(!item)throw new Error("Antenne introuvable");Object.assign(item,patch);localEvent(`État Starlink modifié manuellement : ${item.site} → ${next}`,"info");saveLocalData();}
-        else {if(!db||!currentUser)throw new Error("Connexion Firebase requise");await updateDoc(doc(db,"starlink_sites",id),patch);try{await addDoc(collection(db,"events"),{source:"Administration Starlink",level:next==="offline"?"warning":"info",message:`État manuel de l’antenne ${id} : ${next}`,actorUid:currentUser.uid,targetId:id,createdAt:serverTimestamp()});}catch(_){}}
+        const now=Date.now();
+        const evMsg=`Déclaration manuelle de l’antenne ${id} : ${next==="unknown"?"retirée":`${next} pendant ${hours} h — ${reason}`}`;
+        if(localMode){
+          const item=localData.starlink_sites.find(x=>x.id===id);if(!item)throw new Error("Antenne introuvable");
+          if(next==="unknown") delete item.manualOverride;
+          else item.manualOverride={state:next,reason,setBy:currentUser?.uid||"local-admin",setAt:new Date(now).toISOString(),expiresAt:new Date(now+hours*3600000).toISOString()};
+          item.updatedAt=new Date(now).toISOString();
+          localEvent(evMsg,"info");saveLocalData();
+        } else {
+          if(!db||!currentUser)throw new Error("Connexion Firebase requise");
+          const patch=next==="unknown"
+            ?{manualOverride:deleteField(),updatedAt:serverTimestamp()}
+            :{manualOverride:{state:next,reason,setBy:currentUser.uid,setAt:serverTimestamp(),expiresAt:Timestamp.fromMillis(now+hours*3600000)},updatedAt:serverTimestamp()};
+          await updateDoc(doc(db,"starlink_sites",id),patch);
+          try{await addDoc(collection(db,"events"),{source:"Administration Starlink",level:next==="offline"?"warning":"info",message:evMsg,actorUid:currentUser.uid,targetId:id,createdAt:serverTimestamp()});}catch(_){}
+        }
         await refreshData();
       }catch(err){alert("Mise à jour impossible : "+(err.message||"vérifiez les droits Firebase"));}
       finally{b.disabled=false;}
@@ -529,6 +614,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       if(!confirm("Supprimer définitivement cet élément ?"))return;
       try{
         if(localMode){localData[coll]=localData[coll].filter(x=>x.id!==id);localEvent("Suppression : "+kind+" "+id,"warning");saveLocalData();}
+        else if(kind==="camera"||kind==="starlink"){const b=writeBatch(db);b.delete(doc(db,coll,id,"private","config"));b.delete(doc(db,"device_status",kind+"_"+id));b.delete(doc(db,coll,id));await b.commit();}
         else await deleteDoc(doc(db,coll,id));
         await refreshData();
       }catch(err){alert("Suppression impossible : "+(err.message||"droits insuffisants"));}
@@ -565,6 +651,69 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       await refreshData();
     }catch(err){alert("Gestion du compte impossible : "+(err.message||"vérifiez les droits Firebase"));}
   });
+  // ---- V3.31 : champs internes dans {asset}/private/config (admin seulement) + migration automatique des anciens documents ----
+  let migrationDone=false;
+  let migrationPromise=null;
+  async function loadPrivateMap(){
+    const m={};
+    const snap=await getDocs(collectionGroup(db,"private"));
+    snap.forEach(d=>{const a=d.ref.parent.parent;if(a)m[a.parent.id+"/"+a.id]=d.data();});
+    return m;
+  }
+  async function migrateAssets(byKind){
+    if(migrationDone) return 0;
+    if(migrationPromise) return migrationPromise;
+    migrationPromise=(async()=>{
+      let n=0;
+      try{
+        const dsSnap=await getDocs(collection(db,"device_status")); const ds={}; dsSnap.forEach(d=>{ds[d.id]=d.data();});
+        for(const [kind,rows] of Object.entries(byKind)){
+          const coll=COLL_OF[kind];
+          if(!coll) continue;
+          for(const r of rows){
+            const legacyPriv=PRIVATE_FIELDS[kind].filter(k=>r[k]!==undefined);
+            const legacyStatus=LEGACY_STATUS_FIELDS.filter(k=>r[k]!==undefined);
+            const stub=ds[kind+"_"+r.id];
+            const routingOk=!!stub && stub.ownerUid===r.ownerUid && (stub.assignedTo||null)===(r.assignedTo||null);
+            if(!legacyPriv.length&&!legacyStatus.length&&routingOk) continue;
+            const batch=writeBatch(db);
+            if(legacyPriv.length){const p={updatedAt:serverTimestamp(),migratedAt:serverTimestamp()};legacyPriv.forEach(k=>{p[k]=r[k];});batch.set(doc(db,coll,r.id,"private","config"),p,{merge:true});}
+            if(legacyPriv.length||legacyStatus.length){const u={updatedAt:serverTimestamp()};[...legacyPriv,...legacyStatus].forEach(k=>{u[k]=deleteField();});batch.update(doc(db,coll,r.id),u);}
+            if(!routingOk){const route={assetType:kind,ownerUid:r.ownerUid,accessUpdatedAt:serverTimestamp()};if(r.assignedTo)route.assignedTo=r.assignedTo;else if(stub?.assignedTo)route.assignedTo=deleteField();batch.set(doc(db,"device_status",kind+"_"+r.id),route,{merge:true});}
+            await batch.commit(); n++;
+          }
+        }
+        if(n){try{await addDoc(collection(db,"events"),{source:"Migration V3.31",level:"info",message:`Champs internes et accès migrés pour ${n} équipement(s).`,actorUid:currentUser.uid,createdAt:serverTimestamp()});}catch(_){}}
+        migrationDone=true;
+        return n;
+      }catch(e){
+        // Ne jamais verrouiller la migration après un échec : les écritures par équipement
+        // sont atomiques et une nouvelle tentative reprend sans perdre les migrations déjà validées.
+        console.warn("Migration V3.31 incomplète — nouvelle tentative au prochain chargement :",e?.code||e);
+        return n;
+      }finally{migrationPromise=null;}
+    })();
+    return migrationPromise;
+  }
+  async function saveAssetSplit(kind,coll,editId,data){
+    const {pub,priv}=splitAsset(kind,data);
+    const cur=editId?(window.__habatechRows?.[coll]||[]).find(x=>x.id===editId):null;
+    const ref=editId?doc(db,coll,editId):doc(collection(db,coll));
+    const batch=writeBatch(db);
+    const owner=pub.ownerUid||cur?.ownerUid||currentUser.uid;
+    let assigned=pub.assignedTo!==undefined?pub.assignedTo:(cur?.assignedTo||null);
+    const clearAssigned=kind==="camera"&&!!editId&&pub.assignedTo===undefined&&!!cur?.assignedTo;
+    if(clearAssigned) assigned=null;
+    if(editId){
+      const upd={...pub,updatedAt:serverTimestamp()}; if(clearAssigned) upd.assignedTo=deleteField();
+      batch.update(ref,upd);
+    } else batch.set(ref,pub);
+    if(Object.keys(priv).length) batch.set(doc(db,coll,ref.id,"private","config"),{...priv,updatedAt:serverTimestamp()},{merge:true});
+    const route={assetType:kind,ownerUid:owner,accessUpdatedAt:serverTimestamp()};
+    if(assigned) route.assignedTo=assigned; else if(editId&&cur?.assignedTo) route.assignedTo=deleteField();
+    batch.set(doc(db,"device_status",kind+"_"+ref.id),route,{merge:true});
+    await batch.commit();
+  }
   async function refreshDataCore() {
     if(localMode && currentUser){
       const cams=localData.cameras, sats=localData.starlink_sites, apps=localData.applications, events=localData.events, tickets=localData.tickets, users=localData.users, invoices=localData.invoices, interventions=localData.interventions;
@@ -574,7 +723,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       renderUserRows(users);
       window.__habatechRows={cameras:cams,starlink_sites:sats,applications:apps,invoices,interventions,tickets};
       tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
-      $("recentAssets").innerHTML=[...cams.map(x=>({...x,kind:"Caméra",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5).map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||x.location||"")}</small></div>${x.kind==="Site Starlink"?starlinkConnectionBadge(x):statusBadge(x.status)}</div>`).join("")||`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
+      $("recentAssets").innerHTML=[...cams.map(x=>({...x,kind:"Caméra",icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5).map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||x.location||"")}</small></div>${assetConnectionBadge(x.kind==="Site Starlink"?"starlink":"camera",x)}</div>`).join("")||`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hostingProvider||x.hosting||"Hébergement à renseigner")}</small></div>${statusBadge(x.status)}</div>`).join("")||`<div class="empty"><b>Aucune application</b>Ajoutez vos activités HABATECH.</div>`;
       $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`; 
       renderBusinessModules(invoices,interventions);
@@ -587,7 +736,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     }
     if(!db || !currentUser) return;
     try {
-      const [cams, sats, apps, events, tickets, users, invoices, interventions]=await Promise.all([
+      let [cams, sats, apps, events, tickets, users, invoices, interventions]=await Promise.all([
         loadCollection("cameras"),loadCollection("starlink_sites"),
         currentRole === "admin" ? loadCollection("applications") : Promise.resolve([]),
         currentRole === "admin" ? loadCollection("events") : Promise.resolve([]),
@@ -596,13 +745,27 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         currentRole === "admin" ? loadCollection("invoices") : Promise.resolve([]),
         currentRole === "admin" ? loadCollection("interventions") : Promise.resolve([])
       ]);
+      if(currentRole==="admin"){
+        // Migrer avant de lire les données privées afin que les équipements déplacés
+        // soient visibles dès ce chargement, sans attendre une actualisation manuelle.
+        await migrateAssets({camera:cams,starlink:sats});
+        try{
+          const priv=await loadPrivateMap();
+          cams=cams.map(r=>({...r,...(priv["cameras/"+r.id]||{})}));
+          sats=sats.map(r=>({...r,...(priv["starlink_sites/"+r.id]||{})}));
+        }catch(e){
+          console.warn("Lecture des configurations privées impossible :",e?.code||e);
+          // Ne pas bloquer le tableau public si une lecture privée échoue.
+        }
+      }
+      startStatusListener();
       usersCache=users; ticketsCache=tickets; $("cameraCount").textContent=cams.length; $("starlinkCount").textContent=sats.length; $("appCount").textContent=apps.length;
       $("alertCount").textContent=events.filter(e=>!e.resolved && ["warning","critical"].includes(e.level)).length;
       renderUserRows(users);
       window.__habatechRows={cameras:cams,starlink_sites:sats,applications:apps,invoices,interventions,tickets};
       tableRows("cameraRows",cams,"camera"); tableRows("starlinkRows",sats,"starlink"); tableRows("applicationRows",apps,"application"); bindRowActions();
       const recent=[...cams.map(x=>({...x,kind:"Caméra"+(x.manufacturer&&x.manufacturer!=="Inconnue"?" "+x.manufacturer:""),icon:"◉"})),...sats.map(x=>({...x,kind:"Site Starlink",icon:"◌"}))].slice(0,5);
-      $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${x.kind==="Site Starlink"?starlinkConnectionBadge(x):statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
+      $("recentAssets").innerHTML=recent.length?recent.map(x=>`<div class="rowitem"><img class="recent-equipment-thumb" src="${equipmentImage(x.kind==="Caméra"?"camera":"starlink",x)}" alt="Visuel indicatif ${safe(x.kind)}" loading="lazy" decoding="async"><div class="itembody"><strong>${safe(x.name||x.site)}</strong><small>${safe(x.kind)} · ${safe(x.site||"")}</small></div>${assetConnectionBadge(x.kind==="Site Starlink"?"starlink":"camera",x)}</div>`).join(""):`<div class="empty"><b>Aucun équipement enregistré</b>Ajoutez vos caméras et antennes.</div>`;
       $("appSummary").innerHTML=apps.length?apps.slice(0,5).map(x=>`<div class="rowitem"><div class="itemicon">▣</div><div class="itembody"><strong>${safe(x.name)}</strong><small>${safe(x.hostingProvider||x.hosting||"Hébergement à renseigner")}</small></div>${statusBadge(x.status)}</div>`).join(""):`<div class="empty"><b>Aucune application</b>Ajoutez vos applications à suivre.</div>`;
       $("eventRows").innerHTML=events.length?events.map(e=>`<tr><td>${safe(dateLabel(e.createdAt))}</td><td>${safe(e.source||"Système")}</td><td>${safe(e.message||"Événement")}</td><td>${safe(e.level||"info")}</td></tr>`).join(""):`<tr><td colspan="4" class="muted">Aucun événement.</td></tr>`; 
       renderBusinessModules(invoices,interventions);
@@ -627,8 +790,8 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     button.disabled=true; status.textContent="Synchronisation en cours…";
     const uid=auth.currentUser.uid;
     const jobs=[
-      ["cameras",x=>({name:String(x.name||"Caméra locale"),site:String(x.site||"Site local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.cloudDeviceId?{cloudDeviceId:String(x.cloudDeviceId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.cameraType?{cameraType:String(x.cameraType)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.connectionHost?{connectionHost:String(x.connectionHost)}:{}),...(x.connectionPort?{connectionPort:Number(x.connectionPort)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.powerSource?{powerSource:String(x.powerSource)}:{}),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
-      ["starlink_sites",x=>({site:String(x.site||"Site Starlink local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.deviceId?{deviceId:String(x.deviceId)}:{}),...(x.kitSerial?{kitSerial:String(x.kitSerial)}:{}),...(x.terminalId?{terminalId:String(x.terminalId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.plan?{plan:String(x.plan)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.starlinkAccountName?{starlinkAccountName:String(x.starlinkAccountName)}:{}),...(x.starlinkAccountEmail?{starlinkAccountEmail:String(x.starlinkAccountEmail)}:{}),...(x.accessMode?{accessMode:String(x.accessMode)}:{}),...(x.credentialVaultRef?{credentialVaultRef:String(x.credentialVaultRef)}:{}),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
+      ["cameras",x=>({name:String(x.name||"Caméra locale"),site:String(x.site||"Site local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.manufacturer?{manufacturer:String(x.manufacturer)}:{}),...(x.model?{model:String(x.model)}:{}),...(x.serial?{serial:String(x.serial)}:{}),...(x.cloudDeviceId?{cloudDeviceId:String(x.cloudDeviceId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.cameraType?{cameraType:String(x.cameraType)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.connectionHost?{connectionHost:String(x.connectionHost)}:{}),...(x.connectionPort?{connectionPort:Number(x.connectionPort)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.powerSource?{powerSource:String(x.powerSource)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
+      ["starlink_sites",x=>({site:String(x.site||"Site Starlink local"),ownerUid:String(x.ownerUid||"local-unassigned"),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{}),...(x.deviceId?{deviceId:String(x.deviceId)}:{}),...(x.kitSerial?{kitSerial:String(x.kitSerial)}:{}),...(x.terminalId?{terminalId:String(x.terminalId)}:{}),...(x.location?{location:String(x.location)}:{}),...(x.plan?{plan:String(x.plan)}:{}),...(x.connectionMethod?{connectionMethod:String(x.connectionMethod)}:{}),...(x.gatewayId?{gatewayId:String(x.gatewayId)}:{}),...(x.starlinkAccountName?{starlinkAccountName:String(x.starlinkAccountName)}:{}),...(x.starlinkAccountEmail?{starlinkAccountEmail:String(x.starlinkAccountEmail)}:{}),...(x.accessMode?{accessMode:String(x.accessMode)}:{}),...(x.credentialVaultRef?{credentialVaultRef:String(x.credentialVaultRef)}:{}),status:"pending",createdBy:uid,createdAt:serverTimestamp()})],
       ["applications",x=>({name:String(x.name||"Application locale"),url:String(x.url||""),domain:String(x.domain||""),repository:String(x.repository||""),hosting:String(x.hosting||""),hostingProvider:String(x.hostingProvider||x.hosting||""),hostingPlan:String(x.hostingPlan||""),hostingPanelUrl:String(x.hostingPanelUrl||""),hostingAccountEmail:String(x.hostingAccountEmail||""),hostingUsername:String(x.hostingUsername||""),hostingRenewalDate:String(x.hostingRenewalDate||""),hostingBillingCycle:String(x.hostingBillingCycle||""),hostingCost:Number(x.hostingCost||0),hostingCurrency:String(x.hostingCurrency||"GNF"),dnsProvider:String(x.dnsProvider||""),sslExpiry:String(x.sslExpiry||""),supportContact:String(x.supportContact||""),vaultReference:String(x.vaultReference||""),deployProvider:String(x.deployProvider||""),firebaseProjectId:String(x.firebaseProjectId||""),firebaseConsoleUrl:String(x.firebaseConsoleUrl||""),firebaseAccountEmail:String(x.firebaseAccountEmail||""),firebaseVaultReference:String(x.firebaseVaultReference||""),githubOrganization:String(x.githubOrganization||""),githubRepository:String(x.githubRepository||""),githubAccountEmail:String(x.githubAccountEmail||""),githubVaultReference:String(x.githubVaultReference||""),vercelProjectId:String(x.vercelProjectId||""),vercelTeam:String(x.vercelTeam||""),vercelDashboardUrl:String(x.vercelDashboardUrl||""),vercelAccountEmail:String(x.vercelAccountEmail||""),vercelVaultReference:String(x.vercelVaultReference||""),netlifySiteId:String(x.netlifySiteId||""),netlifyTeam:String(x.netlifyTeam||""),netlifyDashboardUrl:String(x.netlifyDashboardUrl||""),netlifyAccountEmail:String(x.netlifyAccountEmail||""),netlifyVaultReference:String(x.netlifyVaultReference||""),status:String(x.status||"pending"),createdBy:uid,createdAt:serverTimestamp()})],
       ["tickets",x=>({ownerUid:String(x.ownerUid||"local-unassigned"),createdBy:uid,subject:String(x.subject||"Ticket importé"),description:String(x.description||"Ticket créé en mode local"),status:String(x.status||"Ouvert"),reference:String(x.reference||("HT-IMPORT-"+Date.now().toString(36))),...(x.assetType?{assetType:String(x.assetType)}:{}),...(x.priority?{priority:String(x.priority)}:{}),...(x.assignedTo?{assignedTo:String(x.assignedTo)}:{})})],
       ["invoices",x=>({reference:String(x.reference||"HT-IMPORT-"+Date.now().toString(36)),clientName:String(x.clientName||"Client local"),description:String(x.description||"Facture importée"),amount:Number(x.amount||0),paidAmount:Number(x.paidAmount||0),status:String(x.status||"En attente"),createdAt:serverTimestamp(),createdBy:uid,...(x.dueDate?{dueDate:String(x.dueDate)}:{})})],
@@ -649,7 +812,14 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
             if(name==="applications" && ((data.url&&!/^https:\/\//i.test(data.url))||(data.repository&&!/^https:\/\//i.test(data.repository)))) throw new Error("URL non sécurisée");
             if(name==="tickets" && (!data.subject.trim()||!data.description.trim())) throw new Error("sujet ou description manquant");
             if(name==="invoices" && (!(data.amount>0)||data.paidAmount<0||data.paidAmount>data.amount||!['Brouillon','En attente','Partiellement payée','Payée','En retard'].includes(data.status))) throw new Error("données de facture invalides");
-            await setDoc(ref,data); added++;
+            if(name==="cameras"||name==="starlink_sites"){
+              const kind=name==="cameras"?"camera":"starlink"; const {pub,priv}=splitAsset(kind,data);
+              const b=writeBatch(db); b.set(ref,pub);
+              if(Object.keys(priv).length) b.set(doc(db,name,id,"private","config"),{...priv,updatedAt:serverTimestamp()});
+              b.set(doc(db,"device_status",kind+"_"+id),{assetType:kind,ownerUid:pub.ownerUid,...(pub.assignedTo?{assignedTo:pub.assignedTo}:{}),accessUpdatedAt:serverTimestamp()});
+              await b.commit();
+            } else await setDoc(ref,data);
+            added++;
           }catch(err){failed++;errors.push(name+"/"+id+": "+(err.message||"erreur"));}
         }
       }
@@ -799,7 +969,8 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
         if(activeType==="ticket"){
           data.status="Ouvert";data.reference="HT-LOCAL-"+Date.now().toString(36).toUpperCase();data.ownerUid=currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;
         }else{
-          data.status=data.status||"pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;
+          if(!editingTicketId){data.status=data.status||"pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdBy=currentUser.uid;data.createdAt=now;}
+          else{delete data.status;delete data.createdAt;delete data.createdBy;}
         }
         if(editingTicketId){
           const idx=localData[coll].findIndex(x=>x.id===editingTicketId);
@@ -856,13 +1027,20 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
           // Conserver les statuts métier validés plus haut ; ne pas les remplacer par "pending".
           data.createdAt=serverTimestamp(); data.createdBy=currentUser.uid;
         } else if(activeType!=="ticket"){
-          data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;
+          if(!editingTicketId){
+            data.status="pending";data.ownerUid=data.ownerUid||currentUser.uid;data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;
+          } else {
+            // Édition : ne jamais réinitialiser le statut ni les métadonnées de création.
+            delete data.status;delete data.createdAt;delete data.createdBy;
+          }
         }
         if(editingTicketId && activeType!=="user" && activeType!=="ticket"){
-          await updateDoc(doc(db,collectionName,editingTicketId),{...data,updatedAt:serverTimestamp()});
+          if(["camera","starlink"].includes(activeType)) await saveAssetSplit(activeType,collectionName,editingTicketId,data);
+          else await updateDoc(doc(db,collectionName,editingTicketId),{...data,updatedAt:serverTimestamp()});
           try{await addDoc(collection(db,"events"),{source:"Administration",level:"info",message:`Modification ${activeType}: ${editingTicketId}`,actorUid:currentUser.uid,createdAt:serverTimestamp()});}catch(_){}
         } else {
-          await addDoc(collection(db,collectionName),data);
+          if(["camera","starlink"].includes(activeType)) await saveAssetSplit(activeType,collectionName,null,data);
+          else await addDoc(collection(db,collectionName),data);
         }
       }
       closeModal(); await refreshData();
@@ -927,6 +1105,8 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
     finally{refreshButton.disabled=false;refreshButton.textContent="↻ Actualiser";}
   });
   window.addEventListener("online",()=>{if(currentUser)refreshData().catch(()=>{});});
+  // Réévalue la fraîcheur des badges toutes les 15 s à partir des données déjà chargées (aucune lecture Firestore).
+  setInterval(()=>{ if(currentUser&&document.visibilityState==="visible") refreshBadges(); },15000);
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&currentUser)refreshData().catch(()=>{});});
   $("loginForm").addEventListener("submit",async e=>{
     e.preventDefault();
@@ -975,7 +1155,7 @@ button:focus-visible, .btn-cyan:focus-visible, .btn-ghost:focus-visible,
       $("firebaseStatus").textContent="Configuration chargée. En attente de l'authentification administrateur.";
       $("setupNotice").textContent="Connecteur Firebase configuré. Les états des équipements restent « À connecter » tant que les passerelles ne transmettent pas de mesures.";
       onAuthStateChanged(auth,async user=>{
-        if(!user){$("passwordChangeScreen").classList.add("hidden");showLogin();return;}
+        if(!user){stopStatusListener();$("passwordChangeScreen").classList.add("hidden");showLogin();return;}
         try{
           const role=await getAccountRole(user);
           if(!role)return;

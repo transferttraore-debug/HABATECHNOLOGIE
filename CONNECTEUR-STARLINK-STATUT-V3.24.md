@@ -1,3 +1,5 @@
+> **Remplacé par `MODELE-DONNEES-STATUT.md` (V3.31).** Le contrat ci-dessous (champs sur `starlink_sites`) n'est plus lu par l'interface.
+
 # Contrat du statut Starlink — V3.24
 
 ## But
