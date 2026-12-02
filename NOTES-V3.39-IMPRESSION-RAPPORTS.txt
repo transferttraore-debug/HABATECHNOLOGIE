@@ -1,0 +1,14 @@
+HABATECH CONTROL V3.39 — IMPRESSION DE TOUS LES RAPPORTS
+
+Modifications :
+- Ajout d'une action Imprimer pour les rapports Factures, Interventions et Tickets.
+- Chaque action ouvre un rapport imprimable avec aperçu navigateur et impression automatique.
+- L'utilisateur peut choisir une imprimante ou « Enregistrer au format PDF » dans la boîte de dialogue du navigateur.
+- Le rapport général existant reste disponible.
+- Les exports CSV existants sont conservés.
+- Aucun changement apporté à Firebase, à l'authentification ou aux règles Firestore.
+
+Validation locale :
+- Syntaxe JavaScript vérifiée avec Node.js.
+- Archive ZIP reconstruite.
+À tester sur navigateur mobile et ordinateur avant publication.

@@ -358,7 +358,7 @@ img{height:auto}
       <div class="sectionhead"><div><h2>Centre de rapports & analyses</h2><p>Tableaux de bord de gestion, synthèses financières et suivi opérationnel HABATECH.</p></div><span class="state online">Données de la session</span></div>
       <div class="report-hero card"><div><span class="report-kicker">HABATECH CONTROL · BUSINESS INTELLIGENCE</span><h2>Vos activités, en un seul rapport.</h2><p>Générez un état professionnel prêt à imprimer ou à enregistrer en PDF, avec indicateurs, tableaux et synthèse de gestion.</p></div><div class="report-hero-mark">H</div></div>
       <div class="grid twocol report-tools">
-        <div class="card"><h3>Exports de données</h3><p class="muted">Téléchargez les données détaillées pour vos analyses dans Excel ou LibreOffice.</p><div class="report-export-actions"><button class="btn" id="exportInvoices">Factures · CSV</button><button class="btn" id="exportInterventions">Interventions · CSV</button><button class="btn" id="exportTickets">Tickets · CSV</button></div></div>
+        <div class="card"><h3>Exports de données</h3><p class="muted">Téléchargez les données détaillées pour vos analyses dans Excel ou LibreOffice.</p><div class="report-export-actions"><button class="btn" id="exportInvoices">Factures · CSV</button><button class="btn" id="printInvoices" type="button">🖨 Imprimer factures</button><button class="btn" id="exportInterventions">Interventions · CSV</button><button class="btn" id="printInterventions" type="button">🖨 Imprimer interventions</button><button class="btn" id="exportTickets">Tickets · CSV</button><button class="btn" id="printTickets" type="button">🖨 Imprimer tickets</button></div></div>
         <div class="card report-generate"><div><span class="report-kicker">RAPPORT COMPLET</span><h3>Rapport de gestion professionnel</h3><p class="muted">Finances, factures, interventions, tickets, taux d'encaissement et points de vigilance.</p></div><button class="btn primary" id="printReport">Générer le rapport PDF</button></div>
       </div>
       <div class="grid report-info-grid"><div class="card"><span class="report-info-icon">₣</span><strong>Finances</strong><small>Facturé · encaissé · solde</small></div><div class="card"><span class="report-info-icon">◷</span><strong>Interventions</strong><small>Planning · priorités · états</small></div><div class="card"><span class="report-info-icon">◎</span><strong>Assistance</strong><small>Tickets · suivi · activité</small></div><div class="card"><span class="report-info-icon">▤</span><strong>Export PDF</strong><small>Impression professionnelle</small></div></div>
@@ -1186,6 +1186,47 @@ img{height:auto}
       closeModal(); await refreshData();
     } catch(err){ alert("Création/enregistrement impossible : "+(err.message||"vérifiez Firebase et les droits")); console.error(err); }
   });
+
+
+  // Impression individuelle de chaque famille de rapports (aperçu navigateur / PDF).
+  function printReportTable(title, rows) {
+    const w = window.open("", "_blank");
+    if (!w) { alert("Autorisez les fenêtres contextuelles pour imprimer ce rapport."); return; }
+    const excluded = new Set(["id", "uid", "ownerUid", "createdBy", "updatedBy"]);
+    const keys = [...new Set(rows.flatMap(row => Object.keys(row || {})))].filter(key => !excluded.has(key));
+    const columns = keys.length ? keys : ["Information"];
+    const cell = value => {
+      if (value === null || value === undefined || value === "") return "—";
+      if (typeof value === "object") return JSON.stringify(value);
+      return String(value);
+    };
+    const esc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const generated = new Date().toLocaleString("fr-FR");
+    const head = columns.map(key => `<th>${esc(key)}</th>`).join("");
+    const body = rows.length ? rows.map(row => `<tr>${columns.map(key => `<td>${esc(cell(row?.[key]))}</td>`).join("")}</tr>`).join("") :
+      `<tr><td colspan="${columns.length}" class="empty">Aucun enregistrement disponible.</td></tr>`;
+    w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} · HABATECH</title><style>
+      @page{size:A4 landscape;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,sans-serif;color:#172b40;margin:0}
+      header{background:#102b47;color:#fff;padding:22px 25px;border-radius:10px;margin-bottom:18px}
+      header strong{font-size:10px;letter-spacing:2px;color:#55d8eb}h1{font-size:22px;margin:9px 0 5px}header small{color:#c4d5e5}
+      .summary{display:flex;justify-content:space-between;margin:12px 0;color:#52677c;font-size:10px}
+      table{width:100%;border-collapse:collapse;table-layout:auto}th{background:#123653;color:#fff;text-align:left;padding:9px 7px;font-size:9px}
+      td{padding:7px;border-bottom:1px solid #dfe7ee;font-size:9px;overflow-wrap:anywhere;max-width:230px}
+      tr:nth-child(even) td{background:#f3f7fa}.empty{text-align:center;padding:24px;color:#718096}
+      footer{margin-top:18px;border-top:1px solid #dce5ed;padding-top:8px;color:#718096;font-size:9px}
+      .actions{margin:0 0 14px}.actions button{background:#087f9b;color:#fff;border:0;border-radius:7px;padding:9px 14px;font-weight:bold;cursor:pointer}
+      @media print{.actions{display:none}header,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    </style></head><body><header><strong>HABATECH CONTROL</strong><h1>${esc(title)}</h1><small>Rapport détaillé · Document de gestion</small></header>
+      <div class="actions"><button onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button></div>
+      <div class="summary"><span>${rows.length} enregistrement(s)</span><span>Généré le ${esc(generated)}</span></div>
+      <table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>
+      <footer>HABATECH CONTROL · Rapport généré à partir des données disponibles dans la session.</footer>
+      <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),350));<\/script></body></html>`);
+    w.document.close();
+  }
+  $("printInvoices").addEventListener("click",()=>printReportTable("Rapport des factures",activeRecords("invoices")));
+  $("printInterventions").addEventListener("click",()=>printReportTable("Rapport des interventions",activeRecords("interventions")));
+  $("printTickets").addEventListener("click",()=>printReportTable("Rapport des tickets",activeRecords("tickets")));
 
   $("exportInvoices").addEventListener("click",()=>csvDownload("habatech-factures.csv",activeRecords("invoices")));
   $("exportInterventions").addEventListener("click",()=>csvDownload("habatech-interventions.csv",activeRecords("interventions")));
