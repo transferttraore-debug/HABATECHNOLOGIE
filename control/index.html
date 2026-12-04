@@ -249,6 +249,79 @@ img{height:auto}
 }
 
 </style>
+<style id="habatech-responsive-v346">
+
+/* HABATECH V3.46 — responsive transversal toutes plateformes */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+.shell{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(220px,clamp(220px,16vw,340px)) minmax(0,1fr)}
+.shell>*{min-width:0}
+main,.view,.card,.grid,.sectionhead,.top,.topright,.itembody,.field{min-width:0;max-width:100%}
+main{width:100%;max-width:100%;overflow-x:clip}
+.grid{grid-template-columns:repeat( auto-fit,minmax(min(100%,260px),1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.twocol{grid-template-columns:repeat(2,minmax(0,1fr))}
+.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tablewrap,.table-responsive,[data-table-scroll]{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.table{width:100%;min-width:580px}
+img,video,iframe,canvas,svg{max-width:100%}
+input,select,textarea,button{max-width:100%;min-width:0;font:inherit}
+.field input,.field select,.field textarea{width:100%;min-width:0}
+.card,.panel,.modal,.dialog{overflow-wrap:anywhere}
+@media (min-width:1440px){
+ .shell{grid-template-columns:minmax(270px,clamp(270px,15vw,360px)) minmax(0,1fr)}
+ main{padding-inline:clamp(28px,2.5vw,76px)}
+}
+@media (min-width:1920px){
+ .shell{grid-template-columns:minmax(300px,360px) minmax(0,1fr)}
+ main{padding:clamp(36px,2.2vw,64px) clamp(48px,3vw,100px) 90px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .grid{gap:clamp(18px,1.1vw,30px)}
+ .card{padding:clamp(20px,1.25vw,32px)}
+}
+@media (min-width:2560px){
+ .shell{grid-template-columns:380px minmax(0,1fr)}
+ main{max-width:2200px;margin-inline:auto}
+}
+@media (max-width:1100px) and (min-width:721px){
+ .shell{grid-template-columns:210px minmax(0,1fr)}
+ aside{padding:18px 12px}
+ main{padding:24px 20px 48px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .twocol{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px) and (min-width:721px){
+ .shell{grid-template-columns:190px minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formgrid{grid-template-columns:minmax(0,1fr)}
+ .top{align-items:flex-start;flex-wrap:wrap}
+ .topright{flex-wrap:wrap}
+}
+@media (max-width:720px){
+ .shell{display:block;min-height:100vh}
+ aside{position:relative;top:auto;width:100%;height:auto;max-height:none}
+ main{padding:20px 14px 40px}
+ .stats,.twocol,.formgrid{grid-template-columns:minmax(0,1fr)!important}
+ .top{align-items:flex-start;flex-wrap:wrap;gap:12px}
+ .topright{width:100%;flex-wrap:wrap}
+ .sectionhead{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .card{padding:15px;border-radius:14px}
+ .tablewrap{margin-inline:-2px}
+}
+@media (max-width:420px){
+ main{padding-inline:10px}
+ .card{padding:12px}
+ .top h1{font-size:clamp(21px,7vw,28px)}
+ .livepill,.userpill{white-space:normal}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:900px){
+ aside{max-height:42vh;overflow-y:auto}
+}
+@media (hover:none) and (pointer:coarse){button,a,[role="button"]{touch-action:manipulation}button{min-height:40px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
 <div id="loginScreen" class="loginwrap">

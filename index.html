@@ -1956,6 +1956,53 @@ img{height:auto}
 }
 
 </style>
+<style id="habatech-responsive-v346">
+
+/* HABATECH V3.46 — responsive transversal (mobile, tablette, laptop, desktop, 2K/4K) */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:5rem}
+body{width:100%;max-width:100%;margin:0;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,iframe,svg,canvas{max-width:100%}
+img,video{height:auto}
+button,input,select,textarea{max-width:100%;font:inherit}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
+.hero-grid,.services-grid,.about-grid,.portfolio-grid,.why-grid,.contact-wrapper,.footer-main,.promo-gif-grid{min-width:0}
+.hero-grid>* ,.services-grid>* ,.about-grid>* ,.portfolio-grid>* ,.why-grid>* ,.contact-wrapper>* ,.footer-main>*{min-width:0}
+.page-section{width:100%;max-width:100%;margin-inline:auto;padding-inline:clamp(16px,3vw,72px)}
+.marquee-wrapper{max-width:100%;overflow:hidden}
+input,select,textarea{min-width:0}
+@media (min-width:1200px){
+ .hero-grid{width:min(100%,1840px);margin-inline:auto}
+ .services-grid,.about-grid,.portfolio-grid,.why-grid,.contact-wrapper{width:min(100%,1760px);margin-inline:auto}
+ .page-section{padding-inline:clamp(28px,3.2vw,88px)}
+}
+@media (min-width:1920px){
+ .hero-grid{width:min(100%,2040px)}
+ .services-grid,.about-grid,.portfolio-grid,.why-grid,.contact-wrapper{width:min(100%,1920px)}
+ body{font-size:clamp(16px,0.72vw,19px)}
+}
+@media (max-width:900px){
+ .hero-grid,.about-grid,.contact-wrapper{grid-template-columns:minmax(0,1fr)!important}
+ .services-grid,.portfolio-grid,.why-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:600px){
+ .services-grid,.portfolio-grid,.why-grid,.promo-gif-grid,.footer-main{grid-template-columns:minmax(0,1fr)!important}
+ .page-section{padding-inline:16px!important}
+ h1{font-size:clamp(1.8rem,8vw,2.8rem)}
+ h2{font-size:clamp(1.35rem,6vw,2rem)}
+ p{overflow-wrap:anywhere}
+}
+@media (orientation:landscape) and (max-height:520px){
+ nav{max-height:80vh;overflow-y:auto}
+}
+@media (hover:none) and (pointer:coarse){
+ a,button,input,select,textarea{touch-action:manipulation}
+ button,a{min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style>
 </head>
 <body>
 
