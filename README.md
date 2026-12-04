@@ -87,3 +87,7 @@ Consulter `README-CONTROL.md` pour les prérequis Firebase, les étapes de dépl
 
 
 > **V3.2** : le panneau `/control` n'utilise plus de Cloud Functions ni de custom claims. Voir `README-CONTROL.md` pour l'installation actuelle (les sections ci-dessus sur les claims sont obsolètes).
+
+
+## V3.44 — Désactivation de la vitrine
+La racine du domaine redirige vers `/control/`. La page vitrine historique est exclue du déploiement Firebase. Voir `CORRECTION-V3.44-SUPPRESSION-VITRINE.md`.

@@ -1,0 +1,13 @@
+.vercel/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+service-account*.json
+*-firebase-adminsdk-*.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+node_modules/
+functions/node_modules/

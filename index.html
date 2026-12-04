@@ -462,6 +462,7 @@ img{height:auto}
   let initializeApp, getApps, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updatePassword, createUserWithEmailAndPassword, deleteUser;
   let getFirestore, collection, addDoc, getDocs, getDoc, doc, query, orderBy, limit, where, serverTimestamp, updateDoc, deleteDoc, deleteField, setDoc, Timestamp, onSnapshot, writeBatch, collectionGroup, runTransaction;
   let firebaseSdkReady=false;
+  let firebaseSdkError=null;
   try {
     const appSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
     const authSdk=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
@@ -470,7 +471,11 @@ img{height:auto}
     ({getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,updatePassword,createUserWithEmailAndPassword,deleteUser}=authSdk);
     ({getFirestore,collection,addDoc,getDocs,getDoc,doc,query,orderBy,limit,where,serverTimestamp,updateDoc,deleteDoc,deleteField,setDoc,Timestamp,onSnapshot,writeBatch,collectionGroup,runTransaction}=dbSdk);
     firebaseSdkReady=true;
-  } catch(e) { console.warn("Firebase SDK indisponible : mode local uniquement.",e); }
+  } catch(e) {
+    firebaseSdkError=e;
+    console.error("HABATECH CONTROL — Échec du chargement du SDK Firebase :",e);
+    console.warn("Le SDK Firebase n'est pas disponible. Vérifiez le réseau, le domaine et les imports Firebase.");
+  }
 
   // Remplacer ces valeurs par la configuration du projet Firebase HABATECH.
   const firebaseConfig = {
@@ -482,9 +487,8 @@ img{height:auto}
     appId: "1:821654576558:web:44732cb5e36ac1d55e3c3f"
   };
   const configured = Object.values(firebaseConfig).every(v => v && !v.startsWith("REMPLACER"));
-  // Sécurité production : le compte local de démonstration est désactivé par défaut.
-  // Pour une copie de démonstration strictement locale, activer explicitement cette option.
-  const ENABLE_LOCAL_DEMO = ["localhost", "127.0.0.1", "::1"].includes(location.hostname);
+  // V3.43 : aucune authentification locale avec mot de passe embarqué.
+  // Tous les accès passent par Firebase Authentication.
   let auth=null, db=null, functions=null, currentUser=null, activeType=null, currentRole="client", usersCache=[], ticketsCache=[], editingTicketId=null;
   const LOCAL_KEY="habatech_control_local_v33";
   const emptyLocalData=()=>({cameras:[],starlink_sites:[],it_assets:[],applications:[],tickets:[],users:[],events:[],invoices:[],interventions:[]});
@@ -611,16 +615,28 @@ img{height:auto}
   }
   async function getAccountRole(user) {
     try {
-      if((await getDoc(doc(db,"admins",user.uid))).exists()) return "admin";
+      const adminProfile=await getDoc(doc(db,"admins",user.uid));
+      if(adminProfile.exists()) return "admin";
       const profile=await getDoc(doc(db,"users",user.uid));
       if(profile.exists()){
         const u=profile.data();
         if(["client","technician"].includes(u.role) && (u.status||"Actif")==="Actif") return u.role;
+        await signOut(auth);
+        showLogin("Votre profil existe, mais son rôle ou son statut ne permet pas l'accès. Contactez HABATECH.");
+        return null;
       }
-    } catch(e){ console.error(e); }
-    await signOut(auth);
-    showLogin("Compte non autorisé. Contactez HABATECH pour activer votre accès.");
-    return null;
+      await signOut(auth);
+      showLogin("Authentification Firebase réussie, mais aucun profil autorisé n'existe pour cet UID. Pour l'administrateur, vérifiez admins/{UID} dans Firestore.");
+      return null;
+    } catch(e) {
+      console.error("HABATECH CONTROL — Vérification du rôle :",e.code,e.message,e);
+      try { await signOut(auth); } catch(signOutError) { console.warn("Déconnexion après erreur de rôle impossible.",signOutError); }
+      const detail=e?.code==="permission-denied"
+        ? "Accès Firestore refusé lors de la lecture du profil administrateur. Vérifiez admins/{UID} et les règles."
+        : "Impossible de lire le profil dans Firestore. Vérifiez le réseau et les règles de sécurité.";
+      showLogin(detail+(e?.code?" ("+e.code+")":""));
+      return null;
+    }
   }
   async function loadCollection(name) {
     const constraints = currentRole === "admin" ? [orderBy("createdAt","desc"),limit(100)] : currentRole === "technician" ? [where("assignedTo","==",currentUser.uid),limit(100)] : [where("ownerUid","==",currentUser.uid),limit(100)];
@@ -1376,18 +1392,17 @@ img{height:auto}
   $("loginForm").addEventListener("submit",async e=>{
     e.preventDefault();
     $("loginBtn").disabled=true; $("loginError").textContent="";
-    const localId="admin@habatech.local", localPassword="Admin2081@";
-    if(ENABLE_LOCAL_DEMO && $("email").value.trim().toLowerCase()===localId && $("password").value===localPassword){
-      localMode=true;
-      const localUser={uid:"habatech-local-admin",email:localId};
-      $("connectionLabel").textContent="Mode local — hors ligne";
-      $("setupNotice").textContent="MODE LOCAL : consultation de démonstration. Les écritures et données Firebase sont désactivées dans cette session.";
-      showApp(localUser,"admin");
-      $("loginBtn").disabled=false;
-      return;
+    if(!configured){
+      $("loginError").textContent="Configuration Firebase incomplète. Vérifiez les paramètres du projet.";
+      $("loginBtn").disabled=false; return;
     }
-    if(!configured || !firebaseSdkReady || !auth){
-      $("loginError").textContent=ENABLE_LOCAL_DEMO?"Identifiants locaux incorrects. Pour un compte cloud, vérifiez la connexion et la configuration Firebase.":"Le mode local de démonstration est désactivé. Connectez-vous avec votre compte Firebase HABATECH.";
+    if(!firebaseSdkReady){
+      const detail=firebaseSdkError?.message ? " Détail technique : "+firebaseSdkError.message : "";
+      $("loginError").textContent="Le SDK Firebase n'a pas pu être chargé. Vérifiez la connexion Internet, les imports Firebase et les restrictions du navigateur."+detail;
+      $("loginBtn").disabled=false; return;
+    }
+    if(!auth){
+      $("loginError").textContent="Firebase Authentication n'est pas initialisé. Rechargez la page et vérifiez la configuration du projet.";
       $("loginBtn").disabled=false; return;
     }
     try { await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value); }
@@ -1438,7 +1453,11 @@ img{height:auto}
           showApp(user,role); await refreshData();
         } catch(e){console.error(e);showLogin("Vérification des autorisations impossible.");}
       });
-    }catch(e){$("firebaseStatus").textContent="Erreur de configuration Firebase.";}
+    }catch(e){
+      console.error("HABATECH CONTROL — Initialisation Firebase :",e.code,e.message,e);
+      $("firebaseStatus").textContent="Échec de l'initialisation Firebase : "+(e?.code||e?.message||"erreur inconnue");
+      $("loginError").textContent="Firebase n'a pas pu démarrer. Vérifiez la configuration du projet et les autorisations du domaine.";
+    }
   }else{
     $("firebaseStatus").textContent="Configuration manquante : renseignez firebaseConfig dans control/index.html.";
   }

@@ -1,0 +1,12 @@
+HABATECH CONTROL V3.40 — IMPRESSION DES FORMULAIRES
+
+- Ajout d'un bouton « Imprimer le formulaire » dans les formulaires métier du panneau de contrôle.
+- Le bouton imprime une fiche A4 avec les libellés et les valeurs actuellement saisies.
+- Fonctionne également pour le formulaire dynamique d'ajout/modification du matériel et des équipements.
+- Les champs sensibles de type mot de passe, ainsi que les champs cachés, fichiers et commandes, sont exclus de l'impression.
+- Les formulaires d'authentification et de changement de mot de passe ne reçoivent pas de bouton d'impression.
+- L'impression ouvre l'aperçu du navigateur et permet l'impression papier ou l'enregistrement PDF.
+- Aucun changement des données, règles Firestore, configuration Firebase ou authentification.
+
+Contrôle effectué : syntaxe JavaScript vérifiée avec Node.js.
+À tester sur les navigateurs et appareils réels avant déploiement.
