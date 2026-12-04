@@ -1927,6 +1927,34 @@ img{height:auto}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* HABATECH V3.45 — responsive grands écrans (vitrine publique) */
+@media (min-width: 1440px) {
+  .hero-grid { max-width: 1640px !important; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr) !important; gap: clamp(44px,4vw,88px) !important; padding-inline: clamp(28px,3vw,64px); }
+  .footer-main, .footer-bottom { max-width: 1640px !important; }
+  .footer-main { grid-template-columns: minmax(0,2fr) repeat(3,minmax(150px,1fr)); gap: clamp(36px,3vw,72px); padding-inline: clamp(32px,4vw,76px); }
+  .footer-bottom { padding-inline: clamp(32px,4vw,76px); }
+  .page-section { padding-inline: clamp(28px,3vw,72px); }
+}
+@media (min-width: 1920px) {
+  .hero-grid { max-width: 1840px !important; }
+  .hero-title { font-size: clamp(64px,4.2vw,88px); }
+  .hero-sub { font-size: clamp(18px,1.1vw,22px); max-width: 680px; }
+  .section-title { font-size: clamp(38px,2.5vw,52px); }
+  .section-desc { max-width: 760px; font-size: clamp(17px,1vw,20px); }
+  .footer-main, .footer-bottom { max-width: 1840px !important; }
+}
+@media (min-width: 2560px) {
+  .hero-grid { max-width: 2100px !important; }
+  .page-section { padding-inline: max(72px, calc((100vw - 2100px)/2)); }
+  .footer-main, .footer-bottom { max-width: 2100px !important; }
+}
+@media (min-width: 901px) {
+  html, body { min-width: 320px; }
+  img, video, iframe { max-width: 100%; }
+  .hero-grid > *, .footer-main > *, .page-section * { min-width: 0; }
+}
+
 </style>
 </head>
 <body>
