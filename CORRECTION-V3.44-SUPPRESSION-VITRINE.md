@@ -1,22 +1,19 @@
 # HABATECH CONTROL — V3.44
-## Désactivation de la vitrine publique
+## Configuration validée : vitrine publique + portail privé
 
-### Modifications
-- La racine `/` redirige désormais vers `/control/` (Firebase Hosting et Vercel).
-- L'ancienne page vitrine `index.html` est conservée dans l'archive source pour traçabilité, mais exclue du déploiement Firebase.
-- L'accès direct à `/index.html` redirige également vers `/control/`.
-- Le portail `control/index.html` et les modules existants sont conservés.
-- Aucun fichier de règles Firestore, configuration Firebase Authentication ou donnée applicative n'a été modifié.
+### Comportement attendu
+- `/` : affiche la vitrine publique `index.html`.
+- `/control/` : affiche l'application HABATECH CONTROL (`control/index.html`).
+- L'authentification de l'application reste gérée par Firebase Authentication (email/mot de passe).
 
-### Vérifications statiques
-- JSON `firebase.json` : valide.
-- JSON `vercel.json` : valide.
-- Cible `/control/` : fichier `control/index.html` présent.
-- Ancienne vitrine : conservée dans le ZIP mais exclue du déploiement Firebase via `hosting.ignore`.
+### Publication Firebase
+- `firebase.json` utilise `"public": "."` : la racine du projet est publiée.
+- `index.html` est présent à la racine et n'est pas exclu par `hosting.ignore` : la vitrine est publiée.
+- `control/index.html` est présent dans le dossier `control` : le portail est publié séparément.
+- Aucune redirection de `/` vers `/control/` n'est définie dans `firebase.json`.
 
-### Déploiement
-Déployer cette archive sur l'hébergement réellement utilisé. Pour Firebase Hosting : `firebase deploy --only hosting`.
-Après déploiement, tester le domaine racine en navigation privée et vérifier la redirection vers `/control/`.
-
-### Limites
-Aucun déploiement distant ni test navigateur de production n'a été exécuté depuis cet environnement. La redirection ne remplace pas l'authentification Firebase : le portail doit continuer à protéger les données par Authentication et les règles Firestore.
+### Limites et précautions
+- Cette archive ne contient pas de `vercel.json`. La configuration Vercel n'est donc pas explicitement définie dans cette livraison.
+- La présence des fichiers et la validité de la configuration ne prouvent pas qu'un déploiement distant a été effectué.
+- Tester après publication : `/`, `/control/`, puis la connexion Firebase avec un compte autorisé.
+- Ne pas modifier les règles Firestore ni les données Firebase pour ce changement d'affichage.
